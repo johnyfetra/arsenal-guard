@@ -1,12 +1,11 @@
 ---
-import ArrowRight from 'lucide-astro/ArrowRight';
-import Activity from 'lucide-astro/Activity';
-import Bot from 'lucide-astro/Bot';
-import GitBranch from 'lucide-astro/GitBranch';
-import ShieldCheck from 'lucide-astro/ShieldCheck';
+import { Image } from 'astro:assets';
+import Bug from 'lucide-astro/Bug';
+import ClipboardCheck from 'lucide-astro/ClipboardCheck';
+import Workflow from 'lucide-astro/Workflow';
 import Button from '../ui/Button.astro';
-import Container from '../ui/Container.astro';
-import { routeMap, type Lang } from '../../lib/i18n';
+import portrait from '../../assets/images/johny-fetramalala.jpg';
+import { localizedPath, routeMap, type Lang } from '../../lib/i18n';
 
 interface Props {
 	lang: Lang;
@@ -14,684 +13,316 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const hero =
+const h =
 	lang === 'fr'
 		? {
-				badge: '● Parcours critiques · Bugs priorisés · Automation E2E',
-				title: ['Sécurisez votre produit', 'avant chaque livraison.'],
-				lead: "Je teste votre produit avant que vos utilisateurs ne le fassent. Manuellement, en automatisé, ou avec une stratégie complète.",
-				primary: 'Sécuriser ma release',
-				secondary: 'Voir les formules',
-				proof: 'Réponse sous 24h · Dès 350 € · Paiement après livraison du rapport',
-				radarTitle: 'Rapport de test',
-				radarSubtitle: 'Livré sous 72h',
-				layers: ['Tunnel de commande', 'Espace client', 'Parcours critique'],
-				signals: [
-					['Login / Auth', 'Parcours validé', 'ready'],
-					['Paiement', '1 bug critique trouvé', 'watch'],
-					['Inscription', 'Formulaire testé', 'pass'],
-					['Dashboard', 'À couvrir', 'review'],
+				pill: 'QA engineer indépendant · Antananarivo',
+				title: ['Vos bugs, trouvés', 'avant vos'],
+				hl: 'utilisateurs.',
+				lead: 'Je teste votre site ou votre application avant la mise en production et je vous livre un rapport clair : ce qui casse, où, et dans quel ordre le corriger.',
+				primary: 'Demander un devis',
+				secondary: 'Voir les tarifs',
+				who: 'Johny Fetramalala',
+				whoRole: 'Plus de 5 ans de QA web',
+				badge72: ['72 h', 'pour recevoir le rapport'],
+				badgeFrom: ['Dès 350 €', 'paiement après livraison'],
+				photoCap: 'Comment je travaille',
+				services: [
+					['Recette express', 'Test manuel de vos parcours, rapport priorisé sous 72 h.', 'services/test-manuel-ponctuel'],
+					['Audit QA', 'Trois jours pour savoir où sont vos vrais risques.', 'services/audit-qa'],
+					['Tests automatisés', 'Playwright ou Cypress branché à votre CI en sept jours.', 'services/tests-automatises'],
 				],
-				stats: [
-					['dès 350 €', 'premier test'],
-					['72h', 'délai garanti'],
-					['×6', 'coût d\'un bug post-release'],
-				],
+				hunt: {
+					title: 'Cette page de paiement cache 5 bugs. Trouvez-les.',
+					counter: 'trouvés',
+					give: 'Je donne ma langue au chat',
+					done: 'Bravo. Maintenant, imaginez le même exercice sur tout votre site.',
+					doneCta: 'Faire tester mon site',
+					url: 'votre-boutique.fr/commande',
+					cart: 'Votre panier',
+					item: 'Carnet A5 ligné',
+					qty: '2 × 14,90 €',
+					lineTotal: '27,80 €',
+					free: 'Livraison offerte dès 25 € d’achat',
+					shipping: 'Livraison',
+					shippingPrice: '4,90 €',
+					delivery: 'Livré le',
+					deliveryDate: 'lundi 30 février',
+					promo: 'Code promo',
+					promoValue: 'BIENVENUE10',
+					promoError: 'Invalid promo code',
+					total: 'Total',
+					totalPrice: '32,70 €',
+					pay: 'Payer 32,70 €',
+					hint: 'Cliquez sur ce qui vous semble faux.',
+					bugs: [
+						['major', 'Majeur', 'Total faux : 2 × 14,90 € font 29,80 €.'],
+						['major', 'Majeur', 'Frais de port facturés malgré la livraison offerte.'],
+						['minor', 'Mineur', 'Date impossible : il n’y a pas de 30 février.'],
+						['minor', 'Mineur', 'Message d’erreur non traduit.'],
+						['critical', 'Critique', 'Bouton de paiement inactif : commande impossible.'],
+					],
+				},
 			}
 		: {
-				badge: '● Critical journeys · Prioritized bugs · E2E automation',
-				title: ['Secure your product', 'before every release.'],
-				lead: "I test your product before your users do. Manually, automated, or with a full QA strategy.",
-				primary: 'Secure my release',
-				secondary: 'See the plans',
-				proof: 'Reply in 24h · From €350 · Payment after report delivery',
-				radarTitle: 'Test report',
-				radarSubtitle: 'Delivered in 72h',
-				layers: ['Checkout flow', 'User account', 'Critical journey'],
-				signals: [
-					['Login / Auth', 'Journey validated', 'ready'],
-					['Payment', '1 critical bug found', 'watch'],
-					['Sign-up', 'Form tested', 'pass'],
-					['Dashboard', 'To be covered', 'review'],
+				pill: 'Independent QA engineer · Antananarivo',
+				title: ['Your bugs, found', 'before your'],
+				hl: 'users do.',
+				lead: 'I test your website or app before it goes live and hand you a clear report: what breaks, where, and in which order to fix it.',
+				primary: 'Request a quote',
+				secondary: 'See pricing',
+				who: 'Johny Fetramalala',
+				whoRole: '5+ years in web QA',
+				badge72: ['72h', 'to get your report'],
+				badgeFrom: ['From €350', 'paid after delivery'],
+				photoCap: 'How I work',
+				services: [
+					['Express test pass', 'Manual testing of your journeys, prioritized report in 72h.', 'services/test-manuel-ponctuel'],
+					['QA audit', 'Three days to find out where your real risks are.', 'services/audit-qa'],
+					['Automated tests', 'Playwright or Cypress wired into your CI in seven days.', 'services/tests-automatises'],
 				],
-				stats: [
-					['from €350', 'first test'],
-					['72h', 'guaranteed turnaround'],
-					['×6', 'cost of a post-release bug'],
-				],
+				hunt: {
+					title: 'This checkout page hides 5 bugs. Find them.',
+					counter: 'found',
+					give: 'I give up, show me',
+					done: 'Well done. Now picture the same exercise across your whole site.',
+					doneCta: 'Get my site tested',
+					url: 'your-shop.com/checkout',
+					cart: 'Your cart',
+					item: 'A5 ruled notebook',
+					qty: '2 × €14.90',
+					lineTotal: '€27.80',
+					free: 'Free delivery on orders over €25',
+					shipping: 'Delivery',
+					shippingPrice: '€4.90',
+					delivery: 'Arrives on',
+					deliveryDate: 'Monday 30 February',
+					promo: 'Promo code',
+					promoValue: 'WELCOME10',
+					promoError: 'Code promo invalide',
+					total: 'Total',
+					totalPrice: '€32.70',
+					pay: 'Pay €32.70',
+					hint: 'Click whatever looks wrong.',
+					bugs: [
+						['major', 'Major', 'Wrong total: 2 × €14.90 is €29.80.'],
+						['major', 'Major', 'Delivery charged despite free delivery.'],
+						['minor', 'Minor', 'Impossible date: there is no 30 February.'],
+						['minor', 'Minor', 'Error message not translated.'],
+						['critical', 'Critical', 'Pay button disabled: nobody can order.'],
+					],
+				},
 			};
-
-const icons = [ShieldCheck, Bot, GitBranch, Activity];
+const k = h.hunt;
+const icons = [Bug, ClipboardCheck, Workflow];
+const bugLabel = (i: number) => `${k.bugs[i][1]} : ${k.bugs[i][2]}`;
+// Hand-drawn loop, slightly open, like a red pen circling a mistake.
+const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-10 20-12';
 ---
 
-<section class="hero-shell hero-command relative isolate overflow-hidden">
-	<div class="hero-command-grid" aria-hidden="true"></div>
-	<div class="hero-command-beam hero-command-beam--orange" aria-hidden="true"></div>
-	<div class="hero-command-beam hero-command-beam--teal" aria-hidden="true"></div>
-
-	<Container class="relative z-10 grid gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(24rem,.78fr)] lg:items-center">
-		<div class="hero-command-copy">
-			<p class="hero-command-badge">
-					<span class="hero-badge-dot" aria-hidden="true">●</span>{hero.badge.replace('● ', '')}
-				</p>
-			<h1 class="hero-command-title">
-				{
-					hero.title.map((line, index) => (
-						<span class={index === hero.title.length - 1 ? 'hero-command-title-accent' : ''}>{line}</span>
-					))
-				}
-			</h1>
-			<p class="hero-command-lead">{hero.lead}</p>
-
-			<div
-				class="hero-command-actions"
-				role="group"
-				aria-label={lang === 'fr' ? 'Actions principales' : 'Primary actions'}
-			>
-				<Button href={routeMap.quote} lang={lang}>
-					{hero.primary}
-					<ArrowRight class="size-4" aria-hidden="true" />
-				</Button>
-				<Button href="#qa-recon" lang={lang} variant="secondary">
-					{hero.secondary}
-				</Button>
-			</div>
-
-			<p class="hero-command-proof">{hero.proof}</p>
-		</div>
-
-		<div class="hero-command-visual scroll-float" data-scroll-depth="-14" aria-label={hero.radarTitle}>
-			<div class="release-radar">
-				<div class="release-radar-rings" aria-hidden="true">
-					<span></span>
-					<span></span>
-					<span></span>
+<section class="band band-grid rounded-band overflow-hidden" data-hero>
+	<div class="wrap hero">
+		<div class="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+			<div class="hero-anim">
+				<p class="pill"><span class="pill-dot"><Bug class="size-3.5" aria-hidden="true" /></span>{h.pill}</p>
+				<h1 class="h-display mt-7">
+					{h.title[0]}<br />
+					{h.title[1]}
+					<span class="hl">
+						{h.hl}
+						<svg class="hl-ink" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C40 4 120 2 197 7" pathLength="1"></path></svg>
+					</span>
+				</h1>
+				<p class="lead mt-7 muted">{h.lead}</p>
+				<div class="mt-9 flex flex-wrap items-center gap-4">
+					<Button href={routeMap.quote} lang={lang} variant="lime">{h.primary}</Button>
+					<Button href={`${routeMap.services}#tarifs`} lang={lang} variant="outline" icon={false}>{h.secondary}</Button>
 				</div>
-				<div class="release-radar-sweep" aria-hidden="true"></div>
-				<div class="release-radar-core">
-					<ShieldCheck class="size-8" aria-hidden="true" />
-				</div>
-
-				{
-					hero.layers.map((layer, index) => (
-						<div class={`release-layer release-layer--${index + 1}`}>
-							<span class="release-layer-dot" aria-hidden="true" />
-							{layer}
-						</div>
-					))
-				}
-			</div>
-
-			<div class="release-panel">
-				<div class="release-panel-head">
+				<div class="trust mt-12 border-t border-white/10 pt-8">
+					<Image src={portrait} alt="" width={104} height={104} loading="eager" />
 					<div>
-						<p>{hero.radarTitle}</p>
-						<span>{hero.radarSubtitle}</span>
+						<p class="font-display font-bold">{h.who}</p>
+						<p class="text-sm muted">{h.whoRole} · Chanel, Sodexo, SaaS</p>
 					</div>
-					<strong>94%</strong>
-				</div>
-				<div class="release-signal-list">
-					{
-						hero.signals.map(([label, value, state], index) => {
-							const Icon = icons[index];
-							return (
-								<div class={`release-signal release-signal--${state}`}>
-									<Icon class="size-4" aria-hidden="true" />
-									<div>
-										<p>{label}</p>
-										<span>{value}</span>
-									</div>
-								</div>
-							);
-						})
-					}
 				</div>
 			</div>
 
-			<div
-				class="hero-command-stats"
-				aria-label={lang === 'fr' ? 'Indicateurs Arsenal Guard' : 'Arsenal Guard indicators'}
-			>
-				{
-					hero.stats.map(([value, label]) => (
-						<div>
-							<strong>{value}</strong>
-							<span>{label}</span>
+			<div class="relative lg:pl-6">
+				<div class="float-badge float-badge--lime -left-3 top-[45%] hidden sm:block lg:-left-28" data-float>
+					<p class="font-display text-3xl font-extrabold leading-none">{h.badge72[0]}</p>
+					<p class="mt-1 text-xs font-semibold">{h.badge72[1]}</p>
+				</div>
+				<div class="float-badge float-badge--glass -top-16 right-6 hidden sm:block" data-float>
+					<p class="font-display text-lg font-extrabold leading-none">{h.badgeFrom[0]}</p>
+					<p class="mt-1 text-xs opacity-80">{h.badgeFrom[1]}</p>
+				</div>
+
+				<div class="hunt hero-anim" data-hunt>
+					<div class="hunt-bar">
+						<p class="font-display text-[0.95rem] font-bold leading-snug">{k.title}</p>
+						<p class="hunt-count" aria-live="polite"><span data-hunt-count>0</span>/5 {k.counter}</p>
+					</div>
+
+					<div class="shop" data-hunt-board>
+						<div class="shop-chrome">
+							<span></span><span></span><span></span>
+							<p>{k.url}</p>
 						</div>
-					))
+						<div class="shop-body">
+							<p class="shop-h">{k.cart}</p>
+							<div class="shop-row">
+								<div class="shop-thumb" aria-hidden="true"></div>
+								<div class="min-w-0 flex-1">
+									<p class="font-semibold">{k.item}</p>
+									<p class="text-sm muted">{k.qty}</p>
+								</div>
+								<button type="button" class="bug" data-bug="0" aria-label={bugLabel(0)}>
+									<span class="font-semibold">{k.lineTotal}</span>
+									<svg class="bug-ink" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path d={scribble} pathLength="1"></path></svg>
+									<span class="bug-pin" aria-hidden="true">1</span>
+								</button>
+							</div>
+							<p class="shop-banner">{k.free}</p>
+							<div class="shop-lines">
+								<div class="shop-line">
+									<span>{k.shipping}</span>
+									<button type="button" class="bug" data-bug="1" aria-label={bugLabel(1)}>
+										<span>{k.shippingPrice}</span>
+										<svg class="bug-ink" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path d={scribble} pathLength="1"></path></svg>
+										<span class="bug-pin" aria-hidden="true">2</span>
+									</button>
+								</div>
+								<div class="shop-line">
+									<span>{k.delivery}</span>
+									<button type="button" class="bug" data-bug="2" aria-label={bugLabel(2)}>
+										<span>{k.deliveryDate}</span>
+										<svg class="bug-ink" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path d={scribble} pathLength="1"></path></svg>
+										<span class="bug-pin" aria-hidden="true">3</span>
+									</button>
+								</div>
+							</div>
+							<div class="shop-promo">
+								<span class="text-sm muted">{k.promo}</span>
+								<div class="shop-input">{k.promoValue}</div>
+								<div>
+									<button type="button" class="bug" data-bug="3" aria-label={bugLabel(3)}>
+										<span class="shop-error">{k.promoError}</span>
+										<svg class="bug-ink" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path d={scribble} pathLength="1"></path></svg>
+										<span class="bug-pin" aria-hidden="true">4</span>
+									</button>
+								</div>
+							</div>
+							<div class="shop-total">
+								<span>{k.total}</span>
+								<span>{k.totalPrice}</span>
+							</div>
+							<button type="button" class="bug bug--block" data-bug="4" aria-label={bugLabel(4)}>
+								<span class="shop-pay">{k.pay}</span>
+								<svg class="bug-ink" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path d={scribble} pathLength="1"></path></svg>
+								<span class="bug-pin" aria-hidden="true">5</span>
+							</button>
+						</div>
+						<div class="hunt-lens" aria-hidden="true" data-hunt-lens></div>
+					</div>
+
+					<ol class="hunt-log">
+						{
+							k.bugs.map(([sev, label, text], i) => (
+								<li data-log={i} hidden>
+									<span class="mono text-xs muted">{String(i + 1).padStart(2, '0')}</span>
+									<span class={`sev sev--${sev}`}>{label}</span>
+									<span>{text}</span>
+								</li>
+							))
+						}
+					</ol>
+					<div class="hunt-foot">
+						<p class="text-sm muted" data-hunt-hint>{k.hint}</p>
+						<button type="button" class="link text-sm" data-hunt-reveal>{k.give}</button>
+					</div>
+					<div class="hunt-done" data-hunt-done hidden>
+						<p class="font-medium">{k.done}</p>
+						<Button href={routeMap.quote} lang={lang} variant="lime">{k.doneCta}</Button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="mt-16 grid gap-4 lg:mt-20 lg:grid-cols-[0.9fr_2.1fr]">
+			<a href={localizedPath(lang, routeMap.about)} class="photo-card min-h-56" data-reveal>
+				<Image src={portrait} alt={lang === 'fr' ? 'Johny Fetramalala, fondateur d’Arsenal Guard' : 'Johny Fetramalala, founder of Arsenal Guard'} widths={[400, 700]} sizes="(min-width: 1024px) 22rem, 100vw" class="absolute inset-0" />
+				<span class="photo-card-cap flex items-center justify-between gap-3">
+					<span class="font-display text-lg font-bold">{h.photoCap}</span>
+					<span class="grid size-10 place-items-center rounded-full bg-lime text-deep" aria-hidden="true">→</span>
+				</span>
+			</a>
+			<div class="card-glass grid gap-px overflow-hidden sm:grid-cols-3" data-reveal>
+				{
+					h.services.map(([title, text, href], i) => {
+						const Icon = icons[i];
+						return (
+							<a href={localizedPath(lang, href)} class="group flex flex-col gap-4 p-6 transition-colors hover:bg-white/5 md:p-7">
+								<span class="icon-dot">
+									<Icon class="size-5" aria-hidden="true" />
+								</span>
+								<span class="font-display text-xl font-bold">{title}</span>
+								<span class="text-[0.9375rem] muted">{text}</span>
+								<span class="mt-auto text-sm font-semibold text-lime opacity-80 group-hover:opacity-100">{lang === 'fr' ? 'En savoir plus' : 'Learn more'} →</span>
+							</a>
+						);
+					})
 				}
 			</div>
 		</div>
-	</Container>
-
-	<!-- Gradient fade — seamless dissolve from hero into next section -->
-	<div class="hero-fade-base" aria-hidden="true"></div>
+	</div>
 </section>
 
-<style>
-	.hero-command {
-		min-height: calc(100svh - 6.5rem);
-		align-items: center;
-		padding-block: clamp(4rem, 9vh, 7rem);
-		background:
-			linear-gradient(118deg, rgba(255, 106, 42, 0.12), transparent 26%),
-			linear-gradient(242deg, rgba(24, 214, 178, 0.11), transparent 32%),
-			linear-gradient(135deg, #05070a 0%, #081827 52%, #102b3c 100%);
-		color: #f5f7f8;
-	}
+<script>
+	import { gsap } from 'gsap';
 
-	.hero-command-grid {
-		position: absolute;
-		inset: 0;
-		z-index: -3;
-		background-image:
-			linear-gradient(rgba(255, 255, 255, 0.036) 1px, transparent 1px),
-			linear-gradient(90deg, rgba(255, 255, 255, 0.036) 1px, transparent 1px);
-		background-size: 46px 46px;
-		mask-image: radial-gradient(ellipse 85% 78% at 50% 42%, #000 0%, transparent 78%);
-		opacity: 0.54;
-	}
+	const hunt = document.querySelector<HTMLElement>('[data-hunt]');
+	if (hunt) {
+		const bugs = [...hunt.querySelectorAll<HTMLButtonElement>('[data-bug]')];
+		const count = hunt.querySelector('[data-hunt-count]');
+		const done = hunt.querySelector<HTMLElement>('[data-hunt-done]');
+		const hint = hunt.querySelector<HTMLElement>('[data-hunt-hint]');
+		const board = hunt.querySelector<HTMLElement>('[data-hunt-board]');
+		const lens = hunt.querySelector<HTMLElement>('[data-hunt-lens]');
+		let found = 0;
 
-	.hero-command-beam {
-		position: absolute;
-		z-index: -2;
-		width: min(42rem, 70vw);
-		height: 1px;
-		filter: blur(0.5px);
-		opacity: 0.7;
-		transform: rotate(-18deg);
-		animation: release-beam 12s ease-in-out infinite alternate;
-	}
+		const mark = (bug: HTMLButtonElement) => {
+			if (bug.classList.contains('is-found')) return;
+			bug.classList.add('is-found');
+			bug.setAttribute('aria-pressed', 'true');
+			found += 1;
+			if (count) {
+				count.textContent = String(found);
+				gsap.fromTo(count.parentElement, { scale: 1.25 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
+			}
+			const log = hunt.querySelector<HTMLElement>(`[data-log="${bug.dataset.bug}"]`);
+			if (log) log.hidden = false;
+			if (found === bugs.length && done) {
+				done.hidden = false;
+				if (hint) hint.hidden = true;
+			}
+		};
 
-	.hero-command-beam::before,
-	.hero-command-beam::after {
-		content: '';
-		position: absolute;
-		inset: -4rem 0;
-		background: linear-gradient(90deg, transparent, currentColor, transparent);
-		opacity: 0.2;
-	}
+		bugs.forEach((bug) => bug.addEventListener('click', () => mark(bug)));
+		hunt.querySelector('[data-hunt-reveal]')?.addEventListener('click', () => {
+			bugs.forEach((bug, i) => setTimeout(() => mark(bug), i * 220));
+		});
 
-	.hero-command-beam--orange {
-		left: -6rem;
-		top: 18%;
-		color: #ff6a2a;
-	}
-
-	.hero-command-beam--teal {
-		right: -7rem;
-		top: 28%;
-		color: #18d6b2;
-		animation-delay: -5s;
-	}
-
-	.hero-command-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.48rem;
-		padding: 0;
-		border: none;
-		background: transparent;
-		color: rgba(245, 247, 248, 0.48);
-		font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
-		font-size: 0.7rem;
-		font-weight: 500;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-
-	.hero-badge-dot {
-		color: #4ade80;
-		font-size: 0.55rem;
-		animation: badge-pulse 2.4s ease-in-out infinite;
-		flex-shrink: 0;
-	}
-
-	@keyframes badge-pulse {
-		0%, 100% { opacity: 1; }
-		50% { opacity: 0.35; }
-	}
-
-	.hero-command-title {
-		margin-top: clamp(1.4rem, 4vh, 2rem);
-		max-width: 58rem;
-		color: #f5f7f8;
-		font-size: clamp(3.3rem, 7vw, 6.2rem);
-		font-weight: 800;
-		letter-spacing: 0;
-		line-height: 0.94;
-		text-wrap: balance;
-	}
-
-	.hero-command-title span {
-		display: block;
-	}
-
-	.hero-command-title-accent {
-		background: linear-gradient(95deg, #ff6a2a 0%, #f6c057 46%, #18d6b2 100%);
-		background-clip: text;
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-	}
-
-	.hero-command-lead {
-		margin-top: 1.45rem;
-		max-width: 42rem;
-		color: rgba(245, 247, 248, 0.72);
-		font-size: clamp(1.02rem, 2vw, 1.2rem);
-		line-height: 1.72;
-	}
-
-	.hero-command-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.85rem;
-		margin-top: 2rem;
-	}
-
-	.hero-command-proof {
-		margin-top: 1.15rem;
-		color: rgba(245, 247, 248, 0.55);
-		font-family: 'JetBrains Mono', ui-monospace, monospace;
-		font-size: 0.82rem;
-	}
-
-	.hero-command-visual {
-		position: relative;
-		min-height: 38rem;
-	}
-
-	.release-radar {
-		position: relative;
-		display: grid;
-		width: min(31rem, 100%);
-		aspect-ratio: 1;
-		place-items: center;
-		margin-left: auto;
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		border-radius: 9999px;
-		background: radial-gradient(circle, rgba(24, 214, 178, 0.08), transparent 52%), rgba(255, 255, 255, 0.025);
-		box-shadow:
-			inset 0 0 70px rgba(24, 214, 178, 0.06),
-			0 34px 120px rgba(0, 0, 0, 0.38);
-		overflow: hidden;
-	}
-
-	.release-radar-rings,
-	.release-radar-rings span,
-	.release-radar-sweep {
-		position: absolute;
-		inset: 0;
-		border-radius: 9999px;
-	}
-
-	.release-radar-rings span {
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		margin: var(--ring-space, 4rem);
-	}
-
-	.release-radar-rings span:nth-child(2) {
-		--ring-space: 7.5rem;
-		border-color: rgba(24, 214, 178, 0.18);
-	}
-
-	.release-radar-rings span:nth-child(3) {
-		--ring-space: 11rem;
-		border-color: rgba(255, 106, 42, 0.22);
-	}
-
-	.release-radar-sweep {
-		background: conic-gradient(from 30deg, transparent 0deg, rgba(24, 214, 178, 0.22) 34deg, transparent 68deg);
-		mask-image: radial-gradient(circle, transparent 0 17%, #000 18% 100%);
-		animation: release-sweep 10s linear infinite;
-	}
-
-	.release-radar-core {
-		position: relative;
-		z-index: 2;
-		display: grid;
-		width: 5.8rem;
-		aspect-ratio: 1;
-		place-items: center;
-		border: 1px solid rgba(255, 106, 42, 0.34);
-		border-radius: 1.65rem;
-		background: linear-gradient(145deg, rgba(255, 106, 42, 0.18), rgba(24, 214, 178, 0.09));
-		color: #ff9b5e;
-		box-shadow: 0 0 46px rgba(255, 106, 42, 0.2);
-	}
-
-	.release-layer {
-		position: absolute;
-		z-index: 3;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		border: 1px solid rgba(255, 255, 255, 0.13);
-		border-radius: 9999px;
-		background: rgba(5, 7, 10, 0.64);
-		color: rgba(245, 247, 248, 0.78);
-		font-family: 'JetBrains Mono', ui-monospace, monospace;
-		font-size: 0.68rem;
-		font-weight: 700;
-		padding: 0.48rem 0.7rem;
-		text-transform: uppercase;
-		backdrop-filter: blur(16px);
-	}
-
-	.release-layer--1 {
-		left: 9%;
-		top: 25%;
-	}
-
-	.release-layer--2 {
-		right: 4%;
-		top: 44%;
-	}
-
-	.release-layer--3 {
-		left: 23%;
-		bottom: 16%;
-	}
-
-	.release-layer-dot {
-		width: 0.44rem;
-		aspect-ratio: 1;
-		border-radius: 9999px;
-		background: #18d6b2;
-		box-shadow: 0 0 16px rgba(24, 214, 178, 0.8);
-	}
-
-	.release-panel {
-		position: absolute;
-		right: 0;
-		bottom: 2.2rem;
-		z-index: 4;
-		width: min(24rem, 82%);
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		border-radius: 1.35rem;
-		background: rgba(8, 24, 39, 0.82);
-		box-shadow: 0 26px 90px rgba(0, 0, 0, 0.32);
-		padding: 1rem;
-		backdrop-filter: blur(22px) saturate(150%);
-	}
-
-	.release-panel-head {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.3rem 0.35rem 0.9rem;
-	}
-
-	.release-panel-head p {
-		color: #f5f7f8;
-		font-weight: 800;
-	}
-
-	.release-panel-head span {
-		color: rgba(245, 247, 248, 0.54);
-		font-size: 0.8rem;
-	}
-
-	.release-panel-head strong {
-		color: #b8ff6a;
-		font-family: 'JetBrains Mono', ui-monospace, monospace;
-		font-size: 1.35rem;
-	}
-
-	.release-signal-list {
-		display: grid;
-		gap: 0.55rem;
-	}
-
-	.release-signal {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		align-items: center;
-		gap: 0.7rem;
-		border: 1px solid rgba(255, 255, 255, 0.08);
-		border-radius: 0.9rem;
-		background: rgba(255, 255, 255, 0.045);
-		color: #18d6b2;
-		padding: 0.7rem;
-	}
-
-	.release-signal p {
-		color: #f5f7f8;
-		font-size: 0.84rem;
-		font-weight: 750;
-	}
-
-	.release-signal span {
-		display: block;
-		margin-top: 0.08rem;
-		color: rgba(245, 247, 248, 0.5);
-		font-size: 0.76rem;
-	}
-
-	.release-signal--watch {
-		color: #ffb26f;
-	}
-
-	.release-signal--review {
-		color: #f6c057;
-	}
-
-	.hero-command-stats {
-		position: absolute;
-		left: 0;
-		bottom: 0.4rem;
-		z-index: 5;
-		display: grid;
-		width: min(23rem, 78%);
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		border-radius: 1.1rem;
-		background: rgba(5, 7, 10, 0.72);
-		backdrop-filter: blur(18px);
-	}
-
-	.hero-command-stats div {
-		padding: 0.85rem;
-	}
-
-	.hero-command-stats div + div {
-		border-left: 1px solid rgba(255, 255, 255, 0.09);
-	}
-
-	.hero-command-stats strong,
-	.hero-command-stats span {
-		display: block;
-	}
-
-	.hero-command-stats strong {
-		color: #f5f7f8;
-		font-size: 1.1rem;
-		font-weight: 800;
-	}
-
-	.hero-command-stats span {
-		margin-top: 0.2rem;
-		color: rgba(245, 247, 248, 0.48);
-		font-size: 0.69rem;
-		font-weight: 700;
-		line-height: 1.25;
-		text-transform: uppercase;
-	}
-
-	@keyframes release-sweep {
-		to {
-			transform: rotate(360deg);
+		// Magnifier ring follows the pointer on fine pointers only.
+		if (board && lens && matchMedia('(pointer: fine)').matches) {
+			const toX = gsap.quickTo(lens, 'x', { duration: 0.35, ease: 'power3' });
+			const toY = gsap.quickTo(lens, 'y', { duration: 0.35, ease: 'power3' });
+			board.addEventListener('pointermove', (e) => {
+				const r = board.getBoundingClientRect();
+				toX(e.clientX - r.left);
+				toY(e.clientY - r.top);
+			});
+			board.addEventListener('pointerenter', () => gsap.to(lens, { autoAlpha: 1, scale: 1, duration: 0.25 }));
+			board.addEventListener('pointerleave', () => gsap.to(lens, { autoAlpha: 0, scale: 0.6, duration: 0.25 }));
 		}
 	}
-
-	@keyframes release-beam {
-		from {
-			transform: translate3d(0, 0, 0) rotate(-18deg);
-		}
-
-		to {
-			transform: translate3d(5%, 1.5rem, 0) rotate(-18deg);
-		}
-	}
-
-	@media (max-width: 1024px) {
-		.hero-command {
-			min-height: auto;
-		}
-
-		.hero-command-visual {
-			min-height: 34rem;
-		}
-
-		.release-radar {
-			margin-inline: auto;
-		}
-	}
-
-	@media (max-width: 640px) {
-		.hero-command {
-			padding-block: 3.4rem 4rem;
-		}
-
-		.hero-command-badge {
-			font-size: 0.68rem;
-			line-height: 1.45;
-			white-space: normal;
-		}
-
-		.hero-command-actions {
-			align-items: stretch;
-			flex-direction: column;
-		}
-
-		.hero-command-actions :global(a) {
-			width: 100%;
-		}
-
-		.hero-command-visual {
-			display: grid;
-			gap: 0.75rem;
-			min-height: auto;
-			margin-top: 0.5rem;
-		}
-
-		.release-radar {
-			width: min(100%, 22rem);
-		}
-
-		.release-panel {
-			position: relative;
-			left: auto;
-			right: auto;
-			bottom: auto;
-			width: 100%;
-			transform: none;
-		}
-
-		.hero-command-stats {
-			position: relative;
-			left: auto;
-			bottom: auto;
-			width: 100%;
-			transform: none;
-		}
-
-		.release-layer {
-			font-size: 0.6rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.hero-command-beam,
-		.release-radar-sweep {
-			animation: none;
-		}
-	}
-
-	/* ── Light theme ─────────────────────────────────────────────── */
-	:global([data-theme='light']) .hero-command {
-		background:
-			linear-gradient(118deg, rgba(211, 84, 0, 0.07), transparent 26%),
-			linear-gradient(242deg, rgba(15, 156, 131, 0.06), transparent 32%),
-			linear-gradient(135deg, #fffaf2 0%, #f4f8ff 52%, #eaf1fb 100%);
-		color: #182033;
-	}
-
-	:global([data-theme='light']) .hero-command-grid {
-		background-image:
-			linear-gradient(rgba(15, 31, 68, 0.07) 1px, transparent 1px),
-			linear-gradient(90deg, rgba(15, 31, 68, 0.07) 1px, transparent 1px);
-	}
-
-	:global([data-theme='light']) .hero-command-badge {
-		color: rgba(24, 32, 51, 0.44);
-	}
-
-	:global([data-theme='light']) .hero-command-title { color: #182033; }
-
-	:global([data-theme='light']) .hero-command-title-accent {
-		background: linear-gradient(95deg, #d35400 0%, #c07e14 46%, #0f9c83 100%);
-		background-clip: text;
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-	}
-
-	:global([data-theme='light']) .hero-command-lead { color: rgba(24, 32, 51, 0.68); }
-	:global([data-theme='light']) .hero-command-proof { color: rgba(24, 32, 51, 0.5); }
-
-	:global([data-theme='light']) .release-radar {
-		border-color: rgba(15, 31, 68, 0.14);
-		background:
-			radial-gradient(circle, rgba(15, 156, 131, 0.07), transparent 52%),
-			rgba(15, 31, 68, 0.03);
-		box-shadow: inset 0 0 50px rgba(15, 156, 131, 0.04), 0 24px 80px rgba(15, 31, 68, 0.1);
-	}
-
-	:global([data-theme='light']) .release-radar-rings span {
-		border-color: rgba(15, 31, 68, 0.1);
-	}
-
-	:global([data-theme='light']) .release-radar-rings span:nth-child(2) {
-		border-color: rgba(15, 156, 131, 0.18);
-	}
-
-	:global([data-theme='light']) .release-radar-rings span:nth-child(3) {
-		border-color: rgba(211, 84, 0, 0.18);
-	}
-
-	:global([data-theme='light']) .release-layer {
-		background: rgba(255, 255, 255, 0.88);
-		border-color: rgba(15, 31, 68, 0.13);
-		color: #182033;
-	}
-
-	:global([data-theme='light']) .release-panel {
-		background: rgba(255, 255, 255, 0.92);
-		border-color: rgba(15, 31, 68, 0.12);
-		box-shadow: 0 20px 70px rgba(15, 31, 68, 0.1);
-	}
-
-	:global([data-theme='light']) .release-panel-head p { color: #182033; }
-	:global([data-theme='light']) .release-panel-head span { color: #526070; }
-
-	:global([data-theme='light']) .release-signal {
-		background: rgba(15, 31, 68, 0.04);
-		border-color: rgba(15, 31, 68, 0.09);
-	}
-
-	:global([data-theme='light']) .release-signal p { color: #182033; }
-	:global([data-theme='light']) .release-signal span { color: #526070; }
-
-	:global([data-theme='light']) .hero-command-stats {
-		background: rgba(255, 255, 255, 0.9);
-		border-color: rgba(15, 31, 68, 0.12);
-	}
-
-	:global([data-theme='light']) .hero-command-stats div + div {
-		border-color: rgba(15, 31, 68, 0.1);
-	}
-
-	:global([data-theme='light']) .hero-command-stats strong { color: #182033; }
-	:global([data-theme='light']) .hero-command-stats span { color: #526070; }
-</style>
+</script>

@@ -1,0 +1,47 @@
+---
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+	lang: Lang;
+	label: string;
+	title: string;
+	lead?: string;
+	/** Breadcrumb trail as [label, href] pairs; last item is the current page. */
+	crumbs?: [string, string][];
+}
+
+const { lang, label, title, lead, crumbs } = Astro.props;
+---
+
+<section class="band band-grid rounded-band overflow-hidden">
+	<div class="wrap pb-16 pt-10 md:pb-24 md:pt-16">
+		<div class="hero-anim max-w-4xl">
+			{
+				crumbs && (
+					<nav aria-label={lang === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'}>
+						<ol class="flex flex-wrap gap-2 text-sm muted">
+							{crumbs.map(([text, href], i) => (
+								<li class="flex gap-2">
+									{i > 0 && <span aria-hidden="true">/</span>}
+									{i < crumbs.length - 1 ? (
+										<a class="hover:text-lime" href={href}>
+											{text}
+										</a>
+									) : (
+										<span aria-current="page" class="text-white">
+											{text}
+										</span>
+									)}
+								</li>
+							))}
+						</ol>
+					</nav>
+				)
+			}
+			<p class:list={['pill', { 'mt-8': crumbs }]}><span class="pill-dot">✓</span>{label}</p>
+			<h1 class="h-display mt-6 !text-[clamp(2.4rem,5.4vw,4.2rem)]">{title}</h1>
+			{lead && <p class="lead mt-6 muted">{lead}</p>}
+			<slot />
+		</div>
+	</div>
+</section>

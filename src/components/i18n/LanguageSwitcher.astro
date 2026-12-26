@@ -1,6 +1,5 @@
 ---
-import ChevronDown from 'lucide-astro/ChevronDown';
-import { languageFlags, languageLabels, languages, localizedPath, type Lang } from '../../lib/i18n';
+import { languageLabels, languages, localizedPath, type Lang } from '../../lib/i18n';
 
 interface Props {
 	lang: Lang;
@@ -8,76 +7,18 @@ interface Props {
 }
 
 const { lang, path } = Astro.props;
-const a11y = lang === 'fr'
-	? {
-		button: 'Choisir la langue',
-		list: 'Choisir la langue',
-	}
-	: {
-		button: 'Select language',
-		list: 'Select language',
-	};
 ---
 
-<div class="language-menu relative" data-language-menu>
-	<button class="language-menu-button" type="button" aria-label={a11y.button} aria-haspopup="listbox" aria-expanded="false" data-language-menu-button>
-		<span class="language-menu-flag" aria-hidden="true">{languageFlags[lang]}</span>
-		<ChevronDown class="size-3.5 opacity-60" aria-hidden="true" />
-	</button>
-	<div class="language-menu-list" role="listbox" aria-label={a11y.list} data-language-menu-list>
-		{languages.map((item) => (
-			<a class="language-menu-option" href={localizedPath(item, path)} role="option" aria-selected={item === lang}>
-				<span class="language-menu-flag" aria-hidden="true">{languageFlags[item]}</span>
-				<span>{languageLabels[item]}</span>
-			</a>
-		))}
-	</div>
-</div>
-
-<script is:inline>
-	if (!window.__arsenalLanguageMenuReady) {
-		window.__arsenalLanguageMenuReady = true;
-
-		// Save explicit language choice so auto-detect doesn't override it
-		document.querySelectorAll('.language-menu-option').forEach((link) => {
-			link.addEventListener('click', () => {
-				try {
-					const href = link.getAttribute('href') || '';
-					localStorage.setItem('arsenal-lang', href.startsWith('/en') ? 'en' : 'fr');
-				} catch {}
-			});
-		});
-
-		const closeLanguageMenus = (except) => {
-			document.querySelectorAll('[data-language-menu]').forEach((menu) => {
-				if (menu === except) return;
-				menu.classList.remove('is-open');
-				menu.querySelector('[data-language-menu-button]')?.setAttribute('aria-expanded', 'false');
-			});
-		};
-
-		document.addEventListener('click', (event) => {
-			const button = event.target.closest?.('[data-language-menu-button]');
-			const menu = event.target.closest?.('[data-language-menu]');
-
-			if (button && menu) {
-				event.stopPropagation();
-				const open = !menu.classList.contains('is-open');
-				closeLanguageMenus(menu);
-				menu.classList.toggle('is-open', open);
-				button.setAttribute('aria-expanded', String(open));
-				return;
-			}
-
-			if (!menu) closeLanguageMenus();
-		});
-
-		document.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape') {
-				const openMenu = document.querySelector('[data-language-menu].is-open');
-				closeLanguageMenus();
-				openMenu?.querySelector('[data-language-menu-button]')?.focus();
-			}
-		});
-	}
-</script>
+<nav class="lang-switch" aria-label={lang === 'fr' ? 'Langue' : 'Language'}>
+	{languages.map((item) => (
+		<a
+			href={localizedPath(item, path)}
+			hreflang={item}
+			lang={item}
+			aria-current={item === lang ? 'true' : undefined}
+			title={languageLabels[item]}
+		>
+			{item.toUpperCase()}
+		</a>
+	))}
+</nav>

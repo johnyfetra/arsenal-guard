@@ -13,7 +13,7 @@ _Critical rules and patterns to follow when implementing code. Focus on non-obvi
 | Styling | Tailwind CSS | ^3.4.19 |
 | Animations | GSAP + ScrollTrigger | ^3.15.0 |
 | Icons | lucide-astro | latest |
-| Fonts | @fontsource/inter, @fontsource/jetbrains-mono | self-hosted |
+| Fonts | @fontsource-variable/plus-jakarta-sans, @fontsource/inter, @fontsource/jetbrains-mono | self-hosted |
 | i18n | Custom (src/lib/i18n.ts copy object) | — |
 | Content | Astro Content Collections (MDX blog, MD services) | — |
 | Validation | Zod | — |
@@ -50,48 +50,27 @@ _Critical rules and patterns to follow when implementing code. Focus on non-obvi
 
 ### Animation Rules (GSAP System)
 
-The animation system lives in `src/scripts/animations.ts` — a single Vite-bundled module imported via `<script>` in `Layout.astro`.
+All scroll motion lives in `src/scripts/motion.ts`, imported once via `<script>` in `Layout.astro`. The hero bug-hunt game has its own `<script>` in `Hero.astro`.
 
-**Architecture — never break these invariants:**
-
-1. **One ScrollTrigger per `<section>`**, not per element. `onEnter` fires all elements in that section with staggered `delay`.
-2. **`gsap.set(el, { opacity: 1, x: 0, y: 0, scale: 1 })`** to show already-visible elements — NOT `clearProps`. CSS class `opacity:0` is not cleared by `clearProps` (inline styles override class rules; `clearProps` only removes inline styles).
-3. **Batch `getBoundingClientRect()` reads** before any loop — avoids layout thrashing.
-4. **`force3D: true`** globally — GPU compositing on all tweens.
-5. **`overwrite: 'auto'`** globally — prevents conflicting tweens.
-
-**Adding new animated elements:**
-
-- Add the element's selector to the `revealSelectors` array in the `is:inline` script at the bottom of `Layout.astro`
-- Add a matching `cfg()` branch in `animations.ts` if the element needs a custom animation style
-- Add `.reveal` class in CSS: `opacity: 0` initial state via `.reveal-ready .reveal { opacity: 0 }` in `globals.css`
-
-**Counter data attributes:**
-```html
-<!-- Simple: counts 0 → 5, displays "5+" -->
-<p data-counter="5" data-counter-suffix="+">5+</p>
-
-<!-- Range: counts 0 → 50%, snaps to "40–50%" on complete -->
-<p data-counter="50" data-counter-suffix="%" data-counter-final="40–50%">40–50%</p>
-
-<!-- Prefix: counts UTC+0 → UTC+3 -->
-<p data-counter="3" data-counter-prefix="UTC+">UTC+3</p>
-```
-
-**`prefers-reduced-motion`**: Respected — all elements immediately shown at opacity 1, no tweens run.
+- **Content visible by default.** The `<head>` inline script adds `.js-motion` to `<html>` only when `prefers-reduced-motion` is off. CSS hides `[data-reveal]` and `.hero-anim` only under `.js-motion`. A 3 s failsafe removes `.js-motion` if `motion.ts` never sets `window.__agMotion`.
+- **Hooks (data attributes, no class lists to maintain):**
+  - `data-reveal` → fade-up on scroll, batched with `ScrollTrigger.batch` so card rows stagger together. Don't nest `data-reveal` inside another `data-reveal`.
+  - `.hero-anim` → direct children stagger in on load (hero and `PageHeader`).
+  - `data-count="72"` → counts up once on enter. Keep the final value as the element text so it reads correctly without JS.
+  - `data-rail` → process line scrubbed with scroll.
+  - `data-float` → gentle infinite bob (badges).
+  - `data-speed="0.1"` → light parallax.
+- Never use `clearProps` to reveal; animate to explicit values (`opacity: 1, y: 0`).
+- Bug-hunt circles are CSS (`stroke-dashoffset` on `.bug.is-found`), so the game works even if GSAP fails.
 
 ### CSS / Styling Rules
 
-- **Theme**: default dark (`data-theme="dark"` on `<html>`), class-based toggle (`dark:` variant)
-- **Design tokens** (in `globals.css`):
-  - Primary navy: `#0F1F44`
-  - Accent orange: `#E67E22` — used for CTAs and highlights
-  - Dark bg: `#050B1A`
-  - Cream: `#FAFAF7` (light mode bg)
-- **`reveal-ready` class**: Added to `<html>` synchronously in HEAD inline script if `prefers-reduced-motion` is not set
-- **`.stat-number`**: Has `white-space: nowrap` — required to prevent `40–50%` breaking at the en-dash
-- **`.stack-pill`**: Transform managed by GSAP; opacity managed by CSS (`.reveal-ready .stack-pill { opacity: 0 }`)
-- **`will-change: transform`** on `.scroll-float` only — don't add it globally
+- **Theme**: light by default, follows `prefers-color-scheme` unless the user picked one (`localStorage.theme`). Toggle sets `data-theme` + `.dark` on `<html>`.
+- **Tokens** (RGB triplets in `globals.css`, exposed to Tailwind as `paper`, `sheet`, `ink`, `muted`, `deep`, `lime`, `critical`, `major`, `pass`): deep teal `#0A2526` bands, lime `#C6F068` accent (the colour of a passing test). Use `bg-ink/10`-style alpha modifiers.
+- **Fonts**: Plus Jakarta Sans (headings, buttons), Inter (body), JetBrains Mono (ticket IDs, metadata). All self-hosted via `@fontsource`.
+- **Building blocks**: `.band` (dark section, add `.band-grid` + `.rounded-band` for hero/page headers), `.card` / `.card-deep` / `.card-glass`, `.pill`, `.icon-dot`, `.btn btn-lime|btn-dark|btn-outline` (use `Button.astro`), `.float-badge`, `.stat-num`, `.marquee`.
+- **`@tailwind utilities` is the last line of `globals.css`** so utilities (`hidden`, `!px-4`) override component classes. Keep it last.
+- No text in images; the hero "illustration" is real HTML (the bug-hunt checkout).
 
 ### Code Quality Rules
 
@@ -126,10 +105,9 @@ npm run preview  # Preview production build
 |---|---|
 | Never use `clearProps` to show hidden elements | `clearProps` only removes GSAP inline styles — CSS class-based `opacity:0` survives. Use `gsap.set(el, { opacity: 1, ... })` instead |
 | Never hardcode user-visible text | Both FR/EN locales must match; missing key silently renders `undefined` |
-| Don't add `.reveal` to children of `.reveal` | `setupReveals()` filters out nested reveals; they'd be invisible forever |
+| Don't nest `data-reveal` | Batched reveals would animate the parent and child separately |
 | `is:inline` ≠ `<script>` | `is:inline` runs synchronously, can't import npm packages. Use `<script>` for GSAP and any npm import |
-| `data-counter-final` is required for range values | Without it, `40–50%` would display as `50%` after counter completes |
-| `white-space: nowrap` on stat numbers | En-dashes are line-break opportunities — long values wrap without it |
+| `@tailwind utilities` must stay last in `globals.css` | Otherwise `.btn` beats `hidden` and hidden buttons show on mobile |
 
 ---
 
@@ -148,4 +126,4 @@ This project uses **BMAD Method v6.8.0** with the BMM module. Agents and skills 
 **Key artifacts** in `_bmad-output/`:
 - `planning-artifacts/product-brief.md` — business brief, personas, pricing tiers
 
-Last Updated: 2026-06-11
+Last Updated: 2026-12-26

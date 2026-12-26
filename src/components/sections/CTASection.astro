@@ -1,76 +1,48 @@
 ---
-import ArrowRight from 'lucide-astro/ArrowRight';
 import Button from '../ui/Button.astro';
-import Container from '../ui/Container.astro';
-import { copy, routeMap, type Lang } from '../../lib/i18n';
+import { routeMap, type Lang } from '../../lib/i18n';
+import { site } from '../../lib/site';
+
 interface Props {
 	lang: Lang;
+	title?: string;
+	lead?: string;
 }
-const { lang } = Astro.props;
-const ctaMeta =
+const { lang, title, lead } = Astro.props;
+
+const c =
 	lang === 'fr'
 		? {
-				eyebrow: 'Avant votre prochaine livraison',
-				secondary: 'Voir les formules',
-				title: 'Faites tester vos parcours critiques avant que vos clients ne le fassent à votre place.',
-				lead: 'Décrivez votre besoin en quelques lignes : je reviens vers vous sous 24h avec un périmètre clair et un prix . Premier test possible dès 350 €, livré sous 72h.',
-				stats: [
-					{ value: '24h', label: 'Délai de réponse', counter: '24', suffix: 'h' },
-					{ value: 'dès 350 €', label: 'premier test' },
-					{ value: 'UTC+3', label: 'Overlap Europe' },
-				],
+				title: 'Parlez-moi de votre prochaine livraison.',
+				lead: 'Quelques lignes suffisent : le produit, la date, ce qui vous inquiète. Je réponds sous 24 heures ouvrées avec un périmètre et un prix.',
+				primary: 'Demander un devis',
+				or: 'ou écrire à',
 			}
 		: {
-				eyebrow: 'Before your next release',
-				secondary: 'See the plans',
-				title: 'Get your critical journeys tested before your customers do it for you.',
-				lead: 'Describe your need in a few lines: I get back to you within 24h with a clear scope and a price. First test from €350 , delivered within 72h.',
-				stats: [
-					{ value: '24h', label: 'Response time', counter: '24', suffix: 'h' },
-					{ value: 'from €350', label: 'first test' },
-					{ value: 'UTC+3', label: 'Europe overlap' },
-				],
+				title: 'Tell me about your next release.',
+				lead: 'A few lines are enough: the product, the date, what worries you. I reply within one business day with a scope and a price.',
+				primary: 'Request a quote',
+				or: 'or write to',
 			};
 ---
 
-<section class="cta-section relative overflow-hidden py-20 md:py-36">
-	<!-- grid overlay -->
-	<div class="cta-grid-overlay" aria-hidden="true"></div>
-
-	<Container class="relative z-10 text-center">
-		<p class="section-eyebrow justify-center reveal">{ctaMeta.eyebrow}</p>
-		<h2 class="cta-title mx-auto mt-5 max-w-3xl text-3xl font-extrabold md:text-5xl reveal" style="--reveal-delay:60ms">
-			{ctaMeta.title}
-		</h2>
-		<p class="cta-copy mx-auto mt-5 max-w-2xl reveal" style="--reveal-delay:120ms">
-			{ctaMeta.lead}
-		</p>
-
-		<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row reveal" style="--reveal-delay:180ms">
-			<Button href={routeMap.quote} lang={lang}>
-				{copy[lang].nav.quote}
-				<ArrowRight class="size-4" />
-			</Button>
-			<Button href={routeMap.contact} lang={lang} variant="secondary">
-				{ctaMeta.secondary}
-			</Button>
+<section class="wrap pb-20 md:pb-28" aria-labelledby="cta-title">
+	<div class="band band-grid relative overflow-hidden rounded-[2rem] px-6 py-14 md:rounded-[2.5rem] md:px-16 md:py-20">
+		<div class="grid items-center gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+			<div>
+				<h2 id="cta-title" class="h-section" data-reveal>{title ?? c.title}</h2>
+				<p class="lead mt-5 muted" data-reveal>{lead ?? c.lead}</p>
+			</div>
+			<div class="flex flex-col items-start gap-4 lg:items-end" data-reveal>
+				<Button href={routeMap.quote} lang={lang} variant="lime">{c.primary}</Button>
+				<p class="text-sm muted">
+					{c.or} <a class="link text-white" href={`mailto:${site.email}`}>{site.email}</a>
+				</p>
+			</div>
 		</div>
-
-		<!-- micro-stats -->
-		<div
-			class="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-6 border-t border-white/15 pt-8 md:mt-16 md:gap-x-12 md:pt-12 reveal"
-			style="--reveal-delay:220ms"
-		>
-			{
-				ctaMeta.stats.map(({ value, label, counter, suffix }) => (
-					<div class="text-center">
-						<p class="text-2xl font-extrabold text-white" data-counter={counter} data-counter-suffix={suffix}>
-							{value}
-						</p>
-						<p class="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/50">{label}</p>
-					</div>
-				))
-			}
-		</div>
-	</Container>
+		<svg class="pointer-events-none absolute -right-16 -top-16 size-72" style="color: rgb(198 240 104 / 0.12)" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="18" aria-hidden="true" data-speed="0.15">
+			<circle cx="85" cy="85" r="55"></circle>
+			<path d="M125 125l50 50" stroke-linecap="round"></path>
+		</svg>
+	</div>
 </section>

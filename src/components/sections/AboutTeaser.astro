@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Target from 'lucide-astro/Target';
+import Handshake from 'lucide-astro/Handshake';
+import Button from '../ui/Button.astro';
+import portrait from '../../assets/images/johny-fetramalala.jpg';
+import { routeMap, type Lang } from '../../lib/i18n';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+
+const c =
+	lang === 'fr'
+		? {
+				pill: 'Qui teste ?',
+				title: 'Un QA senior, sans le recrutement.',
+				lead: 'Je m’appelle Johny. Depuis plus de cinq ans, je teste des produits web pour des marques comme Chanel ou Sodexo et pour des SaaS européens. Avec Arsenal Guard, je mets ce regard au service des équipes qui livrent vite et ne veulent pas recruter un QA à temps plein.',
+				blocks: [
+					['Mon approche', 'Tester comme vos utilisateurs, puis comme quelqu’un qui cherche à casser le produit.'],
+					['Mon engagement', 'Un prix connu d’avance, un rapport lisible, aucune dépendance à la fin.'],
+				],
+				cta: 'En savoir plus sur moi',
+				stats: [
+					['5', '+', 'ans de QA sur des produits web'],
+					['72', 'h', 'pour recevoir votre rapport'],
+					['350', '€', 'pour une première recette'],
+					['2', 'h', 'de décalage max. avec Paris'],
+				],
+				caption: 'Basé à Antananarivo, UTC+3',
+			}
+		: {
+				pill: 'Who tests?',
+				title: 'A senior QA, without the hiring.',
+				lead: 'I’m Johny. For more than five years I have tested web products for brands like Chanel and Sodexo and for European SaaS companies. Arsenal Guard puts that outside eye at the service of teams that ship fast and do not want a full-time QA hire.',
+				blocks: [
+					['My approach', 'Test like your users, then like someone trying to break the product.'],
+					['My commitment', 'A price known upfront, a readable report, no lock-in at the end.'],
+				],
+				cta: 'More about me',
+				stats: [
+					['5', '+', 'years of web QA'],
+					['72', 'h', 'to get your report'],
+					['350', '€', 'for a first test pass'],
+					['2', 'h', 'max. time gap with Paris'],
+				],
+				caption: 'Based in Antananarivo, UTC+3',
+			};
+const icons = [Target, Handshake];
+---
+
+<section class="section">
+	<div class="wrap grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+		<div class="relative" data-reveal>
+			<div class="photo-card aspect-[4/5] max-w-md">
+				<Image src={portrait} alt={lang === 'fr' ? 'Portrait de Johny Fetramalala' : 'Portrait of Johny Fetramalala'} widths={[450, 900]} sizes="(min-width: 1024px) 28rem, 100vw" data-speed="0.06" class="scale-110" />
+			</div>
+			<div class="float-badge float-badge--lime -bottom-6 right-0 sm:right-8 lg:-right-4" data-float>
+				<p class="font-display text-sm font-bold">{c.caption}</p>
+			</div>
+		</div>
+
+		<div>
+			<p class="pill" data-reveal><span class="pill-dot">?</span>{c.pill}</p>
+			<h2 class="h-section mt-6" data-reveal>{c.title}</h2>
+			<p class="lead mt-6 muted" data-reveal>{c.lead}</p>
+			<div class="mt-10 grid gap-4 sm:grid-cols-2">
+				{
+					c.blocks.map(([h, p], i) => {
+						const Icon = icons[i];
+						return (
+							<div class="card card-hover !p-6" data-reveal>
+								<span class="icon-dot icon-dot--soft">
+									<Icon class="size-5" aria-hidden="true" />
+								</span>
+								<h3 class="h-card mt-5">{h}</h3>
+								<p class="mt-2 text-[0.9375rem] muted">{p}</p>
+							</div>
+						);
+					})
+				}
+			</div>
+			<div class="mt-10" data-reveal>
+				<Button href={routeMap.about} lang={lang} variant="dark">{c.cta}</Button>
+			</div>
+		</div>
+	</div>
+
+	<div class="wrap mt-20 md:mt-28">
+		<dl class="grid gap-y-10 border-y border-ink/10 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-ink/10">
+			{
+				c.stats.map(([n, unit, label]) => (
+					<div class="lg:px-8 lg:first:pl-0" data-reveal>
+						<dt class="sr-only">{label}</dt>
+						<dd>
+							<p class="stat-num">
+								<span data-count={n}>{n}</span>
+								<sup>{unit}</sup>
+							</p>
+							<p class="mt-3 max-w-[14rem] text-[0.9375rem] muted" aria-hidden="true">{label}</p>
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>

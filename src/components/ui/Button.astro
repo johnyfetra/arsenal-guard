@@ -4,35 +4,42 @@ import { localizedPath, type Lang } from '../../lib/i18n';
 interface Props {
 	href?: string;
 	lang?: Lang;
-	variant?: 'primary' | 'secondary' | 'ghost';
+	variant?: 'lime' | 'dark' | 'outline';
 	type?: 'button' | 'submit';
+	/** Show the round arrow badge (default true). */
+	icon?: boolean;
 	class?: string;
+	target?: string;
 }
 
-const { href, lang = 'fr', variant = 'primary', type = 'button', class: className = '' } = Astro.props;
-const base =
-	'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition hover:-translate-y-0.5';
-const variants = {
-	primary: 'btn-animated-border bg-gradient-to-r from-orange-500 to-orange-400 text-white shadow-glow hover:from-orange-600 hover:to-orange-500',
-	secondary: 'border border-orange-400/50 text-orange-400 hover:border-orange-400 hover:bg-orange-400/10',
-	ghost: 'text-current underline decoration-orange-400/50 underline-offset-8 hover:text-orange-400',
-};
-const classes = `${base} ${variants[variant]} ${className}`;
-const resolvedHref = href
-	? /^(https?:|mailto:|tel:|#)/.test(href)
-		? href
-		: localizedPath(lang, href)
-	: undefined;
+const { href, lang = 'fr', variant = 'dark', type = 'button', icon = true, class: className = '', target } = Astro.props;
+const classes = `btn btn-${variant} ${icon ? '' : 'btn--plain'} ${className}`;
+const resolvedHref = href ? (/^(https?:|mailto:|tel:|#)/.test(href) ? href : localizedPath(lang, href)) : undefined;
+const external = target === '_blank';
 ---
 
 {
 	resolvedHref ? (
-		<a class={classes} href={resolvedHref}>
+		<a class={classes} href={resolvedHref} target={target} rel={external ? 'noopener' : undefined}>
 			<slot />
+			{icon && (
+				<span class="btn-icon" aria-hidden="true">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M3 8h10M9 4l4 4-4 4" />
+					</svg>
+				</span>
+			)}
 		</a>
 	) : (
 		<button class={classes} type={type}>
 			<slot />
+			{icon && (
+				<span class="btn-icon" aria-hidden="true">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M3 8h10M9 4l4 4-4 4" />
+					</svg>
+				</span>
+			)}
 		</button>
 	)
 }

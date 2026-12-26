@@ -101,7 +101,7 @@ function buildText(title: string, rows: DetailRow[]) {
 		'',
 		...rows.map(([label, value]) => `${label}: ${displayValue(value)}`),
 		'',
-		'Envoyé depuis arsenalguard.com',
+		'Envoyé depuis qa.johnyftr.com',
 	].join('\n');
 }
 
@@ -125,7 +125,7 @@ function buildHtml(title: string, rows: DetailRow[]) {
 					<h1 style="margin:0;font-size:22px;line-height:1.25;">${escapeHtml(title)}</h1>
 				</div>
 				<table style="width:100%;border-collapse:collapse;">${items}</table>
-				<p style="margin:0;padding:18px 24px;color:#6b7280;font-size:12px;">Envoyé depuis arsenalguard.com</p>
+				<p style="margin:0;padding:18px 24px;color:#6b7280;font-size:12px;">Envoyé depuis qa.johnyftr.com</p>
 			</div>
 		</div>
 	`;

@@ -1,5 +1,5 @@
 ---
-import Container from '../ui/Container.astro';
+import { Image } from 'astro:assets';
 import chanelLogo from '../../assets/logos/chanel.png';
 import ecomundoLogo from '../../assets/logos/ecomundo.png';
 import hexaglobeLogo from '../../assets/logos/hexaglobe.png';
@@ -8,62 +8,36 @@ import sodexoLogo from '../../assets/logos/sodexo.png';
 import type { Lang } from '../../lib/i18n';
 
 interface Props {
-	lang?: Lang;
+	lang: Lang;
 }
-const { lang = 'fr' } = Astro.props;
+const { lang } = Astro.props;
 
 const clients = [
-	{ name: 'Chanel', logo: chanelLogo, color: '#111111' },
-	{ name: 'Sodexo', logo: sodexoLogo, color: '#263c89' },
-	{ name: 'Hexaglobe', logo: hexaglobeLogo, color: '#178fcf' },
-	{ name: 'Ecomundo', logo: ecomundoLogo, color: '#2f9f5b' },
-	{ name: 'Les Aligneurs Francais', logo: lafLogo, color: '#d9252a' },
+	{ name: 'Chanel', logo: chanelLogo },
+	{ name: 'Sodexo', logo: sodexoLogo },
+	{ name: 'Hexaglobe', logo: hexaglobeLogo },
+	{ name: 'Ecomundo', logo: ecomundoLogo },
+	{ name: 'Les Aligneurs Français', logo: lafLogo },
 ];
-const loopItems = [...clients, ...clients, ...clients];
 ---
 
-<section class="overflow-hidden py-10 md:py-14">
-	<Container>
-		<p
-			class="logo-cloud-title mx-auto max-w-4xl text-center text-xl font-extrabold uppercase tracking-[0.24em] text-current md:text-2xl"
-		>
-			{lang === 'fr' ? 'Expérience terrain sur des produits où une régression coûte cher' : 'Field experience on products where a regression costs real money'}
+<section class="section--tight pt-14" aria-labelledby="clients-label">
+	<div class="wrap">
+		<p id="clients-label" class="text-center text-sm font-semibold muted">
+			{lang === 'fr' ? 'Des produits sur lesquels j’ai travaillé' : 'Products I have worked on'}
 		</p>
-		<p class="mx-auto mt-3 max-w-2xl text-center text-sm text-muted">
-			{lang === 'fr'
-				? 'Chanel · Sodexo · Hexaglobe · Ecomundo · Les Aligneurs Français — e-commerce, SaaS et plateformes digitales exigeantes.'
-				: 'Chanel · Sodexo · Hexaglobe · Ecomundo · Les Aligneurs Français — e-commerce, SaaS and demanding digital platforms.'}
-		</p>
-	</Container>
-	<div
-		class="logo-marquee mt-9"
-		aria-label={lang === 'fr' ? 'Références clients Arsenal Guard' : 'Arsenal Guard client references'}
-	>
-		<div class="logo-marquee-track">
-			{
-				loopItems.map((client) => (
-					<div class="client-logo" style={`--logo-color: ${client.color}`}>
-						<img
-							class="client-logo-image"
-							src={client.logo.src}
-							alt={`Logo ${client.name}`}
-							loading="lazy"
-							decoding="async"
-						/>
-					</div>
-				))
-			}
-		</div>
 	</div>
-	<div class="logo-marquee logo-marquee--reverse mt-4" aria-hidden="true">
-		<div class="logo-marquee-track">
+	<div class="marquee mt-8">
+		<ul class="marquee-track clients items-center">
 			{
-				loopItems.map((client) => (
-					<div class="client-logo" style={`--logo-color: ${client.color}`}>
-						<img class="client-logo-image" src={client.logo.src} alt="" loading="lazy" decoding="async" />
-					</div>
-				))
+				[0, 1, 2, 3].map((copy) =>
+					clients.map((c) => (
+						<li class="px-8 md:px-12" aria-hidden={copy > 0 ? 'true' : undefined}>
+							<Image src={c.logo} alt={copy === 0 ? c.name : ''} height={64} densities={[1, 2]} loading="lazy" />
+						</li>
+					)),
+				)
 			}
-		</div>
+		</ul>
 	</div>
 </section>

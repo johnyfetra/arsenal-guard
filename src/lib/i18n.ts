@@ -6,11 +6,6 @@ export const languageLabels: Record<Lang, string> = {
 	en: 'English',
 };
 
-export const languageFlags: Record<Lang, string> = {
-	fr: '🇫🇷',
-	en: '🇬🇧',
-};
-
 export const defaultLang: Lang = 'fr';
 
 export function langPrefix(lang: Lang) {
@@ -33,33 +28,31 @@ export function detectLangFromSlug(slug?: string): { lang: Lang; path: string } 
 
 type CopyShape = {
 	nav: Record<string, string>;
-	hero: Record<string, string>;
-	sections: Record<string, string>;
 	descriptions: Record<string, string>;
 };
 
 const pageTitles: Record<Lang, Record<string, string>> = {
 	fr: {
-		home: "Arsenal Guard — Test manuel & audit QA à la demande, sans engagement",
-		services: "Services QA — test manuel, audit, automatisation E2E",
-		about: "À propos d'Arsenal Guard — QA senior à la demande depuis Madagascar",
-		cases: "Réalisations QA",
-		blog: "Blog QA — tests, automatisation et qualité logicielle",
-		quote: "Demander un devis QA — réponse sous 24h",
-		contact: "Contact Arsenal Guard",
-		legal: "Mentions légales",
-		privacy: "Politique de confidentialité",
+		home: 'Arsenal Guard — Tests manuels et audit QA à la demande',
+		services: 'Services et tarifs QA',
+		about: 'À propos — Johny Fetramalala, QA engineer',
+		cases: 'Réalisations',
+		blog: 'Blog QA',
+		quote: 'Demander un devis',
+		contact: 'Contact',
+		legal: 'Mentions légales',
+		privacy: 'Politique de confidentialité',
 	},
 	en: {
-		home: "Arsenal Guard — Manual testing & QA audit on demand, no commitment",
-		services: "QA services — manual testing, audit, E2E automation",
-		about: "About Arsenal Guard — Senior QA on demand from Madagascar",
-		cases: "QA case studies",
-		blog: "QA blog — testing, automation and software quality",
-		quote: "Request a QA quote — reply within 24h",
-		contact: "Contact Arsenal Guard",
-		legal: "Legal notice",
-		privacy: "Privacy policy",
+		home: 'Arsenal Guard — Manual testing and QA audits on demand',
+		services: 'QA services and pricing',
+		about: 'About — Johny Fetramalala, QA engineer',
+		cases: 'Work',
+		blog: 'QA blog',
+		quote: 'Request a quote',
+		contact: 'Contact',
+		legal: 'Legal notice',
+		privacy: 'Privacy policy',
 	},
 };
 
@@ -73,38 +66,18 @@ export const copy = {
 			contact: 'Contact',
 			quote: 'Demander un devis',
 		},
-		hero: {
-			badge: 'Test manuel · Rapport sous 72h · Sans engagement',
-			title: 'Vos bugs détectés avant vos utilisateurs.',
-			accent: 'Rapport priorisé livré sous 72h.',
-			subtitle:
-				"Toutes les entreprises n'ont pas besoin d'un QA à temps plein. Parfois, il suffit d'un regard externe ciblé — audit, tests manuels, couverture des parcours critiques — pour sécuriser une livraison sans recruter.",
-			primary: 'Demander un audit',
-			secondary: 'Voir les formules',
-			trust: "5+ ans d'expérience · Chanel, Sodexo et SaaS européens · Dès 350 € · Sans engagement",
-		},
-		sections: {
-			value: 'Un QA à la demande, sans recrutement',
-			how: 'Une intervention courte qui apporte une vraie valeur',
-			stack: 'Stack QA moderne, framework-agnostique',
-			pricing: 'Formules test manuel',
-			faq: 'Questions fréquentes',
-			cta: 'Faites tester vos parcours critiques.',
-			ctaLead:
-				'Décrivez votre besoin en quelques lignes. Je reviens vers vous sous 24h avec un périmètre clair et un prix .',
-		},
 		descriptions: {
-			home: "Arsenal Guard — test manuel, audit QA et automatisation E2E à la demande, sans engagement. Rapport priorisé sous 72h. Dès 350 €.",
+			home: 'Tests manuels, audit QA et automatisation E2E à la demande, par un QA engineer senior. Rapport priorisé sous 72 h, dès 350 €, sans engagement.',
 			services:
-				"Test manuel ponctuel, audit QA, automatisation E2E et forfaits mensuels — un QA senior à la demande pour les équipes qui veulent livrer sans recruter.",
+				'Recette express, audit QA, mise en place Playwright ou Cypress, forfait mensuel ou QA dédié. Tarifs publics, sans engagement.',
 			about:
-				"Arsenal Guard, c'est Johny Fetramalala, QA Engineer senior basé à Madagascar. 5+ ans d'expérience, francophone natif, 40-50 % moins cher qu'un QA européen, disponible à la demande.",
-			cases: "Les réalisations Arsenal Guard seront publiées après validation client.",
-			blog: "Guides concrets pour mieux piloter la qualité logicielle, les tests E2E et l'automatisation QA.",
-			quote: "Décrivez votre besoin QA et recevez une proposition sous 24h ouvrées.",
-			contact: "Contactez Arsenal Guard pour un audit QA, un test manuel ou une mission d'automatisation.",
-			legal: "Mentions légales et informations éditeur du site Arsenal Guard.",
-			privacy: "Politique de confidentialité et traitement des données de contact.",
+				'Johny Fetramalala, QA engineer senior basé à Antananarivo. Plus de cinq ans de tests sur des produits web pour Chanel, Sodexo et des SaaS européens.',
+			cases: 'Les études de cas sont publiées après accord des clients.',
+			blog: 'Articles pratiques sur les tests E2E, les tests instables, la CI et la qualité logicielle.',
+			quote: 'Décrivez votre besoin QA en quatre étapes. Réponse avec un périmètre et un prix sous 24 h ouvrées.',
+			contact: 'Une question sur un test, un audit ou une mission QA ? Écrivez-moi, je réponds sous 24 h ouvrées.',
+			legal: 'Mentions légales du site qa.johnyftr.com : éditeur, hébergeur, propriété intellectuelle.',
+			privacy: 'Comment les données envoyées via les formulaires de qa.johnyftr.com sont traitées et conservées.',
 		},
 	},
 	en: {
@@ -116,37 +89,18 @@ export const copy = {
 			contact: 'Contact',
 			quote: 'Request a quote',
 		},
-		hero: {
-			badge: 'Manual testing · Report in 72h · No commitment',
-			title: 'Your bugs caught before your users do.',
-			accent: 'Prioritized report delivered in 72h.',
-			subtitle:
-				"Not every company needs a full-time QA engineer. Sometimes a targeted external review — audit, manual testing, critical journey coverage — is all it takes to ship safely without hiring.",
-			primary: 'Request an audit',
-			secondary: 'See the plans',
-			trust: '5+ years experience · Chanel, Sodexo and European SaaS · From €350 No commitment',
-		},
-		sections: {
-			value: 'QA on demand, no hiring required',
-			how: 'A short intervention that delivers real value',
-			stack: 'Modern QA stack, framework-agnostic',
-			pricing: 'Manual test plans',
-			faq: 'FAQ',
-			cta: 'Get your critical journeys tested.',
-			ctaLead: 'Describe your need in a few lines. I get back to you within 24h with a clear scope and a price.',
-		},
 		descriptions: {
-			home: 'Arsenal Guard — manual testing, QA audit and E2E automation on demand, no commitment. Prioritized report in 72h. From €350 .',
+			home: 'Manual testing, QA audits and E2E automation on demand, by a senior QA engineer. Prioritized report within 72h, from €350, no commitment.',
 			services:
-				'One-off manual testing, QA audit, E2E automation and monthly retainers — a senior QA on demand for teams that want to ship without hiring.',
+				'Express test pass, QA audit, Playwright or Cypress setup, monthly plan or dedicated QA. Public pricing, no commitment.',
 			about:
-				'Arsenal Guard is Johny Fetramalala, a senior QA Engineer based in Madagascar. 5+ years experience, native French speaker, 40-50% less than a European QA, available on demand.',
-			cases: 'Arsenal Guard case studies will be published after client approval.',
-			blog: 'Practical guides for better software quality, E2E tests and QA automation.',
-			quote: 'Describe your QA needs and receive a proposal within one business day.',
-			contact: 'Contact Arsenal Guard for a QA audit, manual testing or an automation mission.',
-			legal: 'Legal notice and publisher information for Arsenal Guard.',
-			privacy: 'Privacy policy and contact data processing information.',
+				'Johny Fetramalala, senior QA engineer based in Antananarivo. Five-plus years testing web products for Chanel, Sodexo and European SaaS companies.',
+			cases: 'Case studies are published once clients approve them.',
+			blog: 'Practical articles on E2E testing, flaky tests, CI and software quality.',
+			quote: 'Describe your QA need in four steps. You get a scope and a price within one business day.',
+			contact: 'A question about testing, an audit or a QA engagement? Write to me, I reply within one business day.',
+			legal: 'Legal notice for qa.johnyftr.com: publisher, host, intellectual property.',
+			privacy: 'How data sent through the forms on qa.johnyftr.com is processed and stored.',
 		},
 	},
 } satisfies Record<Lang, CopyShape>;

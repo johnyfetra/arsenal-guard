@@ -1,119 +1,102 @@
 ---
-import Container from '../ui/Container.astro';
-import type { Lang } from '../../lib/i18n';
+import Button from '../ui/Button.astro';
+import { routeMap, type Lang } from '../../lib/i18n';
+
 interface Props {
 	lang: Lang;
-	items?: string[][];
+	items?: [string, string][];
 }
 const { lang, items: passedItems } = Astro.props;
-const localizedFaq =
+
+const defaults: Record<Lang, [string, string][]> = {
+	fr: [
+		[
+			'Faut-il me donner accès au code source ?',
+			'Pas pour un test manuel ou un audit : un accès à votre environnement de test, ou à la production avec un compte dédié, suffit. L’accès au code devient utile pour l’automatisation.',
+		],
+		[
+			'En combien de temps pouvez-vous commencer ?',
+			'Souvent dès le lendemain de l’appel de cadrage. Je vous indique toujours une date de début et une date de livraison avant de commencer.',
+		],
+		[
+			'Que contient exactement le rapport ?',
+			'Chaque bug classé Critique, Majeur, Mineur ou Cosmétique, avec étapes de reproduction, environnement et capture annotée. Plus une matrice de ce qui a été testé et un ordre de correction conseillé.',
+		],
+		[
+			'Comment garantissez-vous la confidentialité ?',
+			'Je signe un NDA avant de commencer si vous le souhaitez. J’utilise des comptes de test dédiés, avec les droits minimum, et je ne partage aucune de vos données.',
+		],
+		[
+			'Comment se passe le travail à distance depuis Madagascar ?',
+			'Madagascar est à UTC+3 : une à deux heures d’avance sur Paris. Je travaille sur vos horaires de bureau, en français ou en anglais, dans vos outils (Slack, Teams, Jira, Linear).',
+		],
+		[
+			'Quand se fait le paiement ?',
+			'Pour une recette express, après la livraison du rapport. Pour les autres missions, les modalités sont précisées dans le devis.',
+		],
+		[
+			'Les tests automatisés restent-ils chez nous ?',
+			'Oui. Le code est dans votre dépôt, avec une documentation pour que vos développeurs continuent sans moi.',
+		],
+	],
+	en: [
+		[
+			'Do you need access to the source code?',
+			'Not for manual testing or an audit: access to your test environment, or production with a dedicated account, is enough. Code access becomes useful for automation.',
+		],
+		[
+			'How soon can you start?',
+			'Often the day after the scoping call. I always give you a start date and a delivery date before work begins.',
+		],
+		[
+			'What exactly is in the report?',
+			'Every bug rated Critical, Major, Minor or Cosmetic, with reproduction steps, environment and an annotated screenshot. Plus a matrix of what was tested and a suggested fix order.',
+		],
+		[
+			'How do you protect confidentiality?',
+			'I sign an NDA before starting if you want one. I use dedicated test accounts with minimum rights and never share your data.',
+		],
+		[
+			'How does remote work from Madagascar go?',
+			'Madagascar is UTC+3: one to two hours ahead of Paris. I work during your office hours, in English or French, in your tools (Slack, Teams, Jira, Linear).',
+		],
+		[
+			'When do we pay?',
+			'For an express test pass, after the report is delivered. For other engagements, terms are set out in the quote.',
+		],
+		[
+			'Do the automated tests stay with us?',
+			'Yes. The code lives in your repository, with documentation so your developers carry on without me.',
+		],
+	],
+};
+
+const items = passedItems ?? defaults[lang];
+const c =
 	lang === 'fr'
-		? [
-				[
-					'Quand faut-il appeler Arsenal Guard ?',
-					"Avant une release sensible, quand la CI ne suffit plus, quand une suite E2E devient instable, ou quand votre équipe a besoin d'un regard QA externe sans recrutement.",
-				],
-				[
-					'Avez-vous besoin du code source ?',
-					"Pas toujours. Une reconnaissance QA peut démarrer avec un accès staging. L'accès code devient utile pour l'automatisation, la maintenabilité et l'intégration CI/CD.",
-				],
-				[
-					'Comment travaillez-vous à distance depuis Madagascar ?',
-					'Avec un overlap Europe confortable, des points courts, un backlog visible, des accès limités et des livrables directement exploitables par votre équipe.',
-				],
-				[
-					'Les tests restent-ils chez nous ?',
-					'Oui. Les conventions, fixtures, selectors et rapports sont faits pour que vos développeurs puissent reprendre la suite sans dépendance.',
-				],
-				[
-					'Que se passe-t-il si un risque est critique ?',
-					'Il est signalé rapidement, documenté avec preuves, puis classé pour décision : blocage release, correction prioritaire, garde-fou CI ou surveillance.',
-				],
-				[
-					'Comment protégez-vous la confidentialité ?',
-					'NDA possible, principe du moindre privilège, comptes dédiés, accès limités et aucune diffusion de données client.',
-				],
-				[
-					'Peut-on commencer par une petite mission ?',
-					"Oui. Le QA Snapshot ou l'Express QA Audit sont conçus pour ouvrir le terrain rapidement avant d'automatiser ou de passer en garde mensuelle.",
-				],
-				[
-					'Comment choisir ponctuel ou mensuel ?',
-					'Ponctuel pour cartographier ou débloquer un risque précis. Mensuel pour tenir une cadence release continue avec un signal qualité régulier.',
-				],
-			]
-		: [
-				[
-					'When should we call Arsenal Guard?',
-					'Before a sensitive release, when CI is no longer enough, when an E2E suite gets unstable, or when your team needs an external QA eye without hiring.',
-				],
-				[
-					'Do you need source-code access?',
-					'Not always. QA recon can start with staging access. Code access becomes useful for automation, maintainability and CI/CD integration.',
-				],
-				[
-					'How does remote work from Madagascar happen?',
-					'With comfortable European overlap, short checkpoints, a visible backlog, limited access and deliverables your team can use immediately.',
-				],
-				[
-					'Do the tests stay with us?',
-					'Yes. Conventions, fixtures, selectors and reports are designed so your developers can own the suite without dependency.',
-				],
-				[
-					'What happens when a risk is critical?',
-					'It is raised quickly, documented with evidence, then ranked for decision: release block, priority fix, CI guardrail or monitoring.',
-				],
-				[
-					'How do you protect confidentiality?',
-					'NDA available, least-privilege access, dedicated accounts, limited permissions and no sharing of client data.',
-				],
-				[
-					'Can we start with a small mission?',
-					'Yes. QA Snapshot and Express QA Audit are designed to open the terrain quickly before automation or a monthly guard plan.',
-				],
-				[
-					'How do we choose one-off or monthly?',
-					'One-off is best to map or unblock a precise risk. Monthly is best for continuous release cadence and regular quality signal.',
-				],
-			];
-const items = passedItems ?? localizedFaq;
-const contactHref = lang === 'fr' ? 'contact' : '/en/contact';
+		? { label: 'Questions', title: 'Ce qu’on me demande avant de commencer.', other: 'Une autre question ?', write: 'Écrivez-moi' }
+		: { label: 'Questions', title: 'What people ask before we start.', other: 'Another question?', write: 'Write to me' };
 ---
 
-<section id="rules-of-engagement" class="faq-section relative overflow-hidden py-16 md:py-32">
-	<div class="faq-section-angle" aria-hidden="true"></div>
-
-	<Container>
-		<div class="mb-10 grid gap-6 md:mb-14 md:grid-cols-[1fr_auto] md:items-end">
-			<div>
-				<p class="section-eyebrow">{lang === 'fr' ? "Règles d'engagement" : 'Rules of engagement'}</p>
-				<h2 class="mt-4 text-3xl font-extrabold md:text-5xl">
-					{
-						lang === 'fr'
-							? "Les questions à clarifier avant d'ouvrir le canal QA."
-							: 'Questions to clarify before opening the QA channel.'
-					}
-				</h2>
+<section class="section" aria-labelledby="faq-title">
+	<div class="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+		<div class="lg:sticky lg:top-28 lg:self-start">
+			<p class="pill" data-reveal><span class="pill-dot">?</span>{c.label}</p>
+			<h2 id="faq-title" class="h-section mt-6" data-reveal>{c.title}</h2>
+			<p class="mt-6 muted" data-reveal>{c.other}</p>
+			<div class="mt-6" data-reveal>
+				<Button href={routeMap.contact} lang={lang} variant="dark">{c.write}</Button>
 			</div>
-			<p class="max-w-xs text-sm text-muted leading-relaxed" data-reveal>
-				{lang === 'fr' ? 'Une question non couverte ?' : 'Question not covered?'}
-				<a href={contactHref} class="text-orange-400 hover:underline"
-					>{lang === 'fr' ? 'Écrivez-nous.' : 'Contact us.'}</a
-				>
-			</p>
 		</div>
-
-		<div class="grid gap-3 md:grid-cols-2">
+		<div class="faq" data-reveal>
 			{
-				items.map(([question, answer], index) => (
-					<div class="faq-item reveal" style={`--reveal-delay:${index * 40}ms`}>
-						<details>
-							<summary class="faq-item summary">{question}</summary>
-							<p class="faq-answer">{answer}</p>
-						</details>
-					</div>
+				items.map(([q, a], i) => (
+					<details open={i === 0}>
+						<summary>{q}</summary>
+						<p>{a}</p>
+					</details>
 				))
 			}
 		</div>
-	</Container>
+	</div>
 </section>

@@ -1,7 +1,7 @@
 ---
 import ThemeToggle from '../ui/ThemeToggle.astro';
+import Logo from '../ui/Logo.astro';
 import LanguageSwitcher from '../i18n/LanguageSwitcher.astro';
-import Button from '../ui/Button.astro';
 import { copy, localizedPath, routeMap, type Lang } from '../../lib/i18n';
 
 interface Props {
@@ -15,150 +15,99 @@ const t = copy[lang];
 const nav = [
 	[t.nav.services, routeMap.services],
 	[t.nav.about, routeMap.about],
-	[t.nav.cases, routeMap.cases],
 	[t.nav.blog, routeMap.blog],
 	[t.nav.contact, routeMap.contact],
 ];
 
-// Strip locale prefix to get canonical route for active-state detection.
-const routePath = path.replace(/^\/en\b/, '').replace(/^\/|\/$/g, '');
-const normalizeHref = (href: string) => href.replace(/^\/|\/$/g, '');
-const isCurrent = (href: string) => normalizeHref(href) === routePath;
-const isActive = (href: string) => {
-	const normalizedHref = normalizeHref(href);
-	return normalizedHref === '' ? routePath === '' : routePath === normalizedHref || routePath.startsWith(`${normalizedHref}/`);
-};
+const routePath = path.replace(/^\/|\/$/g, '');
+const isActive = (href: string) => routePath === href || routePath.startsWith(`${href}/`);
 
 const a11y =
 	lang === 'fr'
-		? { skip: 'Aller au contenu', nav: 'Navigation principale', menuOpen: 'Ouvrir le menu' }
-		: { skip: 'Skip to content', nav: 'Main navigation', menuOpen: 'Open menu' };
+		? { skip: 'Aller au contenu', nav: 'Navigation principale', menu: 'Menu' }
+		: { skip: 'Skip to content', nav: 'Main navigation', menu: 'Menu' };
 ---
 
 <a
-	class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-orange-500 focus:px-4 focus:py-2 focus:text-white"
-	href="#main"
->{a11y.skip}</a>
+	class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-lime focus:px-4 focus:py-2 focus:text-deep"
+	href="#main">{a11y.skip}</a
+>
 
 <header class="site-header" data-site-header>
-	<div class="nav-inner">
-
-		<!-- Brand -->
-		<a href={localizedPath(lang, '/')} class="nav-brand" aria-label="Arsenal Guard">
-			<img
-				src="/logo.png"
-				width="36"
-				height="36"
-				alt=""
-				class="nav-logo"
-				loading="eager"
-				decoding="async"
-			/>
-			<span class="nav-wordmark">Arsenal<span class="nav-wordmark-accent">Guard</span></span>
+	<div class="wrap flex h-full items-center justify-between gap-6">
+		<a href={localizedPath(lang, '/')} class="brand" aria-label="Arsenal Guard — accueil">
+			<Logo />
+			<span>Arsenal Guard</span>
 		</a>
 
-		<!-- Desktop links -->
-		<nav class="nav-links-desktop" aria-label={a11y.nav}>
-			{nav.map(([label, href]) => (
-				<a
-					class:list={['nav-link', { 'nav-link--active': isActive(href) }]}
-					href={localizedPath(lang, href)}
-					aria-current={isCurrent(href) ? 'page' : isActive(href) ? 'location' : undefined}
-				>
-					{label}
-				</a>
-			))}
+		<nav class="nav-pill hidden md:flex" aria-label={a11y.nav}>
+			{
+				nav.map(([label, href]) => (
+					<a class="nav-link" href={localizedPath(lang, href)} aria-current={isActive(href) ? 'page' : undefined}>
+						{label}
+					</a>
+				))
+			}
 		</nav>
 
-		<!-- Right controls -->
-		<div class="nav-controls">
-
+		<div class="flex items-center gap-1 sm:gap-2">
 			<div class="hidden sm:block"><LanguageSwitcher lang={lang} path={path} /></div>
 			<ThemeToggle lang={lang} />
-
-			<Button href={routeMap.quote} lang={lang} class="nav-cta hidden sm:inline-flex !px-4 !text-xs">
+			<a href={localizedPath(lang, routeMap.quote)} class="btn btn-lime btn--plain ml-2 hidden !min-h-11 sm:inline-flex">
 				{t.nav.quote}
-			</Button>
-
-			<!-- Burger (mobile) -->
+			</a>
 			<button
-				class="nav-burger"
+				class="icon-btn md:hidden"
 				type="button"
-				aria-label={a11y.menuOpen}
+				aria-label={a11y.menu}
 				aria-expanded="false"
-				data-mobile-menu-toggle
+				aria-controls="mobile-menu"
+				data-menu-toggle
 			>
-				<span class="nav-burger-bar"></span>
-				<span class="nav-burger-bar"></span>
-				<span class="nav-burger-bar"></span>
+				<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+					<path d="M2 5h14M2 13h14" data-menu-icon></path>
+				</svg>
 			</button>
 		</div>
 	</div>
 
-	<!-- Mobile menu -->
-	<div class="nav-mobile" data-mobile-menu hidden>
-		<nav class="nav-mobile-links" aria-label={a11y.nav}>
-			{nav.map(([label, href]) => (
-				<a
-					class:list={['nav-mobile-link', { 'nav-mobile-link--active': isActive(href) }]}
-					href={localizedPath(lang, href)}
-					aria-current={isCurrent(href) ? 'page' : isActive(href) ? 'location' : undefined}
-				>
-					{label}
-					<span class="nav-mobile-arrow" aria-hidden="true">→</span>
-				</a>
-			))}
+	<div id="mobile-menu" class="mobile-menu md:hidden" hidden data-menu>
+		<nav aria-label={a11y.nav}>
+			{
+				nav.map(([label, href]) => (
+					<a class="mobile-link" href={localizedPath(lang, href)} aria-current={isActive(href) ? 'page' : undefined}>
+						{label}
+						<span class="text-lime" aria-hidden="true">→</span>
+					</a>
+				))
+			}
 		</nav>
-		<div class="nav-mobile-footer">
-			<div class="nav-mobile-lang">
-				<a
-					href={localizedPath('fr', path)}
-					class:list={['nav-lang-btn', { 'nav-lang-btn--active': lang === 'fr' }]}
-					lang="fr"
-					hreflang="fr"
-				>FR</a>
-				<span class="nav-lang-sep" aria-hidden="true">·</span>
-				<a
-					href={localizedPath('en', path)}
-					class:list={['nav-lang-btn', { 'nav-lang-btn--active': lang === 'en' }]}
-					lang="en"
-					hreflang="en"
-				>EN</a>
-			</div>
-			<Button href={routeMap.quote} lang={lang}>{t.nav.quote}</Button>
+		<div class="mt-8 flex items-center justify-between gap-4">
+			<LanguageSwitcher lang={lang} path={path} />
+			<a href={localizedPath(lang, routeMap.quote)} class="btn btn-lime btn--plain">{t.nav.quote}</a>
 		</div>
 	</div>
 </header>
-<div class="nav-backdrop" aria-hidden="true" data-mobile-backdrop></div>
 
 <script is:inline>
-	const header = document.querySelector('[data-site-header]');
-	const menuToggle = document.querySelector('[data-mobile-menu-toggle]');
-	const mobileMenu = document.querySelector('[data-mobile-menu]');
-	const backdrop = document.querySelector('[data-mobile-backdrop]');
-
-	const updateHeader = () => {
-		header?.classList.toggle('is-scrolled', window.scrollY > 8);
-	};
-
-	const setMenuOpen = (open) => {
-		if (!mobileMenu || !menuToggle) return;
-		mobileMenu.hidden = !open;
-		header?.classList.toggle('is-menu-open', open);
-		menuToggle.setAttribute('aria-expanded', String(open));
-		document.body.style.overflow = open ? 'hidden' : '';
-	};
-
-	updateHeader();
-	addEventListener('scroll', updateHeader, { passive: true });
-	menuToggle?.addEventListener('click', () =>
-		setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true')
-	);
-	backdrop?.addEventListener('click', () => setMenuOpen(false));
-	mobileMenu?.querySelectorAll('a').forEach((link) =>
-		link.addEventListener('click', () => setMenuOpen(false))
-	);
-	addEventListener('keydown', (e) => {
-		if (e.key === 'Escape') setMenuOpen(false);
-	});
+	(() => {
+		const header = document.querySelector('[data-site-header]');
+		const toggle = document.querySelector('[data-menu-toggle]');
+		const menu = document.querySelector('[data-menu]');
+		const icon = document.querySelector('[data-menu-icon]');
+		const setOpen = (open) => {
+			if (!menu || !toggle) return;
+			menu.hidden = !open;
+			toggle.setAttribute('aria-expanded', String(open));
+			header?.classList.toggle('is-menu-open', open);
+			icon?.setAttribute('d', open ? 'M4 4l10 10M14 4L4 14' : 'M2 5h14M2 13h14');
+			document.body.style.overflow = open ? 'hidden' : '';
+		};
+		const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 4);
+		onScroll();
+		addEventListener('scroll', onScroll, { passive: true });
+		toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+		menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+		addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+	})();
 </script>

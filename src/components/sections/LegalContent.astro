@@ -1,0 +1,124 @@
+---
+import { localizedPath, routeMap, type Lang } from '../../lib/i18n';
+import { site } from '../../lib/site';
+
+interface Props {
+	lang: Lang;
+	page: 'legal' | 'privacy';
+}
+
+const { lang, page } = Astro.props;
+const mail = `<a href="mailto:${site.email}">${site.email}</a>`;
+const privacyHref = localizedPath(lang, routeMap.privacy);
+const legalHref = localizedPath(lang, routeMap.legal);
+
+const legal: Record<Lang, [string, string][]> = {
+	fr: [
+		[
+			'Éditeur du site',
+			`Le site <strong>${site.domain}</strong> est édité par <strong>${site.founder}</strong>, QA engineer indépendant exerçant sous le nom commercial « ${site.name} ».<br />Adresse : ${site.location}.<br />Contact : ${mail}.`,
+		],
+		['Directeur de la publication', `${site.founder}.`],
+		[
+			'Hébergement',
+			'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — <a href="https://vercel.com" rel="noopener">vercel.com</a>.',
+		],
+		[
+			'Propriété intellectuelle',
+			`Les textes, la mise en page, les visuels et le code de ce site sont la propriété de ${site.founder}, sauf mention contraire. Toute reproduction sans autorisation écrite est interdite.<br />Les logos Chanel, Sodexo, Hexaglobe, Ecomundo et Les Aligneurs Français appartiennent à leurs propriétaires respectifs. Ils sont cités comme références de produits sur lesquels l’éditeur a travaillé et n’impliquent aucun partenariat ni recommandation de leur part.`,
+		],
+		[
+			'Responsabilité',
+			'Les informations publiées (services, tarifs, délais) sont données à titre indicatif et peuvent évoluer ; seul le devis signé engage les parties. Les liens vers des sites tiers sont fournis pour information, sans responsabilité sur leur contenu.',
+		],
+		[
+			'Données personnelles et cookies',
+			`Ce site ne dépose aucun cookie de mesure d’audience ni de publicité. Le traitement des données envoyées via les formulaires est décrit dans la <a href="${privacyHref}">politique de confidentialité</a>.`,
+		],
+		[
+			'Crédits',
+			'Polices : Inter, Source Serif 4 et JetBrains Mono (licence SIL Open Font). Icônes : Lucide (licence ISC). Site construit avec Astro.',
+		],
+	],
+	en: [
+		[
+			'Publisher',
+			`The website <strong>${site.domain}</strong> is published by <strong>${site.founder}</strong>, an independent QA engineer trading as “${site.name}”.<br />Address: ${site.location}.<br />Contact: ${mail}.`,
+		],
+		['Publication director', `${site.founder}.`],
+		['Hosting', 'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States — <a href="https://vercel.com" rel="noopener">vercel.com</a>.'],
+		[
+			'Intellectual property',
+			`Texts, layout, visuals and code on this site belong to ${site.founder} unless stated otherwise. Reproduction without written permission is prohibited.<br />The Chanel, Sodexo, Hexaglobe, Ecomundo and Les Aligneurs Français logos belong to their respective owners. They are listed as products the publisher has worked on and do not imply any partnership or endorsement.`,
+		],
+		[
+			'Liability',
+			'Published information (services, prices, timelines) is indicative and may change; only a signed quote binds the parties. Links to third-party sites are provided for information, without responsibility for their content.',
+		],
+		[
+			'Personal data and cookies',
+			`This site sets no analytics or advertising cookies. How form data is handled is described in the <a href="${privacyHref}">privacy policy</a>.`,
+		],
+		['Credits', 'Fonts: Inter, Source Serif 4 and JetBrains Mono (SIL Open Font License). Icons: Lucide (ISC license). Built with Astro.'],
+	],
+};
+
+const privacy: Record<Lang, [string, string][]> = {
+	fr: [
+		['Responsable du traitement', `${site.founder} (${site.name}), ${site.location}. Contact : ${mail}.`],
+		[
+			'Données collectées',
+			'Uniquement celles que vous saisissez dans les formulaires de contact et de devis : nom, adresse e-mail, et selon le formulaire entreprise, site web, téléphone, stack technique, budget, dates et message. Aucune donnée n’est collectée à votre insu.',
+		],
+		['Finalité', 'Répondre à votre demande, établir un devis et assurer le suivi commercial de cet échange. Vos données ne sont jamais vendues ni utilisées pour de la prospection non sollicitée.'],
+		['Base légale', 'Mesures précontractuelles prises à votre demande et intérêt légitime à répondre aux messages reçus.'],
+		[
+			'Destinataires et sous-traitants',
+			'Vos données sont lues par l’éditeur uniquement. Elles transitent par trois prestataires techniques : Vercel Inc. (hébergement et traitement du formulaire), Resend Inc. (envoi de l’e-mail) et Google LLC (messagerie Gmail de réception). Ces prestataires peuvent traiter les données hors de l’Union européenne, notamment aux États-Unis, dans le cadre des garanties prévues par leurs conditions (clauses contractuelles types).',
+		],
+		['Durée de conservation', 'Trois ans après le dernier échange, sauf si une relation contractuelle s’engage. Les données liées à une facture sont conservées pendant la durée légale applicable.'],
+		[
+			'Cookies et stockage local',
+			'Le site ne dépose aucun cookie. Il enregistre seulement, dans votre navigateur, votre choix de thème clair ou sombre. Cette information ne quitte pas votre appareil.',
+		],
+		[
+			'Vos droits',
+			`Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, et vous opposer à leur traitement, en écrivant à ${mail}. Réponse sous un mois. Si vous résidez dans l’Union européenne, vous pouvez aussi saisir l’autorité de protection des données de votre pays (en France, la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>).`,
+		],
+		['Voir aussi', `<a href="${legalHref}">Mentions légales</a>.`],
+	],
+	en: [
+		['Data controller', `${site.founder} (${site.name}), ${site.location}. Contact: ${mail}.`],
+		[
+			'Data collected',
+			'Only what you type into the contact and quote forms: name, email address and, depending on the form, company, website, phone, tech stack, budget, dates and message. Nothing is collected without your knowledge.',
+		],
+		['Purpose', 'To answer your request, prepare a quote and follow up on that conversation. Your data is never sold or used for unsolicited marketing.'],
+		['Legal basis', 'Pre-contractual steps taken at your request, and legitimate interest in answering messages received.'],
+		[
+			'Recipients and processors',
+			'Only the publisher reads your data. It passes through three technical providers: Vercel Inc. (hosting and form processing), Resend Inc. (email delivery) and Google LLC (Gmail inbox). These providers may process data outside the European Union, including in the United States, under the safeguards in their terms (standard contractual clauses).',
+		],
+		['Retention', 'Three years after our last exchange, unless a contract follows. Invoice-related data is kept for the applicable legal period.'],
+		['Cookies and local storage', 'The site sets no cookies. It only stores your light or dark theme choice in your browser. That information never leaves your device.'],
+		[
+			'Your rights',
+			`You can request access to, correction, deletion, restriction or portability of your data, and object to its processing, by writing to ${mail}. I reply within one month. If you live in the European Union, you can also contact your national data protection authority (in France, the <a href="https://www.cnil.fr" rel="noopener">CNIL</a>).`,
+		],
+		['See also', `<a href="${legalHref}">Legal notice</a>.`],
+	],
+};
+
+const sections = (page === 'legal' ? legal : privacy)[lang];
+---
+
+<div class="rule-list max-w-4xl border-t border-ink/10">
+	{
+		sections.map(([h, body]) => (
+			<section class="grid gap-3 py-8 md:grid-cols-[14rem_1fr] md:gap-10">
+				<h2 class="font-semibold">{h}</h2>
+				<p class="prose-ag !text-base [&_a]:underline" set:html={body} />
+			</section>
+		))
+	}
+</div>

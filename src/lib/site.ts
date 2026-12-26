@@ -11,321 +11,412 @@ export interface Service {
 	title: string;
 	kicker: string;
 	description: string;
-	perks?: string[];
 	duration: string;
 	price: string;
 	for: string;
 	deliverables: string[];
 	process: string[];
 	faq: [string, string][];
-	featuredOnHome?: boolean;
 	tiers?: Tier[];
-	nextStep?: { serviceId: string; label: Record<string, string> };
+	nextStep?: { serviceId: string; label: string };
 }
 
 export const site = {
 	name: 'Arsenal Guard',
-	tagline: 'QA à la demande pour équipes qui livrent sans vouloir recruter un testeur à temps plein',
-	url: 'https://arsenalguard.com',
-	email: 'contact@arsenalguard.com',
+	url: 'https://qa.johnyftr.com',
+	domain: 'qa.johnyftr.com',
+	email: 'fetrajohny05@gmail.com',
 	founder: 'Johny Fetramalala',
 	location: 'Antananarivo, Madagascar',
+	linkedin: 'https://linkedin.com/in/johny-qa',
 };
 
-export const valueProps = [
-	{
-		icon: 'FileSearch',
-		title: 'Un rapport clair, pas un dump de tickets',
-		text: 'Chaque bug est documenté, priorisé et illustré. Pas de bruit — juste ce qui bloque vraiment.',
-	},
-	{
-		icon: 'Zap',
-		title: 'Aucun setup, aucun outil à apprendre',
-		text: "Vous partagez un accès staging. On s'occupe du reste. Livraison sous 48 à 72h ouvrées.",
-	},
-	{
-		icon: 'Eye',
-		title: 'Le regard tiers que votre équipe ne peut pas avoir',
-		text: 'Un testeur externe voit ce que la familiarité masque : parcours brisés, incohérences UX, anomalies critiques.',
-	},
-];
+export const clientRefs = ['Chanel', 'Sodexo', 'Hexaglobe', 'Ecomundo', 'Les Aligneurs Français'];
 
-export const steps = [
-	'Cadrage en 15 minutes — brief, périmètre, tier confirmé',
-	'Test manuel structuré — parcours réels, documentation en temps réel',
-	'Rapport priorisé sous 72h — PDF structuré avec captures annotées et recommandations',
-	'Suivi selon votre besoin — débrief optionnel 30 min + prochaine étape si pertinente',
-];
-
-export const stack = [
-	'Playwright',
-	'Cypress',
-	'TypeScript',
-	'GitHub Actions',
-	'GitLab CI',
-	'Postman',
-	'axe-core',
-	'AI-assisted QA',
-];
-
-export const clientRefs = ['Chanel', 'Sodexo', 'Hexaglobe', 'Ecomundo', 'Les Aligneurs Francais'];
-
-export const services: Service[] = [
+const servicesFr: Service[] = [
 	{
 		id: 'test-manuel-ponctuel',
-		title: 'Recette Express',
-		kicker: 'Tests manuels',
+		title: 'Recette express',
+		kicker: 'Test manuel',
 		description:
-			'Un testeur humain parcourt vos pages et documente chaque anomalie — sans prérequis technique, livré sous 48 à 72 heures.',
-		perks: ['Parcours complet documenté', 'Rapport d\'anomalies illustré', 'Livraison 48–72 heures'],
+			'Je parcours votre site ou votre application comme vos utilisateurs, je note chaque anomalie et je vous livre un rapport priorisé sous 72 heures.',
 		duration: '1 à 5 jours',
 		price: 'Dès 350 €',
-		for: "Pour toute équipe ou organisation qui veut un regard externe sur son produit web : audit d'un site en production, validation avant une release, test d'un parcours ciblé, ou partenaire QA ponctuel à appeler quand le besoin se présente. Sans setup. Sans engagement.",
+		for: "Une release approche, un nouveau parcours part en production, ou vous voulez simplement un regard extérieur sur un produit en ligne. Aucun outil à installer, aucun engagement : un accès à votre environnement de test suffit.",
 		deliverables: [
-			'Rapport de bugs structuré PDF (Critique / Majeur / Mineur / Cosmétique)',
-			"Captures d'écran annotées pour chaque bug Critique et Majeur",
-			'Matrice de couverture — pages × devices × browsers',
-			'Recommandations UX quick wins',
-			'Synthèse exécutive + roadmap de fix priorisée (tier Complet uniquement)',
+			'Rapport PDF : chaque bug classé Critique, Majeur, Mineur ou Cosmétique',
+			'Étapes de reproduction et capture annotée pour chaque bug critique et majeur',
+			'Matrice de couverture : pages × appareils × navigateurs testés',
+			'Recommandations UX rapides à mettre en œuvre',
+			'Synthèse pour la direction et ordre de correction conseillé (formule Complète)',
 		],
 		process: [
-			'Cadrage (J0) — brief, accès staging, définition du périmètre',
-			'Préparation (J1) — rédaction de la checklist de couverture',
-			'Exécution (J1–Jn) — tests exploratoires et scénarisés, documentation en temps réel',
-			'Rapport (Jn) — livraison PDF avec captures annotées',
-			'Débrief (Jn+1, optionnel) — appel 30 min pour prioriser les corrections',
+			'Jour 0 — échange de 15 minutes, accès à l’environnement, périmètre validé',
+			'Jour 1 — checklist de couverture rédigée et partagée',
+			'Jours 1 à n — tests exploratoires et scénarisés, notes au fil de l’eau',
+			'Jour n — livraison du rapport',
+			'Jour n+1 — débrief de 30 minutes pour prioriser, si vous le souhaitez',
 		],
 		faq: [
 			[
-				"Quelle différence avec l'Express QA Audit ?",
-				"L'Express QA Audit est un diagnostic stratégique : il cartographie votre couverture de test et priorise ce qu'il faut automatiser. Le QA Snapshot est une exécution opérationnelle : un testeur humain parcourt vos pages et documente les anomalies réelles. Les deux sont complémentaires.",
+				'Quelle différence avec l’audit QA ?',
+				'L’audit regarde votre façon de tester : couverture, outils, risques, priorités d’automatisation. La recette express teste directement le produit et remonte les bugs réels. On commence souvent par l’un, puis l’autre.',
 			],
 			[
-				"Avez-vous besoin d'accès au code source ?",
-				"Non. Un accès à votre environnement de test (staging, préprod ou production avec compte dédié) suffit. Le code source n'est jamais requis.",
+				'Faut-il me donner accès au code ?',
+				'Non. Un accès à un environnement de test, ou à la production avec un compte dédié, suffit.',
 			],
 			[
-				'Que se passe-t-il si le périmètre dépasse le tier choisi ?',
-				"Un devis d'avenant est soumis avant de continuer. Aucune heure supplémentaire n'est facturée sans votre validation explicite.",
+				'Et si le périmètre dépasse la formule choisie ?',
+				'Je vous préviens avant et vous propose un avenant chiffré. Rien n’est facturé sans votre accord écrit.',
 			],
 			[
-				'Les bugs sont-ils créés directement dans notre outil (Jira, Linear…) ?',
-				'Par défaut, le rapport est livré en PDF. Sur demande, les bugs peuvent être créés dans votre outil de ticketing (Jira, Linear, GitHub Issues) — inclus sans surcoût pour les tiers Standard et Complet.',
+				'Pouvez-vous créer les tickets dans Jira, Linear ou GitHub ?',
+				'Oui. Le rapport est livré en PDF par défaut ; la création des tickets dans votre outil est incluse dans les formules Standard et Complète.',
 			],
 			[
-				'Ce service couvre-t-il les applications mobiles ?',
-				"Oui, via émulateur navigateur (responsive) ou sur device physique si vous fournissez un accès. Les tiers restent basés sur le nombre d'écrans testés.",
+				'Testez-vous les applications mobiles ?',
+				'Oui : en responsive sur navigateur, ou sur appareil réel si vous me fournissez une build de test.',
 			],
 		],
 		tiers: [
-			{ label: '3–4 pages testées · ~1,5 jour', price: '350 €', featured: false },
-			{ label: '5–7 pages testées · ~2,5 jours', price: '550 €', featured: true },
-			{ label: "Jusqu'à 20 pages · ~5 jours", price: '950 €', featured: false },
+			{ label: '3 à 4 pages · environ 1,5 jour', price: '350 €' },
+			{ label: '5 à 7 pages · environ 2,5 jours', price: '550 €', featured: true },
+			{ label: 'Jusqu’à 20 pages · environ 5 jours', price: '950 €' },
 		],
 		nextStep: {
 			serviceId: 'tests-automatises',
-			label: {
-				fr: 'Automatisez les parcours critiques identifiés lors du test manuel',
-				en: 'Automate the critical journeys identified during the manual test',
-			},
+			label: 'Automatiser les parcours critiques repérés pendant la recette.',
 		},
-		featuredOnHome: false,
 	},
 	{
 		id: 'audit-qa',
-		title: 'Bilan QA Stratégique',
-		kicker: 'Audit ponctuel',
+		title: 'Audit QA',
+		kicker: 'Diagnostic',
 		description:
-			'Audit rapide de votre plateforme: parcours critiques, couverture actuelle et recommandations actionnables.',
-		perks: ['Parcours critiques analysés', 'Couverture de tests évaluée', 'Recommandations prêtes à l\'emploi'],
+			'Trois jours pour faire le point : parcours critiques, tests existants, risques avant release. Vous repartez avec une liste d’actions classées par priorité.',
 		duration: '3 jours',
 		price: '600 €',
-		for: 'CTO ou lead dev qui veut une photographie fiable du risque produit avant une release.',
+		for: 'CTO ou lead dev qui veut une photographie honnête du risque produit avant de décider où investir en tests.',
 		deliverables: [
 			'Cartographie des parcours critiques',
-			'Revue des tests existants',
-			'Backlog priorisé',
-			'Restitution claire avec quick wins',
+			'Revue des tests existants et de leur fiabilité',
+			'Backlog d’actions priorisé, avec effort estimé',
+			'Restitution d’une heure avec les gains rapides',
 		],
 		process: [
-			'Kickoff technique de 45 minutes',
-			'Exploration produit et code',
-			'Analyse couverture et risques',
-			'Rapport de priorisation',
+			'Lancement technique de 45 minutes',
+			'Exploration du produit et du code',
+			'Analyse de la couverture et des risques',
+			'Rapport et restitution',
 		],
 		faq: [
 			[
 				'Faut-il donner accès au code ?',
-				'Idéalement oui pour évaluer la maintenabilité, mais un audit produit peut démarrer avec un accès staging.',
+				'C’est préférable pour juger la maintenabilité des tests, mais l’audit peut démarrer avec un simple accès à l’environnement de test.',
 			],
 			[
 				'Le rapport est-il actionnable ?',
-				'Oui: chaque recommandation est liée à un risque, un effort estimé et une priorité.',
+				'Chaque recommandation est reliée à un risque, à un effort estimé et à une priorité. Votre équipe peut s’en servir comme backlog.',
 			],
 		],
-		featuredOnHome: true,
 	},
 	{
 		id: 'tests-automatises',
-		title: 'Framework tests opérationnel en 7 jours',
-		kicker: 'Socle E2E',
+		title: 'Mise en place des tests E2E',
+		kicker: 'Automatisation',
 		description:
-			'Cypress ou Playwright configuré, documenté, intégré CI. Conventions d\'équipe et 3 tests critiques inclus.',
-		perks: ['Framework Cypress ou Playwright', 'Conventions et docs d\'équipe', '3 tests critiques livrés'],
+			'Playwright ou Cypress installé, branché à votre CI, documenté, avec trois premiers tests sur vos parcours critiques. En sept jours.',
 		duration: '7 jours',
 		price: '1 600 €',
-		for: "Équipe qui veut démarrer proprement l'automatisation sans créer une suite fragile.",
+		for: 'Une équipe qui veut démarrer l’automatisation proprement, sans construire une suite fragile qu’elle finira par désactiver.',
 		deliverables: [
-			'Architecture Cypress ou Playwright',
-			'3 tests E2E critiques',
-			'Fixtures et patterns maintenables',
-			'Documentation de reprise',
+			'Projet Playwright ou Cypress structuré',
+			'Trois tests E2E sur vos parcours critiques',
+			'Exécution dans votre CI (GitHub Actions, GitLab CI…)',
+			'Documentation pour que votre équipe écrive les suivants',
 		],
 		process: [
-			'Choix outil selon contexte',
+			'Choix de l’outil selon votre contexte',
 			'Installation et conventions',
-			'Implémentation des scénarios',
-			'Passage de relais équipe',
+			'Écriture des trois scénarios',
+			'Passation à l’équipe',
 		],
 		faq: [
 			[
 				'Cypress ou Playwright ?',
-				'Le choix dépend du produit, de la CI, des navigateurs cibles et des compétences internes.',
+				'Ça dépend de vos navigateurs cibles, de votre CI et des habitudes de l’équipe. Je vous recommande l’un des deux après le premier échange, avec mes raisons.',
 			],
 			[
-				'Les tests seront-ils repris par notre équipe ?',
-				'Oui, la structure et la documentation sont conçues pour être appropriées par vos devs.',
+				'Notre équipe pourra-t-elle reprendre les tests ?',
+				'C’est l’objectif. Conventions, sélecteurs et documentation sont pensés pour que vos développeurs écrivent la suite sans moi.',
 			],
 		],
-		featuredOnHome: true,
 	},
 	{
 		id: 'forfait-mensuel',
-		title: 'QA continu sans engagement',
-		kicker: 'Garde mensuelle',
+		title: 'Forfait mensuel',
+		kicker: 'Suivi continu',
 		description:
-			'Tests, maintenance CI/CD et reporting qualité chaque mois. Volume flexible, zéro engagement long terme.',
-		perks: ['Nouveaux tests chaque sprint', 'Maintenance pipeline CI/CD', 'Rapport qualité mensuel'],
-		duration: '5 à 15 jours/mois',
-		price: 'Dès 1 100 €/mois',
-		for: 'Startup ou SaaS qui livre souvent et veut un QA senior sans recrutement temps plein.',
+			'Des jours de QA réservés chaque mois : nouveaux tests, maintenance de la suite, suivi de la CI et point qualité. Résiliable chaque mois.',
+		duration: '5 à 15 jours par mois',
+		price: 'Dès 1 100 € / mois',
+		for: 'Une startup ou un SaaS qui livre souvent et veut un QA senior régulier sans recruter.',
 		deliverables: [
-			'3 à 5 nouveaux E2E par mois',
-			'Maintenance tests existants',
-			'Support pipelines CI/CD',
-			'Reporting qualité mensuel',
+			'3 à 5 nouveaux tests E2E par mois',
+			'Maintenance des tests existants',
+			'Suivi et réparation des pipelines CI',
+			'Point qualité mensuel',
 		],
-		process: ['Plan mensuel', 'Implémentation cadencée', 'Stabilisation continue', 'Bilan et priorités suivantes'],
+		process: ['Plan du mois', 'Réalisation au fil des sprints', 'Stabilisation de la suite', 'Bilan et priorités du mois suivant'],
 		faq: [
-			['Peut-on arrêter chaque mois ?', 'Oui, les forfaits sont sans engagement et annulables mensuellement.'],
+			['Peut-on arrêter quand on veut ?', 'Oui, le forfait est sans engagement et se résilie d’un mois sur l’autre.'],
 			[
-				'Comment choisir Starter, Growth ou Pro ?',
-				'Le volume dépend de votre cadence release, dette QA et nombre de parcours critiques.',
+				'Starter, Growth ou Pro ?',
+				'Le bon volume dépend de votre rythme de release, de la dette de tests et du nombre de parcours critiques. On le fixe ensemble au premier échange.',
 			],
 		],
-		featuredOnHome: true,
 	},
 	{
 		id: 'qa-dedie',
-		title: 'Un QA intégré à votre équipe',
-		kicker: 'QA Dédié',
-		description: 'Un QA embarqué au quotidien dans votre squad. Leadership qualité, supervision lead en option.',
-		perks: ['Intégration équipe complète', 'Option supervision QA lead', 'Engagement 3 mois minimum'],
-		duration: '20 jours/mois',
-		price: '3 800 €/mois',
-		for: "Équipe scale-up qui a besoin d'un vrai ownership QA sur plusieurs sprints.",
+		title: 'QA dédié',
+		kicker: 'Temps plein',
+		description:
+			'Je rejoins votre équipe à temps plein : rituels, stratégie de test, automatisation et recette. Engagement de trois mois minimum.',
+		duration: '20 jours par mois',
+		price: '3 800 € / mois',
+		for: 'Une scale-up qui a besoin d’un vrai responsable qualité sur plusieurs sprints, sans passer par un recrutement.',
 		deliverables: [
-			'QA intégré à vos rituels',
-			'Stratégie de test durable',
-			'Automation et manuel ciblé',
-			'Reporting risques release',
+			'Participation à vos rituels (daily, planning, rétro)',
+			'Stratégie de test sur la durée',
+			'Automatisation et tests manuels ciblés',
+			'Point risque avant chaque release',
 		],
-		process: ['Onboarding produit', 'Définition stratégie', 'Exécution sprint par sprint', 'Amélioration continue'],
+		process: ['Prise en main du produit', 'Stratégie de test', 'Travail sprint par sprint', 'Amélioration continue'],
 		faq: [
 			[
 				'Quel fuseau horaire ?',
-				"Madagascar permet un recouvrement confortable avec l'Europe, notamment France, Belgique et Suisse.",
+				'Madagascar est à UTC+3 : une à deux heures d’avance sur Paris selon la saison. Vos horaires de bureau sont couverts.',
 			],
-			['Y a-t-il une supervision ?', 'Oui, une option Senior QA + Lead supervision est disponible à 4 500 €/mois.'],
+			[
+				'Y a-t-il une supervision ?',
+				'Une option avec supervision par un QA lead est possible à 4 500 € / mois.',
+			],
 		],
 	},
 ];
 
-export type PunctualRow = [string, string, string] | { name: string; duration: string; tiers: [string, string][] };
-
-export const punctualOffers: PunctualRow[] = [
+const servicesEn: Service[] = [
 	{
-		name: 'QA Snapshot',
-		duration: '1 à 5 jours',
+		id: 'test-manuel-ponctuel',
+		title: 'Express test pass',
+		kicker: 'Manual testing',
+		description:
+			'I go through your site or app the way your users do, log every defect and hand you a prioritized report within 72 hours.',
+		duration: '1 to 5 days',
+		price: 'From €350',
+		for: 'A release is coming, a new journey is about to go live, or you just want an outside look at a product in production. Nothing to install, no commitment: access to a test environment is enough.',
+		deliverables: [
+			'PDF report: every bug rated Critical, Major, Minor or Cosmetic',
+			'Reproduction steps and an annotated screenshot for every critical and major bug',
+			'Coverage matrix: pages × devices × browsers tested',
+			'Quick UX recommendations',
+			'Management summary and suggested fix order (Complete plan)',
+		],
+		process: [
+			'Day 0 — 15-minute call, environment access, scope agreed',
+			'Day 1 — coverage checklist written and shared',
+			'Days 1 to n — exploratory and scripted testing, notes as I go',
+			'Day n — report delivered',
+			'Day n+1 — optional 30-minute debrief to prioritize fixes',
+		],
+		faq: [
+			[
+				'How is this different from the QA audit?',
+				'The audit looks at how you test: coverage, tools, risks, what to automate. The express test pass tests the product itself and reports real bugs. Teams often do one, then the other.',
+			],
+			['Do you need access to the code?', 'No. Access to a test environment, or production with a dedicated account, is enough.'],
+			[
+				'What if the scope grows beyond the plan?',
+				'I tell you first and send a priced amendment. Nothing is billed without your written approval.',
+			],
+			[
+				'Can you file the bugs in Jira, Linear or GitHub?',
+				'Yes. The report is a PDF by default; filing tickets in your tool is included in the Standard and Complete plans.',
+			],
+			['Do you test mobile apps?', 'Yes: responsive in the browser, or on a real device if you give me a test build.'],
+		],
 		tiers: [
-			['3–4 pages', '350 €'],
-			['5–7 pages ⭐', '550 €'],
-			["Jusqu'à 20 pages", '950 €'],
+			{ label: '3 to 4 pages · about 1.5 days', price: '€350' },
+			{ label: '5 to 7 pages · about 2.5 days', price: '€550', featured: true },
+			{ label: 'Up to 20 pages · about 5 days', price: '€950' },
+		],
+		nextStep: {
+			serviceId: 'tests-automatises',
+			label: 'Automate the critical journeys found during the test pass.',
+		},
+	},
+	{
+		id: 'audit-qa',
+		title: 'QA audit',
+		kicker: 'Assessment',
+		description:
+			'Three days to take stock: critical journeys, existing tests, pre-release risks. You leave with a prioritized list of actions.',
+		duration: '3 days',
+		price: '€600',
+		for: 'A CTO or lead developer who wants an honest picture of product risk before deciding where to invest in testing.',
+		deliverables: [
+			'Map of critical user journeys',
+			'Review of existing tests and how reliable they are',
+			'Prioritized action backlog with effort estimates',
+			'One-hour walkthrough with the quick wins',
+		],
+		process: ['45-minute technical kickoff', 'Product and code exploration', 'Coverage and risk analysis', 'Report and walkthrough'],
+		faq: [
+			[
+				'Do you need access to the code?',
+				'It helps to judge test maintainability, but the audit can start with access to a test environment only.',
+			],
+			[
+				'Is the report actionable?',
+				'Every recommendation is tied to a risk, an effort estimate and a priority. Your team can use it as a backlog.',
+			],
 		],
 	},
-	['Express QA Audit', '3 jours', '600 €'],
-	['Flaky Test Stabilization', '5-6 jours', '1 200 €'],
-	['E2E Framework Setup + 3 tests', '7 jours', '1 600 €'],
-	['CI/CD + Blocking Tests Setup', '8 jours', '1 800 €'],
+	{
+		id: 'tests-automatises',
+		title: 'E2E test setup',
+		kicker: 'Automation',
+		description:
+			'Playwright or Cypress installed, wired into your CI, documented, with three first tests on your critical journeys. In seven days.',
+		duration: '7 days',
+		price: '€1,600',
+		for: 'A team that wants to start automating properly, without building a brittle suite it will end up switching off.',
+		deliverables: [
+			'Structured Playwright or Cypress project',
+			'Three E2E tests on your critical journeys',
+			'Running in your CI (GitHub Actions, GitLab CI…)',
+			'Documentation so your team can write the next ones',
+		],
+		process: ['Tool choice for your context', 'Setup and conventions', 'Writing the three scenarios', 'Handover to the team'],
+		faq: [
+			[
+				'Cypress or Playwright?',
+				'It depends on your target browsers, your CI and your team’s habits. I recommend one after our first call, with my reasons.',
+			],
+			[
+				'Can our team take the tests over?',
+				'That is the point. Conventions, selectors and docs are designed so your developers carry on without me.',
+			],
+		],
+	},
+	{
+		id: 'forfait-mensuel',
+		title: 'Monthly plan',
+		kicker: 'Ongoing',
+		description:
+			'QA days booked every month: new tests, suite maintenance, CI care and a quality check-in. Cancel any month.',
+		duration: '5 to 15 days a month',
+		price: 'From €1,100 / month',
+		for: 'A startup or SaaS that ships often and wants a regular senior QA without hiring.',
+		deliverables: ['3 to 5 new E2E tests a month', 'Maintenance of existing tests', 'CI pipeline care and fixes', 'Monthly quality check-in'],
+		process: ['Monthly plan', 'Work across your sprints', 'Suite stabilization', 'Review and next month’s priorities'],
+		faq: [
+			['Can we stop anytime?', 'Yes. There is no commitment; you can cancel from one month to the next.'],
+			[
+				'Starter, Growth or Pro?',
+				'The right volume depends on your release pace, test debt and number of critical journeys. We set it together on the first call.',
+			],
+		],
+	},
+	{
+		id: 'qa-dedie',
+		title: 'Dedicated QA',
+		kicker: 'Full time',
+		description:
+			'I join your team full time: rituals, test strategy, automation and manual testing. Three-month minimum.',
+		duration: '20 days a month',
+		price: '€3,800 / month',
+		for: 'A scale-up that needs someone to own quality over several sprints, without going through a hire.',
+		deliverables: [
+			'Part of your rituals (daily, planning, retro)',
+			'Long-term test strategy',
+			'Automation and targeted manual testing',
+			'Risk check before every release',
+		],
+		process: ['Product onboarding', 'Test strategy', 'Sprint-by-sprint work', 'Continuous improvement'],
+		faq: [
+			[
+				'Which time zone?',
+				'Madagascar is UTC+3: one to two hours ahead of Paris depending on the season, so European office hours are covered.',
+			],
+			['Is there supervision?', 'An option with QA lead supervision is available at €4,500 / month.'],
+		],
+	},
 ];
 
-export const plans = [
-	{ name: 'Starter', volume: '5 jours/mois', price: '1 100 €/mois', featured: false },
-	{ name: 'Growth', volume: '10 jours/mois', price: '2 000 €/mois', featured: true },
-	{ name: 'Pro', volume: '15 jours/mois', price: '2 850 €/mois', featured: false },
-];
+export const servicesByLang: Record<Lang, Service[]> = { fr: servicesFr, en: servicesEn };
+export const services = servicesFr;
 
-export const dedicated = [
-	['Dedicated Senior QA', '20 jours/mois', '3 800 €/mois'],
-	['Senior QA + Lead supervision', '20 jours/mois', '4 500 €/mois'],
-];
+export interface PriceRow {
+	name: string;
+	detail: string;
+	price: string;
+}
 
-export const faq = [
-	[
-		`Avez-vous besoin d'accès au code source ?`,
-		`Non. Pour un test manuel ou un audit, un accès à votre environnement staging (ou une URL de production avec un compte dédié) suffit. L'accès au code devient utile uniquement pour la mise en place de tests automatisés.`,
-	],
-	[
-		`Vous allez m'imposer un framework front ou une techno particulière ?`,
-		`Pas du tout. Je suis framework-agnostique : je m'intègre à votre stack existante (React, Vue, Angular, Next, Svelte…). Côté tests automatisés, je travaille en Playwright et Cypress — les deux sont maintenables par vos devs.`,
-	],
-	[
-		`Combien de temps pour démarrer ?`,
-		`Un test manuel peut démarrer dès le lendemain du cadrage. Il suffit de partager un accès staging et de définir les parcours à couvrir. Pas de setup, pas d'onboarding long.`,
-	],
-	[
-		`Que contient exactement le rapport livré ?`,
-		`Un rapport PDF structuré avec chaque bug classé Critique / Majeur / Mineur / Cosmétique, des captures annotées sur chaque bug critique, une matrice de couverture, et un plan d'action priorisé avec estimation. Vous savez exactement quoi corriger en premier et pourquoi.`,
-	],
-	[
-		`Comment garantissez-vous la confidentialité ?`,
-		`NDA possible avant tout démarrage, accès limités au strict nécessaire, principe du moindre privilège et aucun partage de vos données. Je travaille régulièrement sur des produits sensibles (santé, marques premium) : la confidentialité fait partie du métier.`,
-	],
-	[
-		`Les tests automatisés seront-ils repris par notre équipe ?`,
-		`C'est l'objectif. Les conventions, sélecteurs, fixtures et documentation sont pensés pour que vos devs s'approprient la suite sans dépendance. Vous repartez avec un actif maintenable, pas une boîte noire.`,
-	],
-	[
-		`Comment fonctionne la collaboration à distance depuis Madagascar ?`,
-		`Je suis en UTC+3, soit un large recouvrement avec les heures de bureau européennes. Francophone natif, points hebdomadaires, backlog transparent et livrables visibles dans vos outils (Jira, Slack, Linear).`,
-	],
-	[
-		`Quelle est la différence entre le test manuel et l'audit QA ?`,
-		`Le test manuel ponctuel, c'est un testeur humain qui parcourt vos pages et documente les anomalies réelles. L'audit QA est un diagnostic stratégique : il cartographie votre couverture actuelle et priorise ce qu'il faudrait automatiser. Les deux sont complémentaires — l'audit sert souvent de point de départ avant d'aller plus loin.`,
-	],
-];
-
-export const localizedServiceIntro: Record<Lang, { label: string; sub: string }[]> = {
+export const priceGrid: Record<Lang, { group: string; rows: PriceRow[] }[]> = {
 	fr: [
-		{ label: 'Audit de release', sub: 'Vérifiez la qualité avant chaque mise en production.' },
-		{ label: 'Mission de déblocage', sub: 'Résolvez un point bloquant critique en quelques jours.' },
-		{ label: 'Forfait QA mensuel', sub: 'Livrez chaque sprint avec une couverture QA continue.' },
-		{ label: 'Ingénieur QA dédié', sub: 'Un QA intégré à votre équipe pour les projets exigeants.' },
+		{
+			group: 'Missions ponctuelles',
+			rows: [
+				{ name: 'Recette express', detail: '1 à 5 jours', price: 'Dès 350 €' },
+				{ name: 'Audit QA', detail: '3 jours', price: '600 €' },
+				{ name: 'Stabilisation de tests instables', detail: '5 à 6 jours', price: '1 200 €' },
+				{ name: 'Mise en place E2E + 3 tests', detail: '7 jours', price: '1 600 €' },
+				{ name: 'CI/CD + tests bloquants', detail: '8 jours', price: '1 800 €' },
+			],
+		},
+		{
+			group: 'Forfaits mensuels',
+			rows: [
+				{ name: 'Starter', detail: '5 jours / mois', price: '1 100 €' },
+				{ name: 'Growth', detail: '10 jours / mois', price: '2 000 €' },
+				{ name: 'Pro', detail: '15 jours / mois', price: '2 850 €' },
+			],
+		},
+		{
+			group: 'QA dédié',
+			rows: [
+				{ name: 'QA senior dédié', detail: '20 jours / mois', price: '3 800 €' },
+				{ name: 'QA senior + supervision lead', detail: '20 jours / mois', price: '4 500 €' },
+			],
+		},
 	],
 	en: [
-		{ label: 'Targeted release audit', sub: 'Spot quality issues before your next deployment goes live.' },
-		{ label: 'Fast unblock sprint', sub: 'Resolve a critical blocker in days, not weeks.' },
-		{ label: 'Monthly QA retainer', sub: 'Ship every sprint backed by continuous QA coverage.' },
-		{ label: 'Dedicated QA engineer', sub: 'A QA engineer embedded within your product team.' },
+		{
+			group: 'One-off missions',
+			rows: [
+				{ name: 'Express test pass', detail: '1 to 5 days', price: 'From €350' },
+				{ name: 'QA audit', detail: '3 days', price: '€600' },
+				{ name: 'Flaky test stabilization', detail: '5 to 6 days', price: '€1,200' },
+				{ name: 'E2E setup + 3 tests', detail: '7 days', price: '€1,600' },
+				{ name: 'CI/CD + blocking tests', detail: '8 days', price: '€1,800' },
+			],
+		},
+		{
+			group: 'Monthly plans',
+			rows: [
+				{ name: 'Starter', detail: '5 days / month', price: '€1,100' },
+				{ name: 'Growth', detail: '10 days / month', price: '€2,000' },
+				{ name: 'Pro', detail: '15 days / month', price: '€2,850' },
+			],
+		},
+		{
+			group: 'Dedicated QA',
+			rows: [
+				{ name: 'Dedicated senior QA', detail: '20 days / month', price: '€3,800' },
+				{ name: 'Senior QA + lead supervision', detail: '20 days / month', price: '€4,500' },
+			],
+		},
 	],
 };

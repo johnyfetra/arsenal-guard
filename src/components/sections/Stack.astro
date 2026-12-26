@@ -1,166 +1,64 @@
 ---
-import Container from '../ui/Container.astro';
-import SectionIllustration from '../illustrations/SectionIllustration.astro';
 import type { Lang } from '../../lib/i18n';
+
 interface Props {
 	lang: Lang;
 }
 const { lang } = Astro.props;
 
-const categories = [
-	{ label: lang === 'fr' ? 'Automation E2E' : 'E2E automation', items: ['Playwright', 'Cypress', 'TypeScript'] },
-	{ label: lang === 'fr' ? 'API & intégration' : 'API & integration', items: ['Postman', 'REST APIs', 'Contract testing'] },
-	{ label: lang === 'fr' ? 'CI/CD & gates qualité' : 'CI/CD & quality gates', items: ['GitHub Actions', 'GitLab CI', 'Tests bloquants'] },
-	{ label: lang === 'fr' ? 'Reporting & accessibilité' : 'Reporting & accessibility', items: ['Allure Reports', 'axe-core', 'AI-assisted QA'] },
-];
-const stats =
-	lang === 'fr'
-		? [
-				{
-					value: '5+',
-					label: "ans d'expérience en testing",
-					counter: '5',
-					suffix: '+',
-					prefix: undefined,
-					final: undefined,
-				},
-				{
-					value: '+50%',
-					label: "d'économie sur votre budget",
-					counter: '50',
-					suffix: '%',
-					prefix: '+',
-					final: '+50%',
-				},
-				{
-					value: '1–2h',
-					label: "de décalage avec l'Europe",
-					counter: '2',
-					suffix: 'h',
-					prefix: undefined,
-					final: '1–2h',
-				},
-			]
-		: [
-				{
-					value: '5+',
-					label: 'years experience in testing',
-					counter: '5',
-					suffix: '+',
-					prefix: undefined,
-					final: undefined,
-				},
-				{
-					value: '+50%',
-					label: 'budget savings vs local hire',
-					counter: '50',
-					suffix: '%',
-					prefix: '+',
-					final: '+50%',
-				},
-				{
-					value: '1–2h',
-					label: 'timezone gap with Europe',
-					counter: '2',
-					suffix: 'h',
-					prefix: undefined,
-					final: '1–2h',
-				},
-			];
-
-const labels =
+const c =
 	lang === 'fr'
 		? {
-				eyebrow: 'Stack technique',
-				title: 'Les outils QA qui font le travail — framework-agnostique.',
-				lead: "Je m'intègre à votre stack front (React, Vue, Angular, Next, Svelte…), je ne l'impose pas. Ces outils me permettent de tester, automatiser et verrouiller vos releases — quelle que soit votre technologie.",
-				consoleTitle: 'Rapport de test',
-				consoleRows: [
-					['login-flow.spec', 'passed'],
-					['checkout.spec', '1 bug critique'],
-					['inscription.spec', 'passed'],
+				label: 'Outils',
+				title: 'Je m’adapte à votre stack, pas l’inverse.',
+				lead: 'React, Vue, Angular, Next, Svelte ou WordPress : le test manuel fonctionne partout. Pour l’automatisation, j’utilise des outils standards que vos développeurs connaissent déjà ou apprendront vite.',
+				groups: [
+					['Tests E2E', 'Playwright, Cypress, TypeScript'],
+					['API', 'Postman, tests de contrat, REST'],
+					['CI/CD', 'GitHub Actions, GitLab CI, tests bloquants'],
+					['Suivi', 'Jira, Linear, GitHub Issues, Allure'],
+					['Accessibilité', 'axe-core, navigation clavier, lecteurs d’écran'],
 				],
 			}
 		: {
-				eyebrow: 'Technical stack',
-				title: 'QA tools that do the work — framework-agnostic.',
-				lead: 'I integrate with your front-end stack (React, Vue, Angular, Next, Svelte…), I don\'t impose it. These tools let me test, automate and lock down your releases — whatever your technology.',
-				consoleTitle: 'Test report',
-				consoleRows: [
-					['login-flow.spec', 'passed'],
-					['checkout.spec', '1 critical bug'],
-					['signup.spec', 'passed'],
+				label: 'Tools',
+				title: 'I adapt to your stack, not the other way round.',
+				lead: 'React, Vue, Angular, Next, Svelte or WordPress: manual testing works anywhere. For automation I use standard tools your developers already know or will pick up quickly.',
+				groups: [
+					['E2E testing', 'Playwright, Cypress, TypeScript'],
+					['API', 'Postman, contract testing, REST'],
+					['CI/CD', 'GitHub Actions, GitLab CI, blocking tests'],
+					['Tracking', 'Jira, Linear, GitHub Issues, Allure'],
+					['Accessibility', 'axe-core, keyboard navigation, screen readers'],
 				],
 			};
 ---
 
-<section id="technical-arsenal" class="armory-section relative overflow-hidden py-16 md:py-32">
-	<div class="armory-angle" aria-hidden="true"></div>
-
-	<Container>
-		<div class="mb-10 grid gap-6 md:mb-14 md:grid-cols-[1fr_auto] md:items-end">
+<section class="section pt-0" aria-labelledby="stack-title">
+	<div class="wrap">
+		<div class="card grid gap-10 !p-8 md:!p-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
 			<div>
-				<p class="section-eyebrow">{labels.eyebrow}</p>
-				<h2 class="mt-4 max-w-3xl text-3xl font-extrabold md:text-5xl">{labels.title}</h2>
+				<p class="pill" data-reveal><span class="pill-dot">{'</>'}</span>{c.label}</p>
+				<h2 id="stack-title" class="h-section mt-6 !text-[clamp(1.8rem,3vw,2.5rem)]" data-reveal>{c.title}</h2>
+				<p class="mt-5 muted" data-reveal>{c.lead}</p>
 			</div>
-			<p class="max-w-sm text-sm text-muted leading-relaxed" data-reveal>{labels.lead}</p>
-		</div>
-
-		<div class="armory-layout grid gap-6 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
-			<div class="grid gap-8 md:grid-cols-2">
+			<div class="space-y-6">
 				{
-					categories.map((cat, ci) => (
-						<div class="armory-category reveal" style={`--reveal-delay:${ci * 70}ms`}>
-							<p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-muted">{cat.label}</p>
-							<div class="flex flex-wrap gap-2">
-								{cat.items.map((item) => (
-									<span class="stack-pill">
-										<span class="stack-pill-dot" aria-hidden="true" />
-										{item}
-									</span>
+					c.groups.map(([k, v]) => (
+						<div data-reveal>
+							<p class="text-xs font-bold uppercase tracking-wider muted">{k}</p>
+							<ul class="mt-3 flex flex-wrap gap-2">
+								{v.split(', ').map((tool) => (
+									<li class="chip">
+										<span class="size-1.5 rounded-full bg-pass" aria-hidden="true" />
+										{tool}
+									</li>
 								))}
-							</div>
+							</ul>
 						</div>
 					))
 				}
 			</div>
-
-			<div class="armory-console reveal" style="--reveal-delay:220ms">
-				<div class="armory-console-head">
-					<span></span>
-					<p>{labels.consoleTitle}</p>
-				</div>
-				<SectionIllustration variant="pipeline" lang={lang} class="armory-pipeline-illustration" />
-				<div class="armory-console-lines">
-					{
-						labels.consoleRows.map(([name, status]) => (
-							<div>
-								<code>{name}</code>
-								<span>{status}</span>
-							</div>
-						))
-					}
-				</div>
-			</div>
 		</div>
-
-		<div class="mt-10 grid gap-6 border-t border-white/10 pt-8 md:mt-16 md:grid-cols-3 md:pt-12 reveal">
-			{
-				stats.map(({ value, label, counter, suffix, prefix, final }) => (
-					<div class="flex items-center gap-4">
-						<p
-							class="stat-number"
-							data-counter={counter}
-							data-counter-suffix={suffix}
-							data-counter-prefix={prefix}
-							data-counter-final={final}
-						>
-							{value}
-						</p>
-						<p class="text-sm text-muted leading-snug max-w-[12rem]">{label}</p>
-					</div>
-				))
-			}
-		</div>
-	</Container>
+	</div>
 </section>
