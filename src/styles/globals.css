@@ -214,6 +214,10 @@ p {
 /* Section kicker pill — used sparingly, not on every section. */
 .pill {
 	display: inline-flex;
+	width: fit-content;
+	height: fit-content;
+	align-self: start;
+	justify-self: start;
 	align-items: center;
 	gap: 0.5rem;
 	border-radius: 999px;
@@ -665,6 +669,59 @@ p {
 	background: rgb(var(--deep-2));
 	border: 1px solid rgb(255 255 255 / 0.12);
 	color: #fff;
+}
+
+/* Hero side card next to the service strip (replaces the founder photo). */
+.process-card {
+	flex-direction: column;
+	min-height: 14rem;
+	border-radius: var(--radius);
+	background:
+		radial-gradient(18rem 12rem at 100% 0%, rgb(var(--accent) / 0.18), transparent 70%),
+		rgb(255 255 255 / 0.05);
+	border: 1px solid rgb(255 255 255 / 0.09);
+	padding: 1.75rem;
+	transition: border-color 200ms ease;
+}
+
+.process-card:hover {
+	border-color: rgb(var(--accent) / 0.45);
+}
+
+/* Sample report summary (home "Why Arsenal Guard"). */
+.report-card {
+	border-radius: var(--radius);
+	background: rgb(var(--sheet));
+	padding: 1.75rem;
+	box-shadow:
+		0 1px 2px rgb(var(--ink) / 0.04),
+		0 40px 80px -40px rgb(var(--ink) / 0.35);
+}
+
+.report-bar {
+	height: 0.5rem;
+	border-radius: 999px;
+	background: rgb(var(--ink) / 0.07);
+	overflow: hidden;
+}
+
+.report-bar-fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	transform-origin: left;
+}
+
+.report-bar-fill--critical {
+	background: rgb(var(--critical));
+}
+
+.report-bar-fill--major {
+	background: rgb(var(--major));
+}
+
+.report-bar-fill--minor {
+	background: rgb(var(--muted) / 0.6);
 }
 
 /* ── Bug hunt (interactive hero mockup) ───────────────────────────── */
@@ -1633,6 +1690,11 @@ a.card:hover,
 	cursor: not-allowed;
 }
 
+.form-status.is-error {
+	background: rgb(var(--critical) / 0.12);
+	color: rgb(var(--critical));
+}
+
 .form-status {
 	margin-top: 1rem;
 	border-radius: 0.9rem;
@@ -1885,6 +1947,153 @@ a.footer-chip:hover {
 	background: rgb(var(--accent));
 	color: rgb(10 37 38) !important;
 	font-weight: 700;
+}
+
+/* ── WhatsApp ─────────────────────────────────────────────────────── */
+.wa-fab {
+	position: fixed;
+	right: max(1rem, env(safe-area-inset-right));
+	bottom: max(1rem, env(safe-area-inset-bottom));
+	z-index: 35;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	height: 3.5rem;
+	border-radius: 999px;
+	background: #25d366;
+	color: #06301a;
+	padding: 0 1.15rem 0 1rem;
+	font-family: 'Plus Jakarta Sans Variable', Inter, sans-serif;
+	font-weight: 700;
+	box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45);
+	transition:
+		transform 250ms cubic-bezier(0.3, 1.4, 0.5, 1),
+		box-shadow 250ms ease;
+	animation: rise 600ms 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.wa-fab:hover {
+	transform: translateY(-3px);
+}
+
+@media (max-width: 639px) {
+	.wa-fab {
+		width: 3.5rem;
+		padding: 0;
+		justify-content: center;
+	}
+
+	.wa-fab-label {
+		display: none;
+	}
+}
+
+.wa-btn {
+	padding: 0.4rem 1.4rem 0.4rem 1.1rem;
+	background: #25d366;
+	color: #06301a;
+}
+
+.wa-btn:hover {
+	background: #3be07a;
+}
+
+/* ── Toast ────────────────────────────────────────────────────────── */
+.toast-region {
+	position: fixed;
+	left: 50%;
+	bottom: max(1.25rem, env(safe-area-inset-bottom));
+	z-index: 60;
+	display: grid;
+	gap: 0.5rem;
+	width: min(26rem, calc(100vw - 2rem));
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+@media (max-width: 639px) {
+	.toast-region {
+		bottom: calc(5.25rem + env(safe-area-inset-bottom));
+	}
+}
+
+.toast {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.85rem;
+	border-radius: 1.1rem;
+	border: 1px solid rgb(255 255 255 / 0.14);
+	background: rgb(var(--deep-2));
+	color: #fff;
+	padding: 1rem 1rem 1rem 1.1rem;
+	box-shadow: 0 24px 50px -16px rgb(0 0 0 / 0.5);
+	pointer-events: auto;
+	animation: toast-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.toast.is-leaving {
+	animation: toast-out 250ms ease-in both;
+}
+
+@keyframes toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(16px) scale(0.98);
+	}
+}
+
+@keyframes toast-out {
+	to {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+.toast-icon {
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 999px;
+	font-weight: 800;
+}
+
+.toast--success .toast-icon {
+	background: #25d366;
+	color: #06301a;
+}
+
+.toast--error .toast-icon {
+	background: rgb(255 110 96);
+	color: #2b0905;
+}
+
+.toast-title {
+	font-family: 'Plus Jakarta Sans Variable', Inter, sans-serif;
+	font-weight: 700;
+}
+
+.toast-text {
+	margin-top: 0.15rem;
+	font-size: 0.875rem;
+	color: rgb(255 255 255 / 0.75);
+}
+
+.toast-close {
+	margin-left: auto;
+	display: grid;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	flex-shrink: 0;
+	border-radius: 999px;
+	color: rgb(255 255 255 / 0.6);
+}
+
+.toast-close:hover {
+	background: rgb(255 255 255 / 0.1);
+	color: #fff;
 }
 
 /* ── Reveal (GSAP drives it; CSS only sets the hidden start state) ────

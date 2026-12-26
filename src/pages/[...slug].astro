@@ -53,7 +53,7 @@ const renderPage = page === 'article' ? 'notFound' : page;
 const articleCopy = lang === 'fr'
 	? { back: 'Tous les articles', by: 'Par', ctaTitle: 'Besoin de fiabiliser vos tests ?', ctaLead: 'Un audit de trois jours suffit souvent pour savoir par où commencer.' }
 	: { back: 'All articles', by: 'By', ctaTitle: 'Need to make your tests reliable?', ctaLead: 'A three-day audit is often enough to know where to start.' };
-const author = post?.data.author === 'Arsenal Guard' ? site.founder : post?.data.author;
+const author = post?.data.author ?? site.name;
 ---
 
 {
@@ -70,7 +70,7 @@ const author = post?.data.author === 'Arsenal Guard' ? site.founder : post?.data
 				headline: post.data.title,
 				description: post.data.description,
 				inLanguage: lang,
-				author: { '@type': 'Person', name: site.founder, url: site.url },
+				author: { '@type': 'Organization', name: site.name, url: site.url },
 				datePublished: post.data.date.toISOString(),
 				mainEntityOfPage: new URL(localizedPath(lang, path), site.url).toString(),
 			}}

@@ -35,7 +35,7 @@ const pageTitles: Record<Lang, Record<string, string>> = {
 	fr: {
 		home: 'Arsenal Guard — Tests manuels et audit QA à la demande',
 		services: 'Services et tarifs QA',
-		about: 'À propos — Johny Fetramalala, QA engineer',
+		about: 'À propos d’Arsenal Guard',
 		cases: 'Réalisations',
 		blog: 'Blog QA',
 		quote: 'Demander un devis',
@@ -46,7 +46,7 @@ const pageTitles: Record<Lang, Record<string, string>> = {
 	en: {
 		home: 'Arsenal Guard — Manual testing and QA audits on demand',
 		services: 'QA services and pricing',
-		about: 'About — Johny Fetramalala, QA engineer',
+		about: 'About Arsenal Guard',
 		cases: 'Work',
 		blog: 'QA blog',
 		quote: 'Request a quote',
@@ -67,11 +67,11 @@ export const copy = {
 			quote: 'Demander un devis',
 		},
 		descriptions: {
-			home: 'Tests manuels, audit QA et automatisation E2E à la demande, par un QA engineer senior. Rapport priorisé sous 72 h, dès 350 €, sans engagement.',
+			home: 'Tests manuels, audit QA et automatisation E2E à la demande, niveau senior. Rapport priorisé sous 72 h, dès 190 €, sans engagement.',
 			services:
 				'Recette express, audit QA, mise en place Playwright ou Cypress, forfait mensuel ou QA dédié. Tarifs publics, sans engagement.',
 			about:
-				'Johny Fetramalala, QA engineer senior basé à Antananarivo. Plus de cinq ans de tests sur des produits web pour Chanel, Sodexo et des SaaS européens.',
+				'Arsenal Guard, service de QA à la demande basé à Antananarivo : plus de cinq ans de tests sur des produits web pour Chanel, Sodexo et des SaaS européens.',
 			cases: 'Les études de cas sont publiées après accord des clients.',
 			blog: 'Articles pratiques sur les tests E2E, les tests instables, la CI et la qualité logicielle.',
 			quote: 'Décrivez votre besoin QA en quatre étapes. Réponse avec un périmètre et un prix sous 24 h ouvrées.',
@@ -90,11 +90,11 @@ export const copy = {
 			quote: 'Request a quote',
 		},
 		descriptions: {
-			home: 'Manual testing, QA audits and E2E automation on demand, by a senior QA engineer. Prioritized report within 72h, from €350, no commitment.',
+			home: 'Manual testing, QA audits and E2E automation on demand, at senior level. Prioritized report within 72h, from €190, no commitment.',
 			services:
 				'Express test pass, QA audit, Playwright or Cypress setup, monthly plan or dedicated QA. Public pricing, no commitment.',
 			about:
-				'Johny Fetramalala, senior QA engineer based in Antananarivo. Five-plus years testing web products for Chanel, Sodexo and European SaaS companies.',
+				'Arsenal Guard, an on-demand QA service based in Antananarivo: five-plus years testing web products for Chanel, Sodexo and European SaaS companies.',
 			cases: 'Case studies are published once clients approve them.',
 			blog: 'Practical articles on E2E testing, flaky tests, CI and software quality.',
 			quote: 'Describe your QA need in four steps. You get a scope and a price within one business day.',

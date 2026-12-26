@@ -1,4 +1,5 @@
 ---
+import Mail from 'lucide-astro/Mail';
 import Send from 'lucide-astro/Send';
 import ShieldCheck from 'lucide-astro/ShieldCheck';
 import type { Lang } from '../../lib/i18n';
@@ -12,14 +13,17 @@ const { lang = 'fr' } = Astro.props;
 const formCopy = lang === 'fr'
 	? {
 		title: 'Message direct',
-		lead: 'Un message court suffit pour ouvrir le canal.',
-		secure: 'Canal protégé',
+		lead: 'Quelques lignes suffisent.',
+		secure: 'Envoi chiffré (HTTPS)',
 		submit: 'Envoyer',
 		status: {
 			sending: 'Envoi en cours...',
-			success: 'Message envoyé. Réponse sous 24h ouvrées.',
-			error: "Erreur d'envoi. Réessayez ou contactez-nous par email.",
-			missingKey: 'Canal formulaire indisponible. Contactez-nous directement par email.',
+			success: 'Réponse sous 24 h ouvrées à l’adresse indiquée.',
+			okTitle: 'Message envoyé',
+			errTitle: 'Envoi impossible',
+			close: 'Fermer',
+			error: "Erreur d'envoi. Réessayez, ou écrivez-nous par e-mail ou WhatsApp.",
+			missingKey: 'Canal formulaire indisponible. Écrivez-nous directement par e-mail ou WhatsApp.',
 		},
 		fields: {
 			name: 'Nom',
@@ -30,14 +34,17 @@ const formCopy = lang === 'fr'
 	}
 	: {
 		title: 'Direct message',
-		lead: 'A short message is enough to open the channel.',
-		secure: 'Protected channel',
+		lead: 'A few lines are enough.',
+		secure: 'Encrypted (HTTPS)',
 		submit: 'Send',
 		status: {
 			sending: 'Sending...',
-			success: 'Message sent. Reply within one business day.',
-			error: 'Submission failed. Try again or contact us by email.',
-			missingKey: 'Form channel unavailable. Please contact us directly by email.',
+			success: 'You will get a reply within one business day.',
+			okTitle: 'Message sent',
+			errTitle: 'Could not send',
+			close: 'Close',
+			error: 'Submission failed. Try again, or reach us by email or WhatsApp.',
+			missingKey: 'Form channel unavailable. Please reach us directly by email or WhatsApp.',
 		},
 		fields: {
 			name: 'Name',
@@ -53,6 +60,9 @@ const formCopy = lang === 'fr'
 	data-contact-form
 	data-sending={formCopy.status.sending}
 	data-success={formCopy.status.success}
+	data-ok-title={formCopy.status.okTitle}
+	data-err-title={formCopy.status.errTitle}
+	data-close={formCopy.status.close}
 	data-error={formCopy.status.error}
 	data-missing-key={formCopy.status.missingKey}
 	action="/api/contact"
@@ -63,7 +73,7 @@ const formCopy = lang === 'fr'
 	<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
 	<div class="quote-step-head">
-		<span>RX</span>
+		<span><Mail class="size-4" aria-hidden="true" /></span>
 		<div>
 			<h2>{formCopy.title}</h2>
 			<p>{formCopy.lead}</p>
@@ -100,6 +110,8 @@ const formCopy = lang === 'fr'
 </form>
 
 <script>
+	import { toast } from '../../scripts/toast';
+
 	document.querySelectorAll('[data-contact-form]').forEach((form) => {
 		if (!(form instanceof HTMLFormElement)) return;
 
@@ -115,6 +127,7 @@ const formCopy = lang === 'fr'
 			if (status) {
 				status.classList.remove('hidden');
 				status.textContent = form.dataset.sending || 'Sending...';
+				status.classList.remove('is-error');
 			}
 			if (submit instanceof HTMLButtonElement) submit.disabled = true;
 
@@ -131,6 +144,8 @@ const formCopy = lang === 'fr'
 					throw new Error(result.error === 'email_not_configured' ? 'Email channel unavailable' : 'Submission failed');
 				}
 				if (status) status.textContent = form.dataset.success || 'Message sent.';
+				status?.classList.remove('is-error');
+				toast(form.dataset.okTitle || 'Sent', form.dataset.success || '', 'success', form.dataset.close);
 				form.reset();
 			} catch (error) {
 				if (status) {
@@ -138,6 +153,8 @@ const formCopy = lang === 'fr'
 						? form.dataset.missingKey || form.dataset.error || 'Submission failed.'
 						: form.dataset.error || 'Submission failed.';
 				}
+				status?.classList.add('is-error');
+				toast(form.dataset.errTitle || 'Error', status?.textContent || '', 'error', form.dataset.close);
 			} finally {
 				if (submit instanceof HTMLButtonElement) submit.disabled = false;
 			}

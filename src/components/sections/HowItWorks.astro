@@ -11,10 +11,10 @@ const c =
 		? {
 				pill: 'Déroulé',
 				title: 'De l’accès staging au rapport, en trois jours.',
-				lead: 'Pas d’onboarding, rien à installer chez vous. Il me faut une URL, un compte de test et la liste des parcours qui comptent.',
+				lead: 'Pas d’onboarding, rien à installer chez vous. Il nous faut une URL, un compte de test et la liste des parcours qui comptent.',
 				steps: [
 					['Jour 0', 'Cadrage', 'Un appel de 15 minutes pour lister les parcours critiques, navigateurs et appareils. Périmètre et prix fermes.'],
-					['Jours 1–2', 'Tests', 'Je parcours le produit comme vos utilisateurs, puis comme quelqu’un qui cherche à le casser.'],
+					['Jours 1–2', 'Tests', 'Nous parcourons le produit comme vos utilisateurs, puis comme quelqu’un qui cherche à le casser.'],
 					['Jour 3', 'Rapport', 'Bugs classés par gravité, étapes de reproduction, captures annotées, ordre de correction.'],
 					['Ensuite', 'Suivi', 'Débrief de 30 minutes, puis l’automatisation des parcours critiques si c’est utile.'],
 				],
@@ -22,17 +22,17 @@ const c =
 		: {
 				pill: 'Process',
 				title: 'From staging access to report, in three days.',
-				lead: 'No onboarding, nothing to install on your side. I need a URL, a test account and the list of journeys that matter.',
+				lead: 'No onboarding, nothing to install on your side. We need a URL, a test account and the list of journeys that matter.',
 				steps: [
 					['Day 0', 'Scoping', 'A 15-minute call to list critical journeys, browsers and devices. Fixed scope and price.'],
-					['Days 1–2', 'Testing', 'I go through the product like your users, then like someone trying to break it.'],
+					['Days 1–2', 'Testing', 'We go through the product like your users, then like someone trying to break it.'],
 					['Day 3', 'Report', 'Bugs ranked by severity, reproduction steps, annotated screenshots, fix order.'],
 					['After', 'Follow-up', 'A 30-minute debrief, then automating critical journeys if it helps.'],
 				],
 			};
 ---
 
-<section class="section">
+<section id="deroule" class="section">
 	<div class="wrap">
 		<div class="mx-auto max-w-3xl text-center">
 			<p class="pill" data-reveal><span class="pill-dot">→</span>{c.pill}</p>

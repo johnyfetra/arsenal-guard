@@ -4,6 +4,7 @@ import Linkedin from 'lucide-astro/Linkedin';
 import MapPin from 'lucide-astro/MapPin';
 import LanguageSwitcher from '../i18n/LanguageSwitcher.astro';
 import Logo from '../ui/Logo.astro';
+import WhatsAppLink from '../ui/WhatsAppLink.astro';
 import { copy, localizedPath, routeMap, type Lang } from '../../lib/i18n';
 import { servicesByLang, site } from '../../lib/site';
 
@@ -85,6 +86,7 @@ const f =
 						<span class="truncate">{site.email}</span>
 					</a>
 				</li>
+				<li><WhatsAppLink lang={lang} /></li>
 				<li>
 					<a class="footer-chip" href={site.linkedin} rel="noopener" target="_blank">
 						<Linkedin class="size-4 shrink-0 text-accent" aria-hidden="true" />
@@ -109,7 +111,7 @@ const f =
 				<LanguageSwitcher lang={lang} path={path} up />
 			</div>
 			<div class="flex items-center justify-between gap-4 sm:order-1">
-				<p class="muted">© {year} {site.founder}. {f.rights}</p>
+				<p class="muted">© {year} {site.name}. {f.rights}</p>
 				<a href="#main" class="footer-top sm:hidden" aria-label={f.top}>↑</a>
 			</div>
 		</div>

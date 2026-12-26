@@ -17,6 +17,7 @@ import LegalContent from './LegalContent.astro';
 import AboutTeaser from './AboutTeaser.astro';
 import QuoteForm from '../forms/QuoteForm.astro';
 import ContactForm from '../forms/ContactForm.astro';
+import WhatsAppLink from '../ui/WhatsAppLink.astro';
 import johnyPortrait from '../../assets/images/johny-fetramalala.jpg';
 import { copy, getPageTitle, localizedPath, routeMap, type Lang } from '../../lib/i18n';
 import { priceGrid, servicesByLang, site } from '../../lib/site';
@@ -70,55 +71,57 @@ const ui =
 				next: 'Et après',
 				replyNote: 'Réponse sous 24 h ouvrées · sans engagement',
 				aboutLabel: 'À propos',
-				aboutTitle: 'Je m’appelle Johny. Je teste des produits web depuis plus de cinq ans.',
+				aboutTitle: 'Le regard QA externe dont votre équipe produit a besoin.',
 				aboutLead:
-					'Arsenal Guard, c’est moi : un QA engineer indépendant, basé à Antananarivo, qui travaille avec des équipes européennes.',
-				photoCaption: 'Johny Fetramalala · Antananarivo',
+					'Arsenal Guard est un service de QA à la demande, basé à Antananarivo, qui teste les produits web d’équipes européennes avant qu’ils n’arrivent chez leurs utilisateurs.',
+				founderLabel: 'Le fondateur',
+				founderRole: 'Fondateur & QA engineer senior',
+				founderBio: 'Master en informatique (ENI Fianarantsoa), plus de cinq ans de QA sur des plateformes utilisées par Chanel, Sodexo et des SaaS européens. Également développeur front-end JavaScript.',
 				story: [
-					'J’ai commencé dans le test logiciel après un master en informatique à l’ENI de Fianarantsoa. Depuis, j’ai testé des plateformes utilisées par Chanel, Sodexo et plusieurs SaaS européens.',
-					'Ce que j’ai appris : les bugs qui coûtent cher sont rarement compliqués. Ce sont des parcours que personne n’a refaits après le dernier changement. Mon travail consiste à les refaire, méthodiquement, et à vous dire clairement ce qui ne va pas.',
-					'J’ai créé Arsenal Guard pour les équipes qui ont besoin de ce regard sans pouvoir, ou vouloir, recruter un QA à temps plein. Je suis aussi développeur front-end JavaScript : je comprends votre code, et je sais ce qu’un bug coûte à corriger.',
+					'Les bugs qui coûtent cher sont rarement compliqués. Ce sont des parcours que personne n’a refaits après le dernier changement : un tunnel de paiement, un formulaire d’inscription, un e-mail de confirmation.',
+					'Arsenal Guard refait ces parcours, méthodiquement, sur les navigateurs et appareils de vos utilisateurs, et vous dit clairement ce qui ne va pas, dans quel ordre le corriger et comment éviter que ça revienne.',
+					'Le service est pensé pour les équipes qui ont besoin de ce regard sans pouvoir, ou vouloir, recruter un QA à temps plein : une mission ponctuelle, un forfait mensuel ou un QA intégré à l’équipe.',
 				],
-				principlesLabel: 'Ma façon de travailler',
+				principlesLabel: 'Notre façon de travailler',
 				principles: [
 					['Un rapport qu’on lit', 'Pas un export de 200 tickets. Les bugs qui bloquent d’abord, avec ce qu’il faut pour les reproduire et les corriger.'],
-					['Des prix publics', 'Vous connaissez le prix avant de commencer. Si le périmètre change, je vous le dis avant de facturer.'],
-					['Pas de dépendance', 'Les tests automatisés vivent dans votre dépôt, documentés. Votre équipe peut continuer sans moi.'],
-					['Votre fuseau horaire', 'UTC+3, c’est une à deux heures d’avance sur Paris. Je travaille sur vos horaires, en français ou en anglais.'],
+					['Des prix publics', 'Vous connaissez le prix avant de commencer. Si le périmètre change, nous vous le disons avant de facturer.'],
+					['Pas de dépendance', 'Les tests automatisés vivent dans votre dépôt, documentés. Votre équipe peut continuer sans nous.'],
+					['Votre fuseau horaire', 'UTC+3, c’est une à deux heures d’avance sur Paris. Nous travaillons sur vos horaires, en français ou en anglais.'],
 				],
 				factsLabel: 'En bref',
 				facts: [
-					['Expérience', '5+ ans en QA web'],
-					['Formation', 'Master informatique, ENI Fianarantsoa'],
-					['Langue', 'Français natif'],
+					['Expérience', '5+ ans de QA web'],
+					['Services', 'Recette, audit, automatisation E2E, forfait, QA dédié'],
+					['Outils', 'Playwright, Cypress, Postman, GitHub Actions, GitLab CI'],
 					['Basé à', 'Antananarivo, Madagascar (UTC+3)'],
-					['Aussi', 'Développeur front-end JavaScript'],
+					['Langue de travail', 'Français'],
 				],
 				casesLabel: 'Réalisations',
 				casesTitle: 'Les études de cas arrivent, avec l’accord des clients.',
 				casesLead:
-					'La plupart de mes missions sont sous NDA. Je publierai des études détaillées dès que les clients concernés les auront validées.',
+					'La plupart des missions sont sous NDA. Les études détaillées seront publiées dès que les clients concernés les auront validées.',
 				casesMeanwhile: 'Les missions types',
 				casesTypes: [
 					['Audit SaaS', 'Cartographier les parcours critiques et la couverture existante, puis prioriser ce qu’il faut tester et automatiser.'],
 					['Stabilisation E2E', 'Reprendre une suite instable, isoler les tests flaky, les corriger pour que la CI redevienne fiable.'],
 					['Pipeline qualité', 'Brancher des tests bloquants dans la CI pour qu’une régression critique ne puisse plus partir en production.'],
 				],
-				casesAsk: 'Je peux vous parler de ces missions en détail lors d’un appel.',
+				casesAsk: 'Nous pouvons vous présenter ces missions en détail lors d’un appel.',
 				blogLabel: 'Blog',
 				blogTitle: 'Notes de terrain sur les tests et la qualité.',
 				blogLead: 'Des articles courts et concrets : tests instables, choix d’outils, IA et QA.',
 				read: 'Lire l’article',
 				quoteLabel: 'Devis',
-				quoteTitle: 'Décrivez votre projet, je vous envoie un périmètre et un prix.',
-				quoteLead: 'Quatre étapes, deux minutes. Je réponds sous 24 heures ouvrées.',
+				quoteTitle: 'Décrivez votre projet, recevez un périmètre et un prix.',
+				quoteLead: 'Quatre étapes, deux minutes. Réponse sous 24 heures ouvrées.',
 				quoteAside: [
-					['Ce qui se passe ensuite', 'Je lis votre demande, je vous propose un créneau de 15 minutes si besoin, puis je vous envoie un devis ferme.'],
+					['Ce qui se passe ensuite', 'Nous lisons votre demande, proposons un créneau de 15 minutes si besoin, puis envoyons un devis ferme.'],
 					['Confidentialité', 'Vos informations servent uniquement à répondre à votre demande. NDA possible avant tout échange détaillé.'],
 				],
 				contactLabel: 'Contact',
-				contactTitle: 'Une question ? Écrivez-moi.',
-				contactLead: 'Sur un test, un audit, ou simplement pour savoir si je peux vous aider. Réponse sous 24 heures ouvrées.',
+				contactTitle: 'Une question ? Écrivez-nous.',
+				contactLead: 'Sur un test, un audit, ou simplement pour savoir si Arsenal Guard peut vous aider. Réponse sous 24 heures ouvrées.',
 				contactDirect: 'Par e-mail',
 				contactWhere: 'Où',
 				contactQuote: 'Vous avez déjà un projet précis ?',
@@ -151,53 +154,55 @@ const ui =
 				next: 'What comes next',
 				replyNote: 'Reply within one business day · no commitment',
 				aboutLabel: 'About',
-				aboutTitle: 'I’m Johny. I have been testing web products for more than five years.',
-				aboutLead: 'Arsenal Guard is me: an independent QA engineer based in Antananarivo, working with European teams.',
-				photoCaption: 'Johny Fetramalala · Antananarivo',
+				aboutTitle: 'The outside QA eye your product team needs.',
+				aboutLead: 'Arsenal Guard is an on-demand QA service based in Antananarivo, testing web products for European teams before they reach their users.',
+				founderLabel: 'The founder',
+				founderRole: 'Founder & senior QA engineer',
+				founderBio: 'MSc in computer science (ENI Fianarantsoa), five-plus years of QA on platforms used by Chanel, Sodexo and European SaaS companies. Also a front-end JavaScript developer.',
 				story: [
-					'I got into software testing after a master’s degree in computer science at ENI Fianarantsoa. Since then I have tested platforms used by Chanel, Sodexo and several European SaaS companies.',
-					'What I have learned: expensive bugs are rarely complicated. They are journeys nobody went through again after the last change. My job is to go through them, methodically, and tell you clearly what is wrong.',
-					'I started Arsenal Guard for teams that need that outside look but cannot, or do not want to, hire a full-time QA. I am also a front-end JavaScript developer: I understand your code and what a bug costs to fix.',
+					'Expensive bugs are rarely complicated. They are journeys nobody went through again after the last change: a checkout, a sign-up form, a confirmation email.',
+					'Arsenal Guard goes through those journeys, methodically, on your users’ browsers and devices, and tells you clearly what is wrong, in which order to fix it and how to keep it from coming back.',
+					'The service is built for teams that need that outside eye but cannot, or do not want to, hire a full-time QA: a one-off engagement, a monthly plan or a QA embedded in the team.',
 				],
-				principlesLabel: 'How I work',
+				principlesLabel: 'How we work',
 				principles: [
 					['A report people read', 'Not an export of 200 tickets. Blocking bugs first, with what you need to reproduce and fix them.'],
-					['Public prices', 'You know the price before we start. If the scope changes, I tell you before I bill.'],
-					['No lock-in', 'Automated tests live in your repository, documented. Your team can carry on without me.'],
-					['Your time zone', 'UTC+3 is one to two hours ahead of Paris. I work your office hours, in English or French.'],
+					['Public prices', 'You know the price before we start. If the scope changes, we tell you before we bill.'],
+					['No lock-in', 'Automated tests live in your repository, documented. Your team can carry on without us.'],
+					['Your time zone', 'UTC+3 is one to two hours ahead of Paris. We work your office hours, in English or French.'],
 				],
 				factsLabel: 'In short',
 				facts: [
-					['Experience', '5+ years in web QA'],
-					['Education', 'MSc computer science, ENI Fianarantsoa'],
-					['Language', 'Native French speaker'],
+					['Experience', '5+ years of web QA'],
+					['Services', 'Test pass, audit, E2E automation, monthly plan, dedicated QA'],
+					['Tools', 'Playwright, Cypress, Postman, GitHub Actions, GitLab CI'],
 					['Based in', 'Antananarivo, Madagascar (UTC+3)'],
-					['Also', 'Front-end JavaScript developer'],
+					['Working language', 'French'],
 				],
 				casesLabel: 'Work',
 				casesTitle: 'Case studies are on their way, with client approval.',
-				casesLead: 'Most of my work is under NDA. I will publish detailed case studies once the clients involved have approved them.',
+				casesLead: 'Most engagements are under NDA. Detailed case studies will be published once the clients involved have approved them.',
 				casesMeanwhile: 'Typical engagements',
 				casesTypes: [
 					['SaaS audit', 'Map critical journeys and existing coverage, then prioritize what to test and automate.'],
 					['E2E stabilization', 'Take over an unstable suite, isolate flaky tests and fix them so CI can be trusted again.'],
 					['Quality pipeline', 'Wire blocking tests into CI so a critical regression can no longer reach production.'],
 				],
-				casesAsk: 'Happy to walk you through these engagements on a call.',
+				casesAsk: 'We are happy to walk you through these engagements on a call.',
 				blogLabel: 'Blog',
 				blogTitle: 'Field notes on testing and quality.',
 				blogLead: 'Short, practical articles: flaky tests, tool choices, AI and QA.',
 				read: 'Read the article',
 				quoteLabel: 'Quote',
-				quoteTitle: 'Describe your project, I send you a scope and a price.',
-				quoteLead: 'Four steps, two minutes. I reply within one business day.',
+				quoteTitle: 'Describe your project, get a scope and a price.',
+				quoteLead: 'Four steps, two minutes. Reply within one business day.',
 				quoteAside: [
-					['What happens next', 'I read your request, suggest a 15-minute call if needed, then send a fixed quote.'],
+					['What happens next', 'We read your request, suggest a 15-minute call if needed, then send a fixed quote.'],
 					['Confidentiality', 'Your details are only used to answer your request. NDA available before any detailed discussion.'],
 				],
 				contactLabel: 'Contact',
-				contactTitle: 'A question? Write to me.',
-				contactLead: 'About testing, an audit, or just to see if I can help. I reply within one business day.',
+				contactTitle: 'A question? Write to us.',
+				contactLead: 'About testing, an audit, or just to see if Arsenal Guard can help. Reply within one business day.',
 				contactDirect: 'By email',
 				contactWhere: 'Where',
 				contactQuote: 'Already have a specific project?',
@@ -230,9 +235,9 @@ const schema =
 				{ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.name, url: site.url, email: site.email, founder: person, areaServed: 'Europe', serviceType: 'Software testing' },
 			]
 		: page === 'about'
-			? [person]
+			? [{ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, email: site.email, founder: person }]
 			: page === 'service' && service
-				? [{ '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: service.description, provider: { '@type': 'Person', name: site.founder }, url: new URL(href(`services/${service.id}`), site.url).toString() }]
+				? [{ '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: service.description, provider: { '@type': 'Organization', name: site.name }, url: new URL(href(`services/${service.id}`), site.url).toString() }]
 				: undefined;
 ---
 
@@ -420,35 +425,34 @@ const schema =
 	{
 		page === 'about' && (
 			<>
-				<section class="band band-grid rounded-band overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16">
-					<Container class="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-						<figure class="hero-anim max-w-sm max-lg:order-last">
-							<Image src={johnyPortrait} alt={lang === 'fr' ? 'Portrait de Johny Fetramalala' : 'Portrait of Johny Fetramalala'} widths={[400, 800]} sizes="(min-width: 1024px) 24rem, 100vw" class="portrait max-sm:!aspect-[4/3]" loading="eager" />
-							<figcaption class="caption !text-white/60">{ui.photoCaption}</figcaption>
-						</figure>
-						<div class="hero-anim">
-							<p class="pill"><span class="pill-dot">✓</span>{ui.aboutLabel}</p>
-							<h1 class="h-display mt-6 !text-[clamp(2.2rem,4.6vw,3.8rem)]">{ui.aboutTitle}</h1>
-							<p class="lead mt-6 muted">{ui.aboutLead}</p>
-							<div class="mt-10 max-w-prose space-y-5 text-[1.0625rem] leading-relaxed text-white/85">
-								{ui.story.map((p) => <p>{p}</p>)}
-							</div>
-							<div class="mt-10 flex flex-wrap gap-4">
-								<Button href={routeMap.quote} lang={lang} variant="accent">{t.nav.quote}</Button>
-								<Button href={site.linkedin} variant="outline" icon={false} target="_blank">LinkedIn ↗</Button>
-							</div>
+				<PageHeader lang={lang} label={ui.aboutLabel} title={ui.aboutTitle} lead={ui.aboutLead}>
+					<div class="mt-8 flex flex-wrap gap-4">
+						<Button href={routeMap.quote} lang={lang} variant="accent">{t.nav.quote}</Button>
+						<Button href={routeMap.services} lang={lang} variant="outline" icon={false}>{t.nav.services}</Button>
+					</div>
+				</PageHeader>
+
+				<section class="section">
+					<Container class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+						<div>
+							<p class="pill" data-reveal><span class="pill-dot">✓</span>{lang === 'fr' ? 'Notre conviction' : 'What we believe'}</p>
+							<h2 class="h-section mt-6 !text-[clamp(1.8rem,3vw,2.5rem)]" data-reveal>{lang === 'fr' ? 'Refaire, méthodiquement, ce que personne ne refait.' : 'Re-checking, methodically, what nobody re-checks.'}</h2>
+						</div>
+						<div class="max-w-prose space-y-5 text-[1.0625rem] leading-relaxed" data-reveal>
+							{ui.story.map((p) => <p>{p}</p>)}
 						</div>
 					</Container>
 				</section>
 
-				<section class="section section--sheet">
+				<section class="section pt-0">
 					<Container>
 						<p class="pill" data-reveal><span class="pill-dot">✓</span>{ui.principlesLabel}</p>
-						<div class="mt-10 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 sm:grid-cols-2">
+						<div class="mt-10 grid gap-4 sm:grid-cols-2">
 							{ui.principles.map(([h, p], i) => (
-								<div class="bg-sheet p-7 md:p-9" data-reveal>
-									<h2 class="subtitle">{h}</h2>
-									<p class="mt-3 muted">{p}</p>
+								<div class="card card-hover" data-reveal>
+									<span class="icon-dot font-display font-extrabold">{i + 1}</span>
+									<h2 class="h-card mt-5">{h}</h2>
+									<p class="mt-2 text-[0.9375rem] muted">{p}</p>
 								</div>
 							))}
 						</div>
@@ -457,12 +461,15 @@ const schema =
 
 				<section class="section">
 					<Container class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-						<p class="pill" data-reveal><span class="pill-dot">✓</span>{ui.factsLabel}</p>
+						<div>
+							<p class="pill" data-reveal><span class="pill-dot">✓</span>{ui.factsLabel}</p>
+							<h2 class="h-section mt-6 !text-[clamp(1.8rem,3vw,2.5rem)]" data-reveal>{lang === 'fr' ? 'Arsenal Guard en quelques lignes.' : 'Arsenal Guard at a glance.'}</h2>
+						</div>
 						<dl class="rule-list border-y border-ink/10" data-reveal>
 							{ui.facts.map(([k, v]) => (
 								<div class="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-									<dt class="mono text-xs uppercase tracking-wide muted sm:pt-1">{k}</dt>
-									<dd>{v}</dd>
+									<dt class="text-xs font-bold uppercase tracking-wider muted sm:pt-1">{k}</dt>
+									<dd class="font-medium">{v}</dd>
 								</div>
 							))}
 						</dl>
@@ -471,6 +478,22 @@ const schema =
 
 				<LogoCloud lang={lang} />
 				<Stack lang={lang} />
+
+				<section class="section pt-4">
+					<Container>
+						<div class="card grid items-center gap-6 !p-6 sm:grid-cols-[auto_1fr_auto] sm:gap-8 md:!p-8" data-reveal>
+							<Image src={johnyPortrait} alt={lang === 'fr' ? 'Portrait de Johny Fetramalala' : 'Portrait of Johny Fetramalala'} width={160} height={160} class="size-20 rounded-2xl object-cover object-[50%_22%]" />
+							<div>
+								<p class="text-xs font-bold uppercase tracking-wider muted">{ui.founderLabel}</p>
+								<p class="h-card mt-1">{site.founder}</p>
+								<p class="text-sm font-medium">{ui.founderRole}</p>
+								<p class="mt-2 max-w-2xl text-[0.9375rem] muted">{ui.founderBio}</p>
+							</div>
+							<Button href={site.linkedin} variant="outline" icon={false} target="_blank">LinkedIn ↗</Button>
+						</div>
+					</Container>
+				</section>
+
 				<CTASection lang={lang} />
 			</>
 		)
@@ -536,7 +559,7 @@ const schema =
 		page === 'quote' && (
 			<>
 				<PageHeader lang={lang} label={ui.quoteLabel} title={ui.quoteTitle} lead={ui.quoteLead} />
-				<section class="pb-24">
+				<section class="pb-24 pt-12 md:pt-16">
 					<Container class="grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
 						<QuoteForm lang={lang} />
 						<aside class="rule-list border-y border-ink/10 lg:sticky lg:top-24">
@@ -548,6 +571,7 @@ const schema =
 							))}
 							<div class="py-5 text-[0.9375rem]">
 								<a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+								<WhatsAppLink lang={lang} variant="button" class="mt-4 w-full" />
 							</div>
 						</aside>
 					</Container>
@@ -560,17 +584,22 @@ const schema =
 		page === 'contact' && (
 			<>
 				<PageHeader lang={lang} label={ui.contactLabel} title={ui.contactTitle} lead={ui.contactLead} />
-				<section class="pb-24">
+				<section class="pb-24 pt-12 md:pt-16">
 					<Container class="grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
 						<ContactForm lang={lang} />
 						<aside class="rule-list border-y border-ink/10">
+							<div class="py-5">
+								<p class="label">WhatsApp</p>
+								<p class="mt-2 text-[0.9375rem] muted">{lang === 'fr' ? 'Le plus rapide pour une question courte.' : 'The fastest way for a quick question.'}</p>
+								<WhatsAppLink lang={lang} variant="button" class="mt-4 w-full" />
+							</div>
 							<div class="py-5">
 								<p class="label">{ui.contactDirect}</p>
 								<a class="link mt-2 inline-block break-all" href={`mailto:${site.email}`}>{site.email}</a>
 							</div>
 							<div class="py-5">
 								<p class="label">LinkedIn</p>
-								<a class="link mt-2 inline-block" href={site.linkedin} rel="noopener" target="_blank">{site.founder} ↗</a>
+								<a class="link mt-2 inline-block" href={site.linkedin} rel="noopener" target="_blank">{lang === 'fr' ? 'Voir le profil' : 'View profile'} ↗</a>
 							</div>
 							<div class="py-5">
 								<p class="label">{ui.contactWhere}</p>
@@ -591,7 +620,7 @@ const schema =
 		(page === 'legal' || page === 'privacy') && (
 			<>
 				<PageHeader lang={lang} label={ui.legalLabel} title={getPageTitle(lang, page)} lead={ui.updated} />
-				<section class="pb-24">
+				<section class="pb-24 pt-12 md:pt-16">
 					<Container>
 						<LegalContent lang={lang} page={page} />
 					</Container>

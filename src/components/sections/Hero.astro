@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Bug from 'lucide-astro/Bug';
 import ClipboardCheck from 'lucide-astro/ClipboardCheck';
 import Workflow from 'lucide-astro/Workflow';
 import Button from '../ui/Button.astro';
-import portrait from '../../assets/images/johny-fetramalala.jpg';
 import { localizedPath, routeMap, type Lang } from '../../lib/i18n';
 
 interface Props {
@@ -16,17 +14,16 @@ const { lang } = Astro.props;
 const h =
 	lang === 'fr'
 		? {
-				pill: 'QA engineer indépendant · Antananarivo',
+				pill: 'Service QA à la demande · tests manuels & E2E',
 				title: ['Vos bugs, trouvés', 'avant vos'],
 				hl: 'utilisateurs.',
-				lead: 'Je teste votre site ou votre application avant la mise en production et je vous livre un rapport clair : ce qui casse, où, et dans quel ordre le corriger.',
+				lead: 'Arsenal Guard teste votre site ou votre application avant la mise en production et vous livre un rapport clair : ce qui casse, où, et dans quel ordre le corriger.',
 				primary: 'Demander un devis',
 				secondary: 'Voir les tarifs',
-				who: 'Johny Fetramalala',
-				whoRole: 'Plus de 5 ans de QA web',
+				trust: ['5+ ans de QA web', 'Produits Chanel, Sodexo, SaaS', 'Réponse sous 24 h'],
 				badge72: ['72 h', 'pour recevoir le rapport'],
-				badgeFrom: ['Dès 350 €', 'paiement après livraison'],
-				photoCap: 'Comment je travaille',
+				badgeFrom: ['Dès 190 €', 'paiement après livraison'],
+				processTitle: 'Du staging au rapport', processLead: 'Cadrage, tests, rapport priorisé, suivi.', processCta: 'Voir le déroulé',
 				services: [
 					['Recette express', 'Test manuel de vos parcours, rapport priorisé sous 72 h.', 'services/test-manuel-ponctuel'],
 					['Audit QA', 'Trois jours pour savoir où sont vos vrais risques.', 'services/audit-qa'],
@@ -65,17 +62,16 @@ const h =
 				},
 			}
 		: {
-				pill: 'Independent QA engineer · Antananarivo',
+				pill: 'QA on demand · manual & E2E testing',
 				title: ['Your bugs, found', 'before your'],
 				hl: 'users do.',
-				lead: 'I test your website or app before it goes live and hand you a clear report: what breaks, where, and in which order to fix it.',
+				lead: 'Arsenal Guard tests your website or app before it goes live and hands you a clear report: what breaks, where, and in which order to fix it.',
 				primary: 'Request a quote',
 				secondary: 'See pricing',
-				who: 'Johny Fetramalala',
-				whoRole: '5+ years in web QA',
+				trust: ['5+ years of web QA', 'Chanel, Sodexo, SaaS products', 'Reply within 24h'],
 				badge72: ['72h', 'to get your report'],
-				badgeFrom: ['From €350', 'paid after delivery'],
-				photoCap: 'How I work',
+				badgeFrom: ['From €190', 'paid after delivery'],
+				processTitle: 'From staging to report', processLead: 'Scoping, testing, prioritized report, follow-up.', processCta: 'See the process',
 				services: [
 					['Express test pass', 'Manual testing of your journeys, prioritized report in 72h.', 'services/test-manuel-ponctuel'],
 					['QA audit', 'Three days to find out where your real risks are.', 'services/audit-qa'],
@@ -138,13 +134,18 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 					<Button href={routeMap.quote} lang={lang} variant="accent" class="max-sm:!justify-between">{h.primary}</Button>
 					<Button href={`${routeMap.services}#tarifs`} lang={lang} variant="outline" icon={false}>{h.secondary}</Button>
 				</div>
-				<div class="trust mt-10 border-t border-white/10 pt-7 sm:mt-12 sm:pt-8">
-					<Image src={portrait} alt="" width={104} height={104} loading="eager" />
-					<div>
-						<p class="font-display font-bold">{h.who}</p>
-						<p class="text-sm muted">{h.whoRole} · Chanel, Sodexo, SaaS</p>
-					</div>
-				</div>
+				<ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-7 text-sm sm:mt-12 sm:pt-8">
+					{
+						h.trust.map((item) => (
+							<li class="flex items-center gap-2">
+								<span class="grid size-5 place-items-center rounded-full bg-accent text-deep" aria-hidden="true">
+									<svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5l2.5 2.5L12 5.5" /></svg>
+								</span>
+								<span class="text-white/85">{item}</span>
+							</li>
+						))
+					}
+				</ul>
 			</div>
 
 			<div class="relative lg:pl-6">
@@ -249,11 +250,12 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 		</div>
 
 		<div class="mt-12 grid gap-4 sm:mt-16 lg:mt-20 lg:grid-cols-[0.9fr_2.1fr]">
-			<a href={localizedPath(lang, routeMap.about)} class="photo-card hidden min-h-56 lg:block" data-reveal>
-				<Image src={portrait} alt={lang === 'fr' ? 'Johny Fetramalala, fondateur d’Arsenal Guard' : 'Johny Fetramalala, founder of Arsenal Guard'} widths={[400, 700]} sizes="(min-width: 1024px) 22rem, 100vw" class="absolute inset-0" />
-				<span class="photo-card-cap flex items-center justify-between gap-3">
-					<span class="font-display text-lg font-bold">{h.photoCap}</span>
-					<span class="grid size-10 place-items-center rounded-full bg-accent text-deep" aria-hidden="true">→</span>
+			<a href="#deroule" class="process-card group hidden lg:flex" data-reveal>
+				<span class="font-display text-6xl font-extrabold leading-none text-accent">72<span class="text-3xl">h</span></span>
+				<span class="mt-auto">
+					<span class="block font-display text-lg font-bold">{h.processTitle}</span>
+					<span class="mt-1 block text-sm muted">{h.processLead}</span>
+					<span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">{h.processCta} <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
 				</span>
 			</a>
 			<div data-reveal>

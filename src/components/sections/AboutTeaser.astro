@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Target from 'lucide-astro/Target';
 import Handshake from 'lucide-astro/Handshake';
+import FileText from 'lucide-astro/FileText';
 import Button from '../ui/Button.astro';
-import portrait from '../../assets/images/johny-fetramalala.jpg';
 import { routeMap, type Lang } from '../../lib/i18n';
 
 interface Props {
@@ -14,38 +13,60 @@ const { lang } = Astro.props;
 const c =
 	lang === 'fr'
 		? {
-				pill: 'Qui teste ?',
+				pill: 'Pourquoi Arsenal Guard',
 				title: 'Un QA senior, sans le recrutement.',
-				lead: 'Je m’appelle Johny. Depuis plus de cinq ans, je teste des produits web pour des marques comme Chanel ou Sodexo et pour des SaaS européens. Avec Arsenal Guard, je mets ce regard au service des équipes qui livrent vite et ne veulent pas recruter un QA à temps plein.',
+				lead: 'Arsenal Guard apporte aux équipes produit le regard QA qui leur manque : plus de cinq ans de tests sur des produits web pour des marques comme Chanel ou Sodexo et des SaaS européens, à la mission ou au mois.',
 				blocks: [
-					['Mon approche', 'Tester comme vos utilisateurs, puis comme quelqu’un qui cherche à casser le produit.'],
-					['Mon engagement', 'Un prix connu d’avance, un rapport lisible, aucune dépendance à la fin.'],
+					['Notre approche', 'Tester comme vos utilisateurs, puis comme quelqu’un qui cherche à casser le produit.'],
+					['Notre engagement', 'Un prix connu d’avance, un rapport lisible, aucune dépendance à la fin.'],
 				],
-				cta: 'En savoir plus sur moi',
+				cta: 'Découvrir Arsenal Guard',
+				report: {
+					title: 'Rapport de recette',
+					meta: 'Exemple · 7 pages · 3 navigateurs',
+					rows: [
+						['critical', 'Critique', '2', 'w-[22%]'],
+						['major', 'Majeur', '5', 'w-[56%]'],
+						['minor', 'Mineur', '9', 'w-full'],
+					],
+					coverage: 'Parcours couverts',
+					next: 'Ordre de correction fourni',
+				},
+				badge: 'Livré sous 72 h',
 				stats: [
 					['5', '+', 'ans de QA sur des produits web'],
 					['72', 'h', 'pour recevoir votre rapport'],
-					['350', '€', 'pour une première recette'],
+					['190', '€', 'pour une première recette'],
 					['2', 'h', 'de décalage max. avec Paris'],
 				],
-				caption: 'Basé à Antananarivo, UTC+3',
 			}
 		: {
-				pill: 'Who tests?',
+				pill: 'Why Arsenal Guard',
 				title: 'A senior QA, without the hiring.',
-				lead: 'I’m Johny. For more than five years I have tested web products for brands like Chanel and Sodexo and for European SaaS companies. Arsenal Guard puts that outside eye at the service of teams that ship fast and do not want a full-time QA hire.',
+				lead: 'Arsenal Guard gives product teams the QA eye they are missing: five-plus years testing web products for brands like Chanel and Sodexo and European SaaS companies, per engagement or by the month.',
 				blocks: [
-					['My approach', 'Test like your users, then like someone trying to break the product.'],
-					['My commitment', 'A price known upfront, a readable report, no lock-in at the end.'],
+					['Our approach', 'Test like your users, then like someone trying to break the product.'],
+					['Our commitment', 'A price known upfront, a readable report, no lock-in at the end.'],
 				],
-				cta: 'More about me',
+				cta: 'Discover Arsenal Guard',
+				report: {
+					title: 'Test report',
+					meta: 'Sample · 7 pages · 3 browsers',
+					rows: [
+						['critical', 'Critical', '2', 'w-[22%]'],
+						['major', 'Major', '5', 'w-[56%]'],
+						['minor', 'Minor', '9', 'w-full'],
+					],
+					coverage: 'Journeys covered',
+					next: 'Fix order included',
+				},
+				badge: 'Delivered in 72h',
 				stats: [
 					['5', '+', 'years of web QA'],
 					['72', 'h', 'to get your report'],
-					['350', '€', 'for a first test pass'],
+					['190', '€', 'for a first test pass'],
 					['2', 'h', 'max. time gap with Paris'],
 				],
-				caption: 'Based in Antananarivo, UTC+3',
 			};
 const icons = [Target, Handshake];
 ---
@@ -53,11 +74,36 @@ const icons = [Target, Handshake];
 <section class="section">
 	<div class="wrap grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
 		<div class="relative" data-reveal>
-			<div class="photo-card aspect-[4/3] max-w-md sm:aspect-[4/5]">
-				<Image src={portrait} alt={lang === 'fr' ? 'Portrait de Johny Fetramalala' : 'Portrait of Johny Fetramalala'} widths={[450, 900]} sizes="(min-width: 1024px) 28rem, 100vw" data-speed="0.06" class="scale-110" />
-			</div>
-			<div class="float-badge float-badge--accent -bottom-6 right-0 sm:right-8 lg:-right-4" data-float>
-				<p class="font-display text-sm font-bold">{c.caption}</p>
+			<figure class="report-card max-w-md" aria-label={c.report.meta}>
+				<div class="flex items-start justify-between gap-4">
+					<div>
+						<p class="font-display text-lg font-bold">{c.report.title}</p>
+						<p class="mt-1 text-sm muted">{c.report.meta}</p>
+					</div>
+					<span class="icon-dot icon-dot--soft"><FileText class="size-5" aria-hidden="true" /></span>
+				</div>
+				<ul class="mt-7 space-y-4">
+					{
+						c.report.rows.map(([sev, label, n, width]) => (
+							<li>
+								<div class="flex items-center justify-between text-sm">
+									<span class={`sev sev--${sev}`}>{label}</span>
+									<span class="font-display font-bold">{n}</span>
+								</div>
+								<div class="report-bar mt-2">
+									<span class={`report-bar-fill report-bar-fill--${sev} ${width}`} data-bar />
+								</div>
+							</li>
+						))
+					}
+				</ul>
+				<div class="mt-7 grid grid-cols-2 gap-3 border-t border-ink/10 pt-6 text-sm">
+					<p><span class="block font-display text-2xl font-extrabold">14/14</span><span class="muted">{c.report.coverage}</span></p>
+					<p><span class="block font-display text-2xl font-extrabold">✓</span><span class="muted">{c.report.next}</span></p>
+				</div>
+			</figure>
+			<div class="float-badge float-badge--accent -bottom-5 right-0 sm:right-8 lg:-right-2" data-float>
+				<p class="font-display text-sm font-bold">{c.badge}</p>
 			</div>
 		</div>
 

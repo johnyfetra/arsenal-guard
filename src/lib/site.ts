@@ -29,6 +29,8 @@ export const site = {
 	founder: 'Johny Fetramalala',
 	location: 'Antananarivo, Madagascar',
 	linkedin: 'https://linkedin.com/in/johny-qa',
+	whatsapp: '+261 34 61 430 66',
+	whatsappUrl: 'https://wa.me/261346143066',
 };
 
 export const clientRefs = ['Chanel', 'Sodexo', 'Hexaglobe', 'Ecomundo', 'Les Aligneurs Français'];
@@ -39,9 +41,9 @@ const servicesFr: Service[] = [
 		title: 'Recette express',
 		kicker: 'Test manuel',
 		description:
-			'Je parcours votre site ou votre application comme vos utilisateurs, je note chaque anomalie et je vous livre un rapport priorisé sous 72 heures.',
+			'Nous parcourons votre site ou votre application comme vos utilisateurs, nous notons chaque anomalie et vous livrons un rapport priorisé sous 72 heures.',
 		duration: '1 à 5 jours',
-		price: 'Dès 350 €',
+		price: 'Dès 190 €',
 		for: "Une release approche, un nouveau parcours part en production, ou vous voulez simplement un regard extérieur sur un produit en ligne. Aucun outil à installer, aucun engagement : un accès à votre environnement de test suffit.",
 		deliverables: [
 			'Rapport PDF : chaque bug classé Critique, Majeur, Mineur ou Cosmétique',
@@ -63,12 +65,12 @@ const servicesFr: Service[] = [
 				'L’audit regarde votre façon de tester : couverture, outils, risques, priorités d’automatisation. La recette express teste directement le produit et remonte les bugs réels. On commence souvent par l’un, puis l’autre.',
 			],
 			[
-				'Faut-il me donner accès au code ?',
+				'Faut-il nous donner accès au code ?',
 				'Non. Un accès à un environnement de test, ou à la production avec un compte dédié, suffit.',
 			],
 			[
 				'Et si le périmètre dépasse la formule choisie ?',
-				'Je vous préviens avant et vous propose un avenant chiffré. Rien n’est facturé sans votre accord écrit.',
+				'Nous vous prévenons avant et vous proposons un avenant chiffré. Rien n’est facturé sans votre accord écrit.',
 			],
 			[
 				'Pouvez-vous créer les tickets dans Jira, Linear ou GitHub ?',
@@ -76,13 +78,13 @@ const servicesFr: Service[] = [
 			],
 			[
 				'Testez-vous les applications mobiles ?',
-				'Oui : en responsive sur navigateur, ou sur appareil réel si vous me fournissez une build de test.',
+				'Oui : en responsive sur navigateur, ou sur appareil réel si vous nous fournissez une build de test.',
 			],
 		],
 		tiers: [
-			{ label: '3 à 4 pages · environ 1,5 jour', price: '350 €' },
-			{ label: '5 à 7 pages · environ 2,5 jours', price: '550 €', featured: true },
-			{ label: 'Jusqu’à 20 pages · environ 5 jours', price: '950 €' },
+			{ label: '3 à 4 pages · environ 1,5 jour', price: '190 €' },
+			{ label: '5 à 7 pages · environ 2,5 jours', price: '300 €', featured: true },
+			{ label: 'Jusqu’à 20 pages · environ 5 jours', price: '590 €' },
 		],
 		nextStep: {
 			serviceId: 'tests-automatises',
@@ -96,7 +98,7 @@ const servicesFr: Service[] = [
 		description:
 			'Trois jours pour faire le point : parcours critiques, tests existants, risques avant release. Vous repartez avec une liste d’actions classées par priorité.',
 		duration: '3 jours',
-		price: '600 €',
+		price: '360 €',
 		for: 'CTO ou lead dev qui veut une photographie honnête du risque produit avant de décider où investir en tests.',
 		deliverables: [
 			'Cartographie des parcours critiques',
@@ -128,7 +130,7 @@ const servicesFr: Service[] = [
 		description:
 			'Playwright ou Cypress installé, branché à votre CI, documenté, avec trois premiers tests sur vos parcours critiques. En sept jours.',
 		duration: '7 jours',
-		price: '1 600 €',
+		price: '850 €',
 		for: 'Une équipe qui veut démarrer l’automatisation proprement, sans construire une suite fragile qu’elle finira par désactiver.',
 		deliverables: [
 			'Projet Playwright ou Cypress structuré',
@@ -145,11 +147,11 @@ const servicesFr: Service[] = [
 		faq: [
 			[
 				'Cypress ou Playwright ?',
-				'Ça dépend de vos navigateurs cibles, de votre CI et des habitudes de l’équipe. Je vous recommande l’un des deux après le premier échange, avec mes raisons.',
+				'Ça dépend de vos navigateurs cibles, de votre CI et des habitudes de l’équipe. Nous vous recommandons l’un des deux après le premier échange, en expliquant pourquoi.',
 			],
 			[
 				'Notre équipe pourra-t-elle reprendre les tests ?',
-				'C’est l’objectif. Conventions, sélecteurs et documentation sont pensés pour que vos développeurs écrivent la suite sans moi.',
+				'C’est l’objectif. Conventions, sélecteurs et documentation sont pensés pour que vos développeurs écrivent la suite sans nous.',
 			],
 		],
 	},
@@ -160,7 +162,7 @@ const servicesFr: Service[] = [
 		description:
 			'Des jours de QA réservés chaque mois : nouveaux tests, maintenance de la suite, suivi de la CI et point qualité. Résiliable chaque mois.',
 		duration: '5 à 15 jours par mois',
-		price: 'Dès 1 100 € / mois',
+		price: 'Dès 590 € / mois',
 		for: 'Une startup ou un SaaS qui livre souvent et veut un QA senior régulier sans recruter.',
 		deliverables: [
 			'3 à 5 nouveaux tests E2E par mois',
@@ -182,9 +184,9 @@ const servicesFr: Service[] = [
 		title: 'QA dédié',
 		kicker: 'Temps plein',
 		description:
-			'Je rejoins votre équipe à temps plein : rituels, stratégie de test, automatisation et recette. Engagement de trois mois minimum.',
+			'Un QA Arsenal Guard rejoint votre équipe à temps plein : rituels, stratégie de test, automatisation et recette. Engagement de trois mois minimum.',
 		duration: '20 jours par mois',
-		price: '3 800 € / mois',
+		price: '2 200 € / mois',
 		for: 'Une scale-up qui a besoin d’un vrai responsable qualité sur plusieurs sprints, sans passer par un recrutement.',
 		deliverables: [
 			'Participation à vos rituels (daily, planning, rétro)',
@@ -200,7 +202,7 @@ const servicesFr: Service[] = [
 			],
 			[
 				'Y a-t-il une supervision ?',
-				'Une option avec supervision par un QA lead est possible à 4 500 € / mois.',
+				'Une option avec supervision par un QA lead est possible à 2 600 € / mois.',
 			],
 		],
 	},
@@ -212,9 +214,9 @@ const servicesEn: Service[] = [
 		title: 'Express test pass',
 		kicker: 'Manual testing',
 		description:
-			'I go through your site or app the way your users do, log every defect and hand you a prioritized report within 72 hours.',
+			'We go through your site or app the way your users do, log every defect and hand you a prioritized report within 72 hours.',
 		duration: '1 to 5 days',
-		price: 'From €350',
+		price: 'From €190',
 		for: 'A release is coming, a new journey is about to go live, or you just want an outside look at a product in production. Nothing to install, no commitment: access to a test environment is enough.',
 		deliverables: [
 			'PDF report: every bug rated Critical, Major, Minor or Cosmetic',
@@ -226,7 +228,7 @@ const servicesEn: Service[] = [
 		process: [
 			'Day 0 — 15-minute call, environment access, scope agreed',
 			'Day 1 — coverage checklist written and shared',
-			'Days 1 to n — exploratory and scripted testing, notes as I go',
+			'Days 1 to n — exploratory and scripted testing, notes along the way',
 			'Day n — report delivered',
 			'Day n+1 — optional 30-minute debrief to prioritize fixes',
 		],
@@ -238,18 +240,18 @@ const servicesEn: Service[] = [
 			['Do you need access to the code?', 'No. Access to a test environment, or production with a dedicated account, is enough.'],
 			[
 				'What if the scope grows beyond the plan?',
-				'I tell you first and send a priced amendment. Nothing is billed without your written approval.',
+				'We tell you first and send a priced amendment. Nothing is billed without your written approval.',
 			],
 			[
 				'Can you file the bugs in Jira, Linear or GitHub?',
 				'Yes. The report is a PDF by default; filing tickets in your tool is included in the Standard and Complete plans.',
 			],
-			['Do you test mobile apps?', 'Yes: responsive in the browser, or on a real device if you give me a test build.'],
+			['Do you test mobile apps?', 'Yes: responsive in the browser, or on a real device if you give us a test build.'],
 		],
 		tiers: [
-			{ label: '3 to 4 pages · about 1.5 days', price: '€350' },
-			{ label: '5 to 7 pages · about 2.5 days', price: '€550', featured: true },
-			{ label: 'Up to 20 pages · about 5 days', price: '€950' },
+			{ label: '3 to 4 pages · about 1.5 days', price: '€190' },
+			{ label: '5 to 7 pages · about 2.5 days', price: '€300', featured: true },
+			{ label: 'Up to 20 pages · about 5 days', price: '€590' },
 		],
 		nextStep: {
 			serviceId: 'tests-automatises',
@@ -263,7 +265,7 @@ const servicesEn: Service[] = [
 		description:
 			'Three days to take stock: critical journeys, existing tests, pre-release risks. You leave with a prioritized list of actions.',
 		duration: '3 days',
-		price: '€600',
+		price: '€360',
 		for: 'A CTO or lead developer who wants an honest picture of product risk before deciding where to invest in testing.',
 		deliverables: [
 			'Map of critical user journeys',
@@ -290,7 +292,7 @@ const servicesEn: Service[] = [
 		description:
 			'Playwright or Cypress installed, wired into your CI, documented, with three first tests on your critical journeys. In seven days.',
 		duration: '7 days',
-		price: '€1,600',
+		price: '€850',
 		for: 'A team that wants to start automating properly, without building a brittle suite it will end up switching off.',
 		deliverables: [
 			'Structured Playwright or Cypress project',
@@ -302,11 +304,11 @@ const servicesEn: Service[] = [
 		faq: [
 			[
 				'Cypress or Playwright?',
-				'It depends on your target browsers, your CI and your team’s habits. I recommend one after our first call, with my reasons.',
+				'It depends on your target browsers, your CI and your team’s habits. We recommend one after our first call, and explain why.',
 			],
 			[
 				'Can our team take the tests over?',
-				'That is the point. Conventions, selectors and docs are designed so your developers carry on without me.',
+				'That is the point. Conventions, selectors and docs are designed so your developers carry on without us.',
 			],
 		],
 	},
@@ -317,7 +319,7 @@ const servicesEn: Service[] = [
 		description:
 			'QA days booked every month: new tests, suite maintenance, CI care and a quality check-in. Cancel any month.',
 		duration: '5 to 15 days a month',
-		price: 'From €1,100 / month',
+		price: 'From €590 / month',
 		for: 'A startup or SaaS that ships often and wants a regular senior QA without hiring.',
 		deliverables: ['3 to 5 new E2E tests a month', 'Maintenance of existing tests', 'CI pipeline care and fixes', 'Monthly quality check-in'],
 		process: ['Monthly plan', 'Work across your sprints', 'Suite stabilization', 'Review and next month’s priorities'],
@@ -334,9 +336,9 @@ const servicesEn: Service[] = [
 		title: 'Dedicated QA',
 		kicker: 'Full time',
 		description:
-			'I join your team full time: rituals, test strategy, automation and manual testing. Three-month minimum.',
+			'An Arsenal Guard QA joins your team full time: rituals, test strategy, automation and manual testing. Three-month minimum.',
 		duration: '20 days a month',
-		price: '€3,800 / month',
+		price: '€2,200 / month',
 		for: 'A scale-up that needs someone to own quality over several sprints, without going through a hire.',
 		deliverables: [
 			'Part of your rituals (daily, planning, retro)',
@@ -350,7 +352,7 @@ const servicesEn: Service[] = [
 				'Which time zone?',
 				'Madagascar is UTC+3: one to two hours ahead of Paris depending on the season, so European office hours are covered.',
 			],
-			['Is there supervision?', 'An option with QA lead supervision is available at €4,500 / month.'],
+			['Is there supervision?', 'An option with QA lead supervision is available at €2,600 / month.'],
 		],
 	},
 ];
@@ -369,26 +371,26 @@ export const priceGrid: Record<Lang, { group: string; rows: PriceRow[] }[]> = {
 		{
 			group: 'Missions ponctuelles',
 			rows: [
-				{ name: 'Recette express', detail: '1 à 5 jours', price: 'Dès 350 €' },
-				{ name: 'Audit QA', detail: '3 jours', price: '600 €' },
-				{ name: 'Stabilisation de tests instables', detail: '5 à 6 jours', price: '1 200 €' },
-				{ name: 'Mise en place E2E + 3 tests', detail: '7 jours', price: '1 600 €' },
-				{ name: 'CI/CD + tests bloquants', detail: '8 jours', price: '1 800 €' },
+				{ name: 'Recette express', detail: '1 à 5 jours', price: 'Dès 190 €' },
+				{ name: 'Audit QA', detail: '3 jours', price: '360 €' },
+				{ name: 'Stabilisation de tests instables', detail: '5 à 6 jours', price: '690 €' },
+				{ name: 'Mise en place E2E + 3 tests', detail: '7 jours', price: '850 €' },
+				{ name: 'CI/CD + tests bloquants', detail: '8 jours', price: '950 €' },
 			],
 		},
 		{
 			group: 'Forfaits mensuels',
 			rows: [
-				{ name: 'Starter', detail: '5 jours / mois', price: '1 100 €' },
-				{ name: 'Growth', detail: '10 jours / mois', price: '2 000 €' },
-				{ name: 'Pro', detail: '15 jours / mois', price: '2 850 €' },
+				{ name: 'Starter', detail: '5 jours / mois', price: '590 €' },
+				{ name: 'Growth', detail: '10 jours / mois', price: '1 150 €' },
+				{ name: 'Pro', detail: '15 jours / mois', price: '1 650 €' },
 			],
 		},
 		{
 			group: 'QA dédié',
 			rows: [
-				{ name: 'QA senior dédié', detail: '20 jours / mois', price: '3 800 €' },
-				{ name: 'QA senior + supervision lead', detail: '20 jours / mois', price: '4 500 €' },
+				{ name: 'QA senior dédié', detail: '20 jours / mois', price: '2 200 €' },
+				{ name: 'QA senior + supervision lead', detail: '20 jours / mois', price: '2 600 €' },
 			],
 		},
 	],
@@ -396,26 +398,26 @@ export const priceGrid: Record<Lang, { group: string; rows: PriceRow[] }[]> = {
 		{
 			group: 'One-off missions',
 			rows: [
-				{ name: 'Express test pass', detail: '1 to 5 days', price: 'From €350' },
-				{ name: 'QA audit', detail: '3 days', price: '€600' },
-				{ name: 'Flaky test stabilization', detail: '5 to 6 days', price: '€1,200' },
-				{ name: 'E2E setup + 3 tests', detail: '7 days', price: '€1,600' },
-				{ name: 'CI/CD + blocking tests', detail: '8 days', price: '€1,800' },
+				{ name: 'Express test pass', detail: '1 to 5 days', price: 'From €190' },
+				{ name: 'QA audit', detail: '3 days', price: '€360' },
+				{ name: 'Flaky test stabilization', detail: '5 to 6 days', price: '€690' },
+				{ name: 'E2E setup + 3 tests', detail: '7 days', price: '€850' },
+				{ name: 'CI/CD + blocking tests', detail: '8 days', price: '€950' },
 			],
 		},
 		{
 			group: 'Monthly plans',
 			rows: [
-				{ name: 'Starter', detail: '5 days / month', price: '€1,100' },
-				{ name: 'Growth', detail: '10 days / month', price: '€2,000' },
-				{ name: 'Pro', detail: '15 days / month', price: '€2,850' },
+				{ name: 'Starter', detail: '5 days / month', price: '€590' },
+				{ name: 'Growth', detail: '10 days / month', price: '€1,150' },
+				{ name: 'Pro', detail: '15 days / month', price: '€1,650' },
 			],
 		},
 		{
 			group: 'Dedicated QA',
 			rows: [
-				{ name: 'Dedicated senior QA', detail: '20 days / month', price: '€3,800' },
-				{ name: 'Senior QA + lead supervision', detail: '20 days / month', price: '€4,500' },
+				{ name: 'Dedicated senior QA', detail: '20 days / month', price: '€2,200' },
+				{ name: 'Senior QA + lead supervision', detail: '20 days / month', price: '€2,600' },
 			],
 		},
 	],

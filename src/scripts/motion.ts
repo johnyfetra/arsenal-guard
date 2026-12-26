@@ -46,6 +46,11 @@ if (motion) {
 		gsap.fromTo(rail, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: rail.closest('section'), start: 'top 60%', end: 'bottom 60%', scrub: 0.6 } });
 	});
 
+	// Report bars grow from zero when the card enters.
+	gsap.utils.toArray<HTMLElement>('[data-bar]').forEach((bar, i) => {
+		gsap.from(bar, { scaleX: 0, duration: 1.4, delay: i * 0.12, scrollTrigger: { trigger: bar, start: 'top 90%', once: true } });
+	});
+
 	// Floating badges bob gently.
 	gsap.utils.toArray<HTMLElement>('[data-float]').forEach((el, i) => {
 		gsap.to(el, { y: i % 2 ? 10 : -10, duration: 2.6 + i * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });

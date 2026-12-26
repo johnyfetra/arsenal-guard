@@ -20,15 +20,18 @@ const { lang = 'fr' } = Astro.props;
 const formCopy = lang === 'fr'
 	? {
 		progress: 'Progression mission',
-		secure: 'Canal protégé',
+		secure: 'Envoi chiffré (HTTPS)',
 		back: 'Retour',
 		next: 'Continuer',
 		submit: 'Envoyer',
 		status: {
 			sending: 'Envoi en cours...',
-			success: 'Demande reçue ! Proposition sous 24h ouvrées.',
-			error: "Erreur d'envoi. Réessayez ou contactez-nous par email.",
-			missingKey: 'Canal formulaire indisponible. Contactez-nous directement par email.',
+			success: 'Proposition sous 24 h ouvrées à l’adresse indiquée.',
+			okTitle: 'Demande de devis envoyée',
+			errTitle: 'Envoi impossible',
+			close: 'Fermer',
+			error: "Erreur d'envoi. Réessayez, ou écrivez-nous par e-mail ou WhatsApp.",
+			missingKey: 'Canal formulaire indisponible. Écrivez-nous directement par e-mail ou WhatsApp.',
 		},
 		steps: [
 			{
@@ -75,15 +78,18 @@ const formCopy = lang === 'fr'
 	}
 	: {
 		progress: 'Mission progress',
-		secure: 'Protected channel',
+		secure: 'Encrypted (HTTPS)',
 		back: 'Back',
 		next: 'Continue',
 		submit: 'Send',
 		status: {
 			sending: 'Sending...',
-			success: 'Request received! Proposal within one business day.',
-			error: 'Submission failed. Try again or contact us by email.',
-			missingKey: 'Form channel unavailable. Please contact us directly by email.',
+			success: 'You will get a proposal within one business day.',
+			okTitle: 'Quote request sent',
+			errTitle: 'Could not send',
+			close: 'Close',
+			error: 'Submission failed. Try again, or reach us by email or WhatsApp.',
+			missingKey: 'Form channel unavailable. Please reach us directly by email or WhatsApp.',
 		},
 		steps: [
 			{
@@ -137,6 +143,9 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 	data-quote-form
 	data-sending={formCopy.status.sending}
 	data-success={formCopy.status.success}
+	data-ok-title={formCopy.status.okTitle}
+	data-err-title={formCopy.status.errTitle}
+	data-close={formCopy.status.close}
 	data-error={formCopy.status.error}
 	data-missing-key={formCopy.status.missingKey}
 	action="/api/contact"
@@ -291,6 +300,8 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 </form>
 
 <script>
+	import { toast } from '../../scripts/toast';
+
 	document.querySelectorAll('[data-quote-form]').forEach((form) => {
 		if (!(form instanceof HTMLFormElement)) return;
 
@@ -364,6 +375,7 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 			if (status) {
 				status.classList.remove('hidden');
 				status.textContent = form.dataset.sending || 'Sending...';
+				status.classList.remove('is-error');
 			}
 			if (submit instanceof HTMLButtonElement) submit.disabled = true;
 
@@ -381,6 +393,8 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 					throw new Error(result.error === 'email_not_configured' ? 'Email channel unavailable' : 'Submission failed');
 				}
 				if (status) status.textContent = form.dataset.success || 'Request received.';
+				status?.classList.remove('is-error');
+				toast(form.dataset.okTitle || 'Sent', form.dataset.success || '', 'success', form.dataset.close);
 				form.reset();
 				step = 0;
 				render();
@@ -390,6 +404,8 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 						? form.dataset.missingKey || form.dataset.error || 'Submission failed.'
 						: form.dataset.error || 'Submission failed.';
 				}
+				status?.classList.add('is-error');
+				toast(form.dataset.errTitle || 'Error', status?.textContent || '', 'error', form.dataset.close);
 			} finally {
 				if (submit instanceof HTMLButtonElement) submit.disabled = false;
 			}

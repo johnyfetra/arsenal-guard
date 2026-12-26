@@ -11,12 +11,12 @@ const { lang, items: passedItems } = Astro.props;
 const defaults: Record<Lang, [string, string][]> = {
 	fr: [
 		[
-			'Faut-il me donner accès au code source ?',
+			'Faut-il nous donner accès au code source ?',
 			'Pas pour un test manuel ou un audit : un accès à votre environnement de test, ou à la production avec un compte dédié, suffit. L’accès au code devient utile pour l’automatisation.',
 		],
 		[
 			'En combien de temps pouvez-vous commencer ?',
-			'Souvent dès le lendemain de l’appel de cadrage. Je vous indique toujours une date de début et une date de livraison avant de commencer.',
+			'Souvent dès le lendemain de l’appel de cadrage. Nous vous indiquons toujours une date de début et une date de livraison avant de commencer.',
 		],
 		[
 			'Que contient exactement le rapport ?',
@@ -24,11 +24,11 @@ const defaults: Record<Lang, [string, string][]> = {
 		],
 		[
 			'Comment garantissez-vous la confidentialité ?',
-			'Je signe un NDA avant de commencer si vous le souhaitez. J’utilise des comptes de test dédiés, avec les droits minimum, et je ne partage aucune de vos données.',
+			'Nous signons un NDA avant de commencer si vous le souhaitez. Nous utilisons des comptes de test dédiés, avec les droits minimum, et ne partageons aucune de vos données.',
 		],
 		[
 			'Comment se passe le travail à distance depuis Madagascar ?',
-			'Madagascar est à UTC+3 : une à deux heures d’avance sur Paris. Je travaille sur vos horaires de bureau, en français ou en anglais, dans vos outils (Slack, Teams, Jira, Linear).',
+			'Madagascar est à UTC+3 : une à deux heures d’avance sur Paris. Nous travaillons sur vos horaires de bureau, en français ou en anglais, dans vos outils (Slack, Teams, Jira, Linear).',
 		],
 		[
 			'Quand se fait le paiement ?',
@@ -36,7 +36,7 @@ const defaults: Record<Lang, [string, string][]> = {
 		],
 		[
 			'Les tests automatisés restent-ils chez nous ?',
-			'Oui. Le code est dans votre dépôt, avec une documentation pour que vos développeurs continuent sans moi.',
+			'Oui. Le code est dans votre dépôt, avec une documentation pour que vos développeurs continuent sans nous.',
 		],
 	],
 	en: [
@@ -46,7 +46,7 @@ const defaults: Record<Lang, [string, string][]> = {
 		],
 		[
 			'How soon can you start?',
-			'Often the day after the scoping call. I always give you a start date and a delivery date before work begins.',
+			'Often the day after the scoping call. We always give you a start date and a delivery date before work begins.',
 		],
 		[
 			'What exactly is in the report?',
@@ -54,11 +54,11 @@ const defaults: Record<Lang, [string, string][]> = {
 		],
 		[
 			'How do you protect confidentiality?',
-			'I sign an NDA before starting if you want one. I use dedicated test accounts with minimum rights and never share your data.',
+			'We sign an NDA before starting if you want one. We use dedicated test accounts with minimum rights and never share your data.',
 		],
 		[
 			'How does remote work from Madagascar go?',
-			'Madagascar is UTC+3: one to two hours ahead of Paris. I work during your office hours, in English or French, in your tools (Slack, Teams, Jira, Linear).',
+			'Madagascar is UTC+3: one to two hours ahead of Paris. We work during your office hours, in English or French, in your tools (Slack, Teams, Jira, Linear).',
 		],
 		[
 			'When do we pay?',
@@ -66,7 +66,7 @@ const defaults: Record<Lang, [string, string][]> = {
 		],
 		[
 			'Do the automated tests stay with us?',
-			'Yes. The code lives in your repository, with documentation so your developers carry on without me.',
+			'Yes. The code lives in your repository, with documentation so your developers carry on without us.',
 		],
 	],
 };
@@ -74,8 +74,8 @@ const defaults: Record<Lang, [string, string][]> = {
 const items = passedItems ?? defaults[lang];
 const c =
 	lang === 'fr'
-		? { label: 'Questions', title: 'Ce qu’on me demande avant de commencer.', other: 'Une autre question ?', write: 'Écrivez-moi' }
-		: { label: 'Questions', title: 'What people ask before we start.', other: 'Another question?', write: 'Write to me' };
+		? { label: 'Questions', title: 'Ce qu’on nous demande avant de commencer.', other: 'Une autre question ?', write: 'Écrivez-nous' }
+		: { label: 'Questions', title: 'What teams ask us before we start.', other: 'Another question?', write: 'Write to us' };
 ---
 
 <section class="section" aria-labelledby="faq-title">

@@ -1,0 +1,36 @@
+---
+import MessageCircle from 'lucide-astro/MessageCircle';
+import type { Lang } from '../../lib/i18n';
+import { site } from '../../lib/site';
+
+interface Props {
+	lang: Lang;
+	/** fab = floating button; chip = footer/aside row; button = large CTA. */
+	variant?: 'fab' | 'chip' | 'button';
+	class?: string;
+}
+
+const { lang, variant = 'chip', class: className = '' } = Astro.props;
+const text = lang === 'fr' ? 'Bonjour Arsenal Guard, j’aimerais parler d’un besoin QA.' : 'Hi Arsenal Guard, I’d like to talk about a QA need.';
+const href = `${site.whatsappUrl}?text=${encodeURIComponent(text)}`;
+const label = lang === 'fr' ? 'Écrire sur WhatsApp' : 'Message us on WhatsApp';
+---
+
+{
+	variant === 'fab' ? (
+		<a class={`wa-fab ${className}`} href={href} target="_blank" rel="noopener" aria-label={`${label} (${site.whatsapp})`}>
+			<MessageCircle class="size-6" aria-hidden="true" />
+			<span class="wa-fab-label">WhatsApp</span>
+		</a>
+	) : variant === 'button' ? (
+		<a class={`btn wa-btn ${className}`} href={href} target="_blank" rel="noopener">
+			<MessageCircle class="size-5" aria-hidden="true" />
+			<span>{label}</span>
+		</a>
+	) : (
+		<a class={`footer-chip ${className}`} href={href} target="_blank" rel="noopener">
+			<MessageCircle class="size-4 shrink-0 text-[#25D366]" aria-hidden="true" />
+			<span>WhatsApp · {site.whatsapp}</span>
+		</a>
+	)
+}
