@@ -89,13 +89,13 @@ const a11y =
 	</div>
 </header>
 
-<script is:inline>
+<script>
 	(() => {
-		const header = document.querySelector('[data-site-header]');
-		const toggle = document.querySelector('[data-menu-toggle]');
-		const menu = document.querySelector('[data-menu]');
+		const header = document.querySelector<HTMLElement>('[data-site-header]');
+		const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+		const menu = document.querySelector<HTMLElement>('[data-menu]');
 		const icon = document.querySelector('[data-menu-icon]');
-		const setOpen = (open) => {
+		const setOpen = (open: boolean) => {
 			if (!menu || !toggle) return;
 			menu.hidden = !open;
 			toggle.setAttribute('aria-expanded', String(open));

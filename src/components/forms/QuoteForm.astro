@@ -144,7 +144,7 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 >
 	<input type="hidden" name="form_type" value="quote" />
 	<input type="hidden" name="lang" value={lang} />
-	<input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+	<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
 	<div class="command-form-progress">
 		<div>
@@ -152,7 +152,7 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 			<span data-progress-label>1 / 4</span>
 		</div>
 		<div class="command-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
-			<span data-progress style="width: 25%"></span>
+			<span data-progress class="w-1/4"></span>
 		</div>
 	</div>
 
@@ -290,14 +290,14 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 	<p class="form-status hidden" data-form-status aria-live="polite" role="status"></p>
 </form>
 
-<script is:inline>
+<script>
 	document.querySelectorAll('[data-quote-form]').forEach((form) => {
 		if (!(form instanceof HTMLFormElement)) return;
 
 		let step = 0;
 		let lastSubmit = 0;
 		const steps = Array.from(form.querySelectorAll('[data-step]'));
-		const progress = form.querySelector('[data-progress]');
+		const progress = form.querySelector<HTMLElement>('[data-progress]');
 		const progressTrack = form.querySelector('[role="progressbar"]');
 		const progressLabel = form.querySelector('[data-progress-label]');
 		const prev = form.querySelector('[data-prev]');
@@ -305,7 +305,7 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 		const submit = form.querySelector('[data-submit]');
 		const status = form.querySelector('[data-form-status]');
 
-		const toggleHidden = (node, isHidden) => {
+		const toggleHidden = (node: Element | null, isHidden: boolean) => {
 			if (!node) return;
 			node.classList.toggle('hidden', isHidden);
 			if (isHidden) node.setAttribute('hidden', '');
@@ -323,17 +323,17 @@ const budgets = ['< 1 000 EUR', '1 000 - 2 500 EUR', '2 500 - 5 000 EUR', '> 5 0
 		};
 
 		const focusCurrentTitle = () => {
-			const currentTitle = steps[step]?.querySelector('[data-step-title]');
-			if (currentTitle && 'focus' in currentTitle) currentTitle.focus({ preventScroll: true });
+			const currentTitle = steps[step]?.querySelector<HTMLElement>('[data-step-title]');
+			currentTitle?.focus({ preventScroll: true });
 		};
 
 		const currentStepIsValid = () => {
 			const current = steps[step];
 			if (!current) return false;
-			const inputs = Array.from(current.querySelectorAll('[required]'));
+			const inputs = Array.from(current.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]'));
 			for (const input of inputs) {
-				if ('checkValidity' in input && !input.checkValidity()) {
-					if ('reportValidity' in input) input.reportValidity();
+				if (!input.checkValidity()) {
+					input.reportValidity();
 					return false;
 				}
 			}

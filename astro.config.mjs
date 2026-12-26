@@ -19,6 +19,24 @@ export default defineConfig({
 			},
 		}),
 	],
+	experimental: {
+		// Strict CSP: Astro hashes every inline script/style and emits a <meta> policy.
+		// frame-ancestors and other header-only directives live in vercel.json.
+		csp: {
+			algorithm: 'SHA-256',
+			directives: [
+				"default-src 'self'",
+				"img-src 'self' data:",
+				"font-src 'self'",
+				"connect-src 'self'",
+				"form-action 'self'",
+				"base-uri 'self'",
+				"object-src 'none'",
+				"manifest-src 'self'",
+				'upgrade-insecure-requests',
+			],
+		},
+	},
 	i18n: {
 		defaultLocale: 'fr',
 		locales: ['fr', 'en'],

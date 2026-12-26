@@ -60,7 +60,7 @@ const formCopy = lang === 'fr'
 >
 	<input type="hidden" name="form_type" value="contact" />
 	<input type="hidden" name="lang" value={lang} />
-	<input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+	<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
 	<div class="quote-step-head">
 		<span>RX</span>
@@ -99,7 +99,7 @@ const formCopy = lang === 'fr'
 	<p class="form-status hidden" data-form-status aria-live="polite" role="status"></p>
 </form>
 
-<script is:inline>
+<script>
 	document.querySelectorAll('[data-contact-form]').forEach((form) => {
 		if (!(form instanceof HTMLFormElement)) return;
 

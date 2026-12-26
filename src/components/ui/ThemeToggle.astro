@@ -16,17 +16,17 @@ const label = lang === 'fr' ? 'Changer de thème' : 'Toggle theme';
 	<Moon class="size-4 dark:hidden" aria-hidden="true" />
 </button>
 
-<script is:inline>
-	if (!window.__agThemeToggle) {
-		window.__agThemeToggle = true;
-		document.addEventListener('click', (event) => {
-			if (!event.target.closest?.('[data-theme-toggle]')) return;
+<script>
+	// Bundled module: Astro dedupes it, so the listener is registered once per page.
+	document.addEventListener('click', (event) => {
+			if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;
 			const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
 			document.documentElement.dataset.theme = next;
 			document.documentElement.classList.toggle('dark', next === 'dark');
 			try {
 				localStorage.setItem('theme', next);
-			} catch {}
-		});
-	}
+			} catch {
+				// Storage blocked (private mode): theme still applies for this page.
+			}
+	});
 </script>
