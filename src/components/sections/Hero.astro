@@ -134,11 +134,11 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 					</span>
 				</h1>
 				<p class="lead mt-7 muted">{h.lead}</p>
-				<div class="mt-9 flex flex-wrap items-center gap-4">
-					<Button href={routeMap.quote} lang={lang} variant="lime">{h.primary}</Button>
+				<div class="mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
+					<Button href={routeMap.quote} lang={lang} variant="lime" class="max-sm:!justify-between">{h.primary}</Button>
 					<Button href={`${routeMap.services}#tarifs`} lang={lang} variant="outline" icon={false}>{h.secondary}</Button>
 				</div>
-				<div class="trust mt-12 border-t border-white/10 pt-8">
+				<div class="trust mt-10 border-t border-white/10 pt-7 sm:mt-12 sm:pt-8">
 					<Image src={portrait} alt="" width={104} height={104} loading="eager" />
 					<div>
 						<p class="font-display font-bold">{h.who}</p>
@@ -248,15 +248,16 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 			</div>
 		</div>
 
-		<div class="mt-16 grid gap-4 lg:mt-20 lg:grid-cols-[0.9fr_2.1fr]">
-			<a href={localizedPath(lang, routeMap.about)} class="photo-card min-h-56" data-reveal>
+		<div class="mt-12 grid gap-4 sm:mt-16 lg:mt-20 lg:grid-cols-[0.9fr_2.1fr]">
+			<a href={localizedPath(lang, routeMap.about)} class="photo-card hidden min-h-56 lg:block" data-reveal>
 				<Image src={portrait} alt={lang === 'fr' ? 'Johny Fetramalala, fondateur d’Arsenal Guard' : 'Johny Fetramalala, founder of Arsenal Guard'} widths={[400, 700]} sizes="(min-width: 1024px) 22rem, 100vw" class="absolute inset-0" />
 				<span class="photo-card-cap flex items-center justify-between gap-3">
 					<span class="font-display text-lg font-bold">{h.photoCap}</span>
 					<span class="grid size-10 place-items-center rounded-full bg-lime text-deep" aria-hidden="true">→</span>
 				</span>
 			</a>
-			<div class="card-glass grid gap-px overflow-hidden sm:grid-cols-3" data-reveal>
+			<div data-reveal>
+			<div class="card-glass snap-row grid gap-px overflow-hidden sm:grid-cols-3">
 				{
 					h.services.map(([title, text, href], i) => {
 						const Icon = icons[i];
@@ -272,6 +273,8 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 						);
 					})
 				}
+			</div>
+			<p class="snap-hint mt-3 text-white">{lang === 'fr' ? 'Faites glisser' : 'Swipe'} <span aria-hidden="true">→</span></p>
 			</div>
 		</div>
 	</div>

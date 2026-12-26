@@ -53,7 +53,7 @@ const icons = [Target, Handshake];
 <section class="section">
 	<div class="wrap grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
 		<div class="relative" data-reveal>
-			<div class="photo-card aspect-[4/5] max-w-md">
+			<div class="photo-card aspect-[4/3] max-w-md sm:aspect-[4/5]">
 				<Image src={portrait} alt={lang === 'fr' ? 'Portrait de Johny Fetramalala' : 'Portrait of Johny Fetramalala'} widths={[450, 900]} sizes="(min-width: 1024px) 28rem, 100vw" data-speed="0.06" class="scale-110" />
 			</div>
 			<div class="float-badge float-badge--lime -bottom-6 right-0 sm:right-8 lg:-right-4" data-float>
@@ -87,8 +87,8 @@ const icons = [Target, Handshake];
 		</div>
 	</div>
 
-	<div class="wrap mt-20 md:mt-28">
-		<dl class="grid gap-y-10 border-y border-ink/10 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-ink/10">
+	<div class="wrap mt-16 md:mt-28">
+		<dl class="grid grid-cols-2 gap-x-5 gap-y-9 border-y border-ink/10 py-9 sm:py-10 lg:grid-cols-4 lg:divide-x lg:divide-ink/10">
 			{
 				c.stats.map(([n, unit, label]) => (
 					<div class="lg:px-8 lg:first:pl-0" data-reveal>
@@ -98,7 +98,7 @@ const icons = [Target, Handshake];
 								<span data-count={n}>{n}</span>
 								<sup>{unit}</sup>
 							</p>
-							<p class="mt-3 max-w-[14rem] text-[0.9375rem] muted" aria-hidden="true">{label}</p>
+							<p class="mt-2 max-w-[14rem] text-sm muted sm:mt-3 sm:text-[0.9375rem]" aria-hidden="true">{label}</p>
 						</dd>
 					</div>
 				))

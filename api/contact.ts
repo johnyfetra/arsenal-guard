@@ -75,10 +75,10 @@ type DetailRow = readonly [label: string, value: string];
 const projectTypeLabels: Record<(typeof projectTypes)[number], string> = {
 	audit: 'Audit QA',
 	dedicated: 'QA dédié',
-	e2e_setup: 'Setup E2E',
+	e2e_setup: 'Tests E2E',
 	monthly: 'Forfait mensuel',
 	other: 'Autre mission',
-	qa_snapshot: 'QA Snapshot',
+	qa_snapshot: 'Recette express',
 };
 
 function jsonResponse(body: Record<string, unknown>, status = 200) {

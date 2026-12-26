@@ -70,12 +70,12 @@ _Critical rules and patterns to follow when implementing code. Focus on non-obvi
 
 All scroll motion lives in `src/scripts/motion.ts`, imported once via `<script>` in `Layout.astro`. The hero bug-hunt game has its own `<script>` in `Hero.astro`.
 
-- **Content visible by default.** The `<head>` inline script adds `.js-motion` to `<html>` only when `prefers-reduced-motion` is off. CSS hides `[data-reveal]` and `.hero-anim` only under `.js-motion`. A 3 s failsafe removes `.js-motion` if `motion.ts` never sets `window.__agMotion`.
+- **Content visible by default.** The `<head>` inline script adds `.js-motion` to `<html>` only when `prefers-reduced-motion` is off. CSS hides `[data-reveal]` only under `.js-motion`. A 3 s failsafe removes `.js-motion` if `motion.ts` never sets `window.__agMotion`.
 - **Hooks (data attributes, no class lists to maintain):**
   - `data-reveal` → fade-up on scroll, batched with `ScrollTrigger.batch` so card rows stagger together. Don't nest `data-reveal` inside another `data-reveal`.
-  - `.hero-anim` → direct children stagger in on load (hero and `PageHeader`).
+  - `.hero-anim` → direct children rise in on load via pure CSS keyframes (no JS, so hero text/LCP never waits).
   - `data-count="72"` → counts up once on enter. Keep the final value as the element text so it reads correctly without JS.
-  - `data-rail` → process line scrubbed with scroll.
+  - `data-rail` / `data-rail-y` → process line (horizontal desktop / vertical mobile) scrubbed with scroll.
   - `data-float` → gentle infinite bob (badges).
   - `data-speed="0.1"` → light parallax.
 - Never use `clearProps` to reveal; animate to explicit values (`opacity: 1, y: 0`).
@@ -89,6 +89,7 @@ All scroll motion lives in `src/scripts/motion.ts`, imported once via `<script>`
 - **Building blocks**: `.band` (dark section, add `.band-grid` + `.rounded-band` for hero/page headers), `.card` / `.card-deep` / `.card-glass`, `.pill`, `.icon-dot`, `.btn btn-lime|btn-dark|btn-outline` (use `Button.astro`), `.float-badge`, `.stat-num`, `.marquee`.
 - **`@tailwind utilities` is the last line of `globals.css`** so utilities (`hidden`, `!px-4`) override component classes. Keep it last.
 - No text in images; the hero "illustration" is real HTML (the bug-hunt checkout).
+- **Mobile (<640px)**: card rows use `.snap-row` (horizontal swipe with peek + `.snap-hint`) instead of long stacks; `.mobile-menu` lives outside `<header>` (the header's backdrop-filter would trap a fixed child).
 
 ### Code Quality Rules
 

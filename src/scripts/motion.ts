@@ -11,12 +11,6 @@ const motion = root.classList.contains('js-motion');
 (window as Window & { __agMotion?: boolean }).__agMotion = true;
 
 if (motion) {
-	// Hero / page-header entrance: children of .hero-anim stagger in.
-	gsap.utils.toArray<HTMLElement>('.hero-anim').forEach((group) => {
-		gsap.set(group, { opacity: 1 });
-		gsap.from(group.children, { y: 36, autoAlpha: 0, duration: 1.1, stagger: 0.09, delay: 0.1 });
-	});
-
 	// Scroll reveals, batched so a row of cards staggers together.
 	ScrollTrigger.batch('[data-reveal]', {
 		start: 'top 88%',
@@ -46,6 +40,10 @@ if (motion) {
 	// Process rail fills as the section scrolls through the viewport.
 	gsap.utils.toArray<HTMLElement>('[data-rail]').forEach((rail) => {
 		gsap.fromTo(rail, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: rail.closest('section'), start: 'top 70%', end: 'bottom 70%', scrub: 0.6 } });
+	});
+
+	gsap.utils.toArray<HTMLElement>('[data-rail-y]').forEach((rail) => {
+		gsap.fromTo(rail, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: rail.closest('section'), start: 'top 60%', end: 'bottom 60%', scrub: 0.6 } });
 	});
 
 	// Floating badges bob gently.

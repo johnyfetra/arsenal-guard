@@ -51,10 +51,10 @@ const c =
 			<p class="lead mx-auto mt-5 muted" data-reveal>{c.lead}</p>
 		</div>
 
-		<div class="mt-14 grid items-stretch gap-5 md:grid-cols-3">
+		<div class="snap-row mt-10 grid items-stretch gap-5 sm:mt-14 md:grid-cols-3">
 			{
 				snapshot.tiers.map((tier, i) => (
-					<article class:list={['card card-hover', { 'card-deep md:-my-4 md:py-11': tier.featured }]} data-reveal>
+					<article class:list={['card card-hover', { 'card-deep max-sm:order-first md:-my-4 md:py-11': tier.featured }]} data-reveal>
 						<div class="flex items-center justify-between gap-3">
 							<h3 class="h-card">{c.names[i]}</h3>
 							{tier.featured && <span class="tag">{c.popular}</span>}
@@ -74,7 +74,9 @@ const c =
 			}
 		</div>
 
-		<p class="mt-12 text-center" data-reveal>
+		<p class="snap-hint justify-center">{lang === 'fr' ? 'Faites glisser' : 'Swipe'} <span aria-hidden="true">→</span></p>
+
+		<p class="mt-10 text-center sm:mt-12" data-reveal>
 			<a class="link font-semibold" href={localizedPath(lang, routeMap.services)}>{c.more} →</a>
 		</p>
 	</div>

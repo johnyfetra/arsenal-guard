@@ -39,13 +39,14 @@ const c =
 			<h2 class="h-section mt-6" data-reveal>{c.title}</h2>
 			<p class="lead mx-auto mt-5 muted" data-reveal>{c.lead}</p>
 		</div>
-		<ol class="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
-			<div class="process-rail hidden md:block" aria-hidden="true"><span data-rail></span></div>
+		<ol class="relative mt-12 grid gap-9 md:mt-16 md:grid-cols-4 md:gap-6">
+			<li class="process-rail hidden md:block" aria-hidden="true" role="presentation"><span data-rail></span></li>
+			<li class="process-rail-y md:hidden" aria-hidden="true" role="presentation"><span data-rail-y></span></li>
 			{
 				c.steps.map(([when, title, text], i) => (
-					<li class="relative" data-reveal>
-						<span class="step-num">{i + 1}</span>
-						<p class="mono mt-6 text-xs font-medium uppercase tracking-wider text-pass">{when}</p>
+					<li class="relative pl-16 md:pl-0" data-reveal>
+						<span class="step-num max-md:absolute max-md:left-0 max-md:top-0">{i + 1}</span>
+						<p class="mono pt-1 text-xs md:mt-6 md:pt-0 font-medium uppercase tracking-wider text-pass">{when}</p>
 						<h3 class="h-card mt-2">{title}</h3>
 						<p class="mt-3 text-[0.9375rem] muted">{text}</p>
 					</li>

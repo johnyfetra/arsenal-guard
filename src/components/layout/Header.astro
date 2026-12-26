@@ -3,6 +3,7 @@ import ThemeToggle from '../ui/ThemeToggle.astro';
 import Logo from '../ui/Logo.astro';
 import LanguageSwitcher from '../i18n/LanguageSwitcher.astro';
 import { copy, localizedPath, routeMap, type Lang } from '../../lib/i18n';
+import { site } from '../../lib/site';
 
 interface Props {
 	lang: Lang;
@@ -71,23 +72,34 @@ const a11y =
 		</div>
 	</div>
 
-	<div id="mobile-menu" class="mobile-menu md:hidden" hidden data-menu>
-		<nav aria-label={a11y.nav}>
-			{
-				nav.map(([label, href]) => (
-					<a class="mobile-link" href={localizedPath(lang, href)} aria-current={isActive(href) ? 'page' : undefined}>
+</header>
+
+<!-- Outside <header>: its backdrop-filter would otherwise trap this fixed panel inside the bar. -->
+<div id="mobile-menu" class="mobile-menu md:hidden" hidden data-menu>
+	<nav aria-label={a11y.nav}>
+		{
+			nav.map(([label, href], i) => (
+				<a class="mobile-link" href={localizedPath(lang, href)} aria-current={isActive(href) ? 'page' : undefined}>
+					<span class="flex items-baseline gap-4">
+						<span class="mono text-xs text-lime/70">0{i + 1}</span>
 						{label}
-						<span class="text-lime" aria-hidden="true">→</span>
-					</a>
-				))
-			}
-		</nav>
-		<div class="mt-8 flex items-center justify-between gap-4">
+					</span>
+					<span class="mobile-link-arrow" aria-hidden="true">→</span>
+				</a>
+			))
+		}
+	</nav>
+	<div class="mobile-menu-foot">
+		<a href={localizedPath(lang, routeMap.quote)} class="btn btn-lime w-full !justify-between">
+			{t.nav.quote}
+			<span class="btn-icon" aria-hidden="true">→</span>
+		</a>
+		<div class="mt-6 flex items-center justify-between gap-4 text-sm">
+			<a href={`mailto:${site.email}`} class="break-all text-white/70">{site.email}</a>
 			<LanguageSwitcher lang={lang} path={path} />
-			<a href={localizedPath(lang, routeMap.quote)} class="btn btn-lime btn--plain">{t.nav.quote}</a>
 		</div>
 	</div>
-</header>
+</div>
 
 <script>
 	(() => {
@@ -100,6 +112,7 @@ const a11y =
 			menu.hidden = !open;
 			toggle.setAttribute('aria-expanded', String(open));
 			header?.classList.toggle('is-menu-open', open);
+			menu.classList.toggle('is-open', open);
 			icon?.setAttribute('d', open ? 'M4 4l10 10M14 4L4 14' : 'M2 5h14M2 13h14');
 			document.body.style.overflow = open ? 'hidden' : '';
 		};
