@@ -25,7 +25,7 @@ export const site = {
 	name: 'Arsenal Guard',
 	url: 'https://qa.johnyftr.com',
 	domain: 'qa.johnyftr.com',
-	email: 'fetrajohny05@gmail.com',
+	email: 'johny@johnyftr.com',
 	founder: 'Johny Fetramalala',
 	location: 'Antananarivo, Madagascar',
 	linkedin: 'https://linkedin.com/in/johny-qa',

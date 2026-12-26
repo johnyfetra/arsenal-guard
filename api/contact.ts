@@ -244,7 +244,7 @@ export async function POST(request: Request) {
 	}
 
 	const apiKey = process.env.RESEND_API_KEY;
-	const to = process.env.CONTACT_TO_EMAIL ?? 'fetrajohny05@gmail.com';
+	const to = process.env.CONTACT_TO_EMAIL ?? 'johny@johnyftr.com';
 	const from = process.env.CONTACT_FROM_EMAIL ?? 'Arsenal Guard <onboarding@resend.dev>';
 
 	if (!apiKey) {
