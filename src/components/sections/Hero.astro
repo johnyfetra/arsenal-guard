@@ -130,12 +130,12 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 					{h.title[1]}
 					<span class="hl">
 						{h.hl}
-						<svg class="hl-ink" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C40 4 120 2 197 7" pathLength="1"></path></svg>
+						<svg class="hl-ink" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M40 18C110 2 250 4 288 34c18 22-10 50-90 58C100 100 14 88 8 60 2 34 60 14 160 10" pathLength="1"></path></svg>
 					</span>
 				</h1>
 				<p class="lead mt-7 muted">{h.lead}</p>
 				<div class="mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
-					<Button href={routeMap.quote} lang={lang} variant="lime" class="max-sm:!justify-between">{h.primary}</Button>
+					<Button href={routeMap.quote} lang={lang} variant="accent" class="max-sm:!justify-between">{h.primary}</Button>
 					<Button href={`${routeMap.services}#tarifs`} lang={lang} variant="outline" icon={false}>{h.secondary}</Button>
 				</div>
 				<div class="trust mt-10 border-t border-white/10 pt-7 sm:mt-12 sm:pt-8">
@@ -148,7 +148,7 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 			</div>
 
 			<div class="relative lg:pl-6">
-				<div class="float-badge float-badge--lime -left-3 top-[45%] hidden sm:block lg:-left-28" data-float>
+				<div class="float-badge float-badge--accent -left-3 top-[45%] hidden sm:block lg:-left-28" data-float>
 					<p class="font-display text-3xl font-extrabold leading-none">{h.badge72[0]}</p>
 					<p class="mt-1 text-xs font-semibold">{h.badge72[1]}</p>
 				</div>
@@ -242,7 +242,7 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 					</div>
 					<div class="hunt-done" data-hunt-done hidden>
 						<p class="font-medium">{k.done}</p>
-						<Button href={routeMap.quote} lang={lang} variant="lime">{k.doneCta}</Button>
+						<Button href={routeMap.quote} lang={lang} variant="accent">{k.doneCta}</Button>
 					</div>
 				</div>
 			</div>
@@ -253,7 +253,7 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 				<Image src={portrait} alt={lang === 'fr' ? 'Johny Fetramalala, fondateur d’Arsenal Guard' : 'Johny Fetramalala, founder of Arsenal Guard'} widths={[400, 700]} sizes="(min-width: 1024px) 22rem, 100vw" class="absolute inset-0" />
 				<span class="photo-card-cap flex items-center justify-between gap-3">
 					<span class="font-display text-lg font-bold">{h.photoCap}</span>
-					<span class="grid size-10 place-items-center rounded-full bg-lime text-deep" aria-hidden="true">→</span>
+					<span class="grid size-10 place-items-center rounded-full bg-accent text-deep" aria-hidden="true">→</span>
 				</span>
 			</a>
 			<div data-reveal>
@@ -268,7 +268,7 @@ const scribble = 'M6 22C4 10 28 3 60 3s58 6 56 18-26 19-58 19S9 36 12 24c2-6 10-
 								</span>
 								<span class="font-display text-xl font-bold">{title}</span>
 								<span class="text-[0.9375rem] muted">{text}</span>
-								<span class="mt-auto text-sm font-semibold text-lime opacity-80 group-hover:opacity-100">{lang === 'fr' ? 'En savoir plus' : 'Learn more'} →</span>
+								<span class="mt-auto text-sm font-semibold text-accent opacity-80 group-hover:opacity-100">{lang === 'fr' ? 'En savoir plus' : 'Learn more'} →</span>
 							</a>
 						);
 					})

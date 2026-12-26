@@ -1,24 +1,52 @@
 ---
+import Globe from 'lucide-astro/Globe';
+import Check from 'lucide-astro/Check';
 import { languageLabels, languages, localizedPath, type Lang } from '../../lib/i18n';
 
 interface Props {
 	lang: Lang;
 	path: string;
+	/** Open the panel upwards (footer, mobile menu). */
+	up?: boolean;
 }
 
-const { lang, path } = Astro.props;
+const { lang, path, up = false } = Astro.props;
+const label = lang === 'fr' ? 'Changer de langue' : 'Change language';
 ---
 
-<nav class="lang-switch" aria-label={lang === 'fr' ? 'Langue' : 'Language'}>
-	{languages.map((item) => (
-		<a
-			href={localizedPath(item, path)}
-			hreflang={item}
-			lang={item}
-			aria-current={item === lang ? 'true' : undefined}
-			title={languageLabels[item]}
-		>
-			{item.toUpperCase()}
-		</a>
-	))}
-</nav>
+<details class:list={['lang-menu', { 'lang-menu--up': up }]} data-lang-menu>
+	<summary aria-label={label} title={label}>
+		<Globe class="size-4" aria-hidden="true" />
+		<span>{languageLabels[lang]}</span>
+		<svg class="lang-menu-caret" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l3 3 3-3"></path></svg>
+	</summary>
+	<ul class="lang-menu-panel">
+		{
+			languages.map((item) => (
+				<li>
+					<a href={localizedPath(item, path)} hreflang={item} lang={item} aria-current={item === lang ? 'true' : undefined}>
+						<span class="lang-menu-code">{item.toUpperCase()}</span>
+						<span class="flex-1">{languageLabels[item]}</span>
+						{item === lang && <Check class="size-4" aria-hidden="true" />}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</details>
+
+<script>
+	// Close any open language menu on outside click or Escape (native <details> handles the rest).
+	document.addEventListener('click', (event) => {
+		document.querySelectorAll<HTMLDetailsElement>('[data-lang-menu][open]').forEach((menu) => {
+			if (!(event.target instanceof Node) || !menu.contains(event.target)) menu.open = false;
+		});
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		document.querySelectorAll<HTMLDetailsElement>('[data-lang-menu][open]').forEach((menu) => {
+			menu.open = false;
+			menu.querySelector('summary')?.focus();
+		});
+	});
+</script>

@@ -81,18 +81,18 @@ const f =
 			<ul class="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-1">
 				<li>
 					<a class="footer-chip" href={`mailto:${site.email}`}>
-						<Mail class="size-4 shrink-0 text-lime" aria-hidden="true" />
+						<Mail class="size-4 shrink-0 text-accent" aria-hidden="true" />
 						<span class="truncate">{site.email}</span>
 					</a>
 				</li>
 				<li>
 					<a class="footer-chip" href={site.linkedin} rel="noopener" target="_blank">
-						<Linkedin class="size-4 shrink-0 text-lime" aria-hidden="true" />
+						<Linkedin class="size-4 shrink-0 text-accent" aria-hidden="true" />
 						<span>LinkedIn</span>
 					</a>
 				</li>
 				<li class="footer-chip footer-chip--static">
-					<MapPin class="size-4 shrink-0 text-lime" aria-hidden="true" />
+					<MapPin class="size-4 shrink-0 text-accent" aria-hidden="true" />
 					<span>{f.where}</span>
 				</li>
 			</ul>
@@ -106,7 +106,7 @@ const f =
 					<a href={localizedPath(lang, routeMap.legal)}>{f.legal}</a>
 					<a href={localizedPath(lang, routeMap.privacy)}>{f.privacy}</a>
 				</div>
-				<LanguageSwitcher lang={lang} path={path} />
+				<LanguageSwitcher lang={lang} path={path} up />
 			</div>
 			<div class="flex items-center justify-between gap-4 sm:order-1">
 				<p class="muted">© {year} {site.founder}. {f.rights}</p>

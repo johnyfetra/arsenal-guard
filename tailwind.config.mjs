@@ -11,7 +11,7 @@ export default {
 				muted: 'rgb(var(--muted) / <alpha-value>)',
 				rule: 'rgb(var(--ink) / 0.14)',
 				deep: 'rgb(var(--deep) / <alpha-value>)',
-				lime: 'rgb(var(--lime) / <alpha-value>)',
+				accent: 'rgb(var(--accent) / <alpha-value>)',
 				critical: 'rgb(var(--critical) / <alpha-value>)',
 				major: 'rgb(var(--major) / <alpha-value>)',
 				pass: 'rgb(var(--pass) / <alpha-value>)',

@@ -84,9 +84,9 @@ All scroll motion lives in `src/scripts/motion.ts`, imported once via `<script>`
 ### CSS / Styling Rules
 
 - **Theme**: light by default, follows `prefers-color-scheme` unless the user picked one (`localStorage.theme`). Toggle sets `data-theme` + `.dark` on `<html>`.
-- **Tokens** (RGB triplets in `globals.css`, exposed to Tailwind as `paper`, `sheet`, `ink`, `muted`, `deep`, `lime`, `critical`, `major`, `pass`): deep teal `#0A2526` bands, lime `#C6F068` accent (the colour of a passing test). Use `bg-ink/10`-style alpha modifiers.
+- **Tokens** (RGB triplets in `globals.css`, exposed to Tailwind as `paper`, `sheet`, `ink`, `muted`, `deep`, `accent`, `critical`, `major`, `pass`): deep teal `#0A2526` bands, amber `#FFB547` accent (deliberately not lime: the founder's portfolio johnyftr.com uses lime + FR|EN pills, keep this brand distinct). Use `bg-ink/10`-style alpha modifiers.
 - **Fonts**: Plus Jakarta Sans (headings, buttons), Inter (body), JetBrains Mono (ticket IDs, metadata). All self-hosted via `@fontsource`.
-- **Building blocks**: `.band` (dark section, add `.band-grid` + `.rounded-band` for hero/page headers), `.card` / `.card-deep` / `.card-glass`, `.pill`, `.icon-dot`, `.btn btn-lime|btn-dark|btn-outline` (use `Button.astro`), `.float-badge`, `.stat-num`, `.marquee`.
+- **Building blocks**: `.band` (dark section, add `.band-grid` + `.rounded-band` for hero/page headers), `.card` / `.card-deep` / `.card-glass`, `.pill`, `.icon-dot`, `.btn btn-accent|btn-dark|btn-outline` (use `Button.astro`), `.float-badge`, `.stat-num`, `.marquee`.
 - **`@tailwind utilities` is the last line of `globals.css`** so utilities (`hidden`, `!px-4`) override component classes. Keep it last.
 - No text in images; the hero "illustration" is real HTML (the bug-hunt checkout).
 - **Mobile (<640px)**: card rows use `.snap-row` (horizontal swipe with peek + `.snap-hint`) instead of long stacks; `.mobile-menu` lives outside `<header>` (the header's backdrop-filter would trap a fixed child).

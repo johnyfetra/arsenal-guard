@@ -30,7 +30,7 @@ const a11y =
 ---
 
 <a
-	class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-lime focus:px-4 focus:py-2 focus:text-deep"
+	class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-deep"
 	href="#main">{a11y.skip}</a
 >
 
@@ -54,7 +54,7 @@ const a11y =
 		<div class="flex items-center gap-1 sm:gap-2">
 			<div class="hidden sm:block"><LanguageSwitcher lang={lang} path={path} /></div>
 			<ThemeToggle lang={lang} />
-			<a href={localizedPath(lang, routeMap.quote)} class="btn btn-lime btn--plain ml-2 hidden !min-h-11 sm:inline-flex">
+			<a href={localizedPath(lang, routeMap.quote)} class="btn btn-accent btn--plain ml-2 hidden !min-h-11 sm:inline-flex">
 				{t.nav.quote}
 			</a>
 			<button
@@ -81,7 +81,7 @@ const a11y =
 			nav.map(([label, href], i) => (
 				<a class="mobile-link" href={localizedPath(lang, href)} aria-current={isActive(href) ? 'page' : undefined}>
 					<span class="flex items-baseline gap-4">
-						<span class="mono text-xs text-lime/70">0{i + 1}</span>
+						<span class="mono text-xs text-accent/70">0{i + 1}</span>
 						{label}
 					</span>
 					<span class="mobile-link-arrow" aria-hidden="true">→</span>
@@ -90,13 +90,13 @@ const a11y =
 		}
 	</nav>
 	<div class="mobile-menu-foot">
-		<a href={localizedPath(lang, routeMap.quote)} class="btn btn-lime w-full !justify-between">
+		<a href={localizedPath(lang, routeMap.quote)} class="btn btn-accent w-full !justify-between">
 			{t.nav.quote}
 			<span class="btn-icon" aria-hidden="true">→</span>
 		</a>
 		<div class="mt-6 flex items-center justify-between gap-4 text-sm">
 			<a href={`mailto:${site.email}`} class="break-all text-white/70">{site.email}</a>
-			<LanguageSwitcher lang={lang} path={path} />
+			<LanguageSwitcher lang={lang} path={path} up />
 		</div>
 	</div>
 </div>

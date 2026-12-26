@@ -78,7 +78,7 @@ const author = post?.data.author === 'Arsenal Guard' ? site.founder : post?.data
 			<article>
 				<header class="band band-grid rounded-band overflow-hidden pb-14 pt-10 md:pb-20 md:pt-16">
 					<Container class="hero-anim max-w-3xl">
-						<a class="text-sm muted hover:text-lime" href={localizedPath(lang, routeMap.blog)}>← {articleCopy.back}</a>
+						<a class="text-sm muted hover:text-accent" href={localizedPath(lang, routeMap.blog)}>← {articleCopy.back}</a>
 						<h1 class="h-display mt-8 !text-[clamp(2.2rem,4.6vw,3.6rem)]">{post.data.title}</h1>
 						<p class="lead mt-6 muted">{post.data.description}</p>
 						<p class="mt-8 text-sm muted">

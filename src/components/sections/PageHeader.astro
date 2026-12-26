@@ -24,7 +24,7 @@ const { lang, label, title, lead, crumbs } = Astro.props;
 								<li class="flex gap-2">
 									{i > 0 && <span aria-hidden="true">/</span>}
 									{i < crumbs.length - 1 ? (
-										<a class="hover:text-lime" href={href}>
+										<a class="hover:text-accent" href={href}>
 											{text}
 										</a>
 									) : (
