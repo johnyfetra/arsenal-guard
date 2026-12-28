@@ -3,9 +3,9 @@
 	"trailingSlash": false,
 	"redirects": [
 		{
-			"source": "/:path*",
+			"source": "/:path(.*)",
 			"has": [{ "type": "host", "value": "arsenal-guard.vercel.app" }],
-			"destination": "https://qa.johnyftr.com/:path*",
+			"destination": "https://qa.johnyftr.com/:path",
 			"permanent": true
 		}
 	],
