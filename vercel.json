@@ -1,6 +1,14 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"trailingSlash": false,
+	"redirects": [
+		{
+			"source": "/:path*",
+			"has": [{ "type": "host", "value": "arsenal-guard.vercel.app" }],
+			"destination": "https://qa.johnyftr.com/:path*",
+			"permanent": true
+		}
+	],
 	"headers": [
 		{
 			"source": "/(.*)",
